@@ -2307,4 +2307,1380 @@ window.__nexusConteudo = {
 }
 
    ],
+
+   simplificado: [
+  // aula: Evolução do direito empresarial e teoria da empresa
+  {
+    aula: "Evolução do direito empresarial e teoria da empresa",
+    ideia_central: "O direito empresarial nasceu como direito comercial (teoria dos atos de comércio, França 1807 e Brasil 1850) e evoluiu para a teoria da empresa do Código Civil de 2002, que define o empresário como quem exerce profissionalmente atividade econômica organizada (Art. 966), excluindo casos como profissão intelectual, rural não registrado, sociedade de advogados e cooperativa.",
+    secoes: [
+      {
+        id: "historico_principios",
+        titulo: "Histórico e Princípios",
+        blocos: [
+          // 1 - direito comercial
+          {
+            tipo: "topico",
+            titulo: "Origem: Direito Comercial",
+            lista: [
+              "O comércio é mais antigo que o direito e já era relevante na Idade Média",
+              "Na Idade Média surge um regime jurídico próprio para as relações mercantis",
+              "Primeiros institutos → **títulos de crédito** (letra de câmbio), **sociedades** (comendas), **contratos mercantis** (seguro) e **bancos**"
+            ]
+          },
+          // 2 - atos de comércio
+          {
+            tipo: "topico",
+            titulo: "Teoria dos Atos de Comércio",
+            lista: [
+              "**1807** → primeiro código comercial, o da França",
+              "A lei listava os atos considerados comerciais (ex.: compra e venda de bens imóveis)",
+              "O critério era o que se faz (atividade), não quem faz",
+              "**1850** → primeiro código comercial brasileiro, influenciado pelo modelo francês"
+            ]
+          },
+          // 3 - teoria empresa origem
+          {
+            tipo: "topico",
+            titulo: "Surgimento da Teoria da Empresa",
+            lista: [
+              "**1946** (data da aula), Itália → lista de atos de comércio vista como ultrapassada",
+              "A Itália unificou o direito privado, tratando o empresarial e o civil no mesmo Código Civil",
+              "**2002** → o Código Civil brasileiro adotou a **teoria da empresa**",
+              "A unificação do direito privado é só tentativa, pois ainda há leis fora do Código Civil"
+            ]
+          },
+          // 4 - princípios
+          {
+            tipo: "lista",
+            itens: [
+              "**Liberdade de iniciativa**",
+              "**Liberdade de concorrência**",
+              "**Garantia e defesa da propriedade privada**",
+              "**Preservação da empresa**",
+              "**Função social da empresa**"
+            ]
+          },
+          // 5 - liberdade iniciativa
+          {
+            tipo: "topico",
+            titulo: "Liberdade de Iniciativa",
+            lista: [
+              "Princípio mais importante do direito empresarial",
+              "Previsto no caput do Art. 170 da CF",
+              "Permite atuar no mercado sem consentimento estatal",
+              "Condição → imprescindibilidade da empresa privada para o acesso a bens e serviços",
+              "Condição → busca do lucro como estímulo central do empresário",
+              "Condição → proteção jurídica do investimento privado",
+              "Condição → empresa privada como geradora de empregos e fomento à economia social"
+            ]
+          },
+          // 6 - imagem princípios
+          {
+            tipo: "imagem",
+            id: "figura_1_principios_do_direito_empresarial",
+            src: "figura_1_principios_do_direito_empresarial.png",
+            pasta: "imagens_legislacao/aula_07",
+            num: 1,
+            alt: "Figura 1 – Princípios do direito empresarial (Os quatro princípios do direito empresarial): quatro cartões coloridos com as condições fundamentais da liberdade de iniciativa: imprescindibilidade da empresa privada para que a sociedade tenha acesso aos bens e serviços de que necessita para sobreviver; busca do lucro como o estímulo central dos empresários para exercerem a atividade; indispensabilidade de proteção jurídica do investimento privado (leis que protejam os investimentos dos empresários); reconhecimento da empresa privada como geradora de empregos e fomentando a economia social. Fonte: Autora."
+          },
+          // 7 - concorrência propriedade
+          {
+            tipo: "topico",
+            titulo: "Concorrência, Propriedade e Demais Princípios",
+            lista: [
+              "**Liberdade de concorrência** → Art. 170, IV, da CF, garante explorar atividade sem intervenção estatal e melhora custos pela variedade de preços",
+              "Art. 173, §4º, da CF → a lei reprime o abuso do poder econômico (dominação de mercados, eliminação da concorrência, aumento arbitrário de lucros)",
+              "**CADE** → órgão que fiscaliza a atividade econômica e impede concorrência desonesta e crimes contra a ordem econômica",
+              "**Propriedade privada** → Art. 170, II, da CF, permite dispor de bens e serviços sem interferência estatal",
+              "Livre iniciativa, livre concorrência e propriedade privada formam o **tripé principiológico**",
+              "**Preservação da empresa** → defende a essência da atividade econômica, que visa ao lucro",
+              "**Função social** → a atividade deve considerar suas consequências sociais, além do lucro"
+            ]
+          }
+        ]
+      },
+      {
+        id: "teoria_empresa_empresario",
+        titulo: "Teoria da Empresa e Empresário",
+        blocos: [
+          // 8 - empresa e empresário
+          {
+            tipo: "topico",
+            titulo: "Empresa e Empresário",
+            lista: [
+              "**Empresa** → atividade econômica organizada",
+              "Articula os fatores de produção (natureza, trabalho, capital e tecnologia) para produção e circulação de bens e serviços",
+              "Teoria da empresa vigora desde o Código Civil de 2002",
+              "**Art. 966** → empresário é quem exerce profissionalmente atividade econômica organizada para a produção ou a circulação de bens ou de serviços",
+              "**Empresa** é a atividade, e o **empresário** é o sujeito que a exerce",
+              "A empresa não é sujeito de direito, o titular é o empresário",
+              "Os conceitos se conectam, mas não se confundem"
+            ]
+          },
+          // 9 - quem pode
+          {
+            tipo: "topico",
+            titulo: "Quem Pode Ser Empresário",
+            lista: [
+              "**Pessoa física** → empresário individual",
+              "**Pessoa jurídica** → sociedade empresária ou `EIRELI`",
+              "**EIRELI** (2011) → \"sociedade\" de um só indivíduo, que separa o patrimônio pessoal do empresarial",
+              "O empresário individual responde ilimitadamente, com todo o patrimônio, pelas dívidas da atividade"
+            ]
+          },
+          // 10 - imagem pf pj
+          {
+            tipo: "imagem",
+            id: "figura_2_pessoa_fisica_x_pessoa_juridica",
+            src: "figura_2_pessoa_fisica_x_pessoa_juridica.png",
+            pasta: "imagens_legislacao/aula_07",
+            num: 2,
+            alt: "Figura 2 – Pessoa física x Pessoa jurídica: esquema em que o empresário se divide em pessoa física (empresário individual, ilustrada por uma mulher com uma prancheta) e pessoa jurídica (sociedade empresária e EIRELI, ilustrada por um prédio comercial). Fonte: Autora."
+          },
+          // 11 - requisitos art 966
+          {
+            tipo: "topico",
+            titulo: "Requisitos do Art. 966",
+            lista: [
+              "**Profissionalismo** → continuidade e habitualidade, nunca algo pontual, com pessoalidade nas contratações e domínio das informações do produto",
+              "**Atividade** → a empresa é a atividade, e o empresário o sujeito que a realiza",
+              "**Econômica** → finalidade lucrativa",
+              "**Organizada** → presença de 4 fatores: mão de obra, matéria-prima, capital e tecnologia",
+              "Faltando algum fator, não há organização da atividade",
+              "**Produção de bens** → fabricação de mercadorias",
+              "**Produção de serviços** → a própria prestação",
+              "**Circulação de bens** → compra e venda",
+              "**Circulação de serviços** → mediação, como as agências de turismo",
+              "Não é necessário ser registrado para ser considerado empresário"
+            ]
+          },
+          // 12 - profissão intelectual
+          {
+            tipo: "topico",
+            titulo: "Não Empresário: Profissão Intelectual",
+            lista: [
+              "**Art. 966, parágrafo único** → não é empresário quem exerce profissão intelectual, científica, literária ou artística, mesmo com auxiliares",
+              "Exceção → se a profissão constituir **elemento de empresa**, há empresário",
+              "Científica → médicos, advogados e contadores",
+              "Literária → escritores e jornalistas",
+              "Artística → desenhistas, cantores, dançarinos e artistas plásticos",
+              "Os auxiliares (ex.: secretárias) têm papel acessório e não mudam o enquadramento",
+              "O médico que atende sozinho na clínica não é empresário",
+              "**Elemento de empresa** → a atividade intelectual vira parte de uma estrutura mais complexa e passa a ser empresária",
+              "Hospital → sociedade empresária, pois o paciente busca o serviço e não um médico específico",
+              "Médicos podem formar uma sociedade simples entre si",
+              "Exemplo → clínica veterinária que passa a vender ração, brinquedos e coleiras vira sociedade empresária"
+            ]
+          },
+          // 13 - outros não empresários
+          {
+            tipo: "topico",
+            titulo: "Outros Não Empresários",
+            lista: [
+              "**Profissional rural** → o registro é facultativo, e só depois de inscrito fica equiparado ao empresário sujeito a registro (Art. 971)",
+              "**Sociedade de advogados** → registrada na OAB, onde adquire personalidade, e sempre simples",
+              "**Cooperativa** → sempre simples, independentemente do objeto (Art. 982, parágrafo único)",
+              "**Sociedade por ações** → sempre empresária"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  // aula: Empresa, Empresário Individual, EIRELI, Registro, Estabelecimento e Nome Empresarial, MEI, ME e EPP
+  {
+    aula: "Empresa, Empresário Individual, EIRELI, Registro, Estabelecimento e Nome Empresarial, MEI, ME e EPP",
+    ideia_central: "A empresa é a atividade e o empresário quem a exerce: o empresário individual responde ilimitadamente, a EIRELI tem responsabilidade limitada, o registro é obrigatório mas declaratório, o estabelecimento é o conjunto de bens (trespasse, Arts. 1.142 a 1.149), o nome empresarial é firma ou denominação, e MEI, ME e EPP se distinguem por receita, funcionários e registro.",
+    secoes: [
+      {
+        id: "empresario_individual_eireli",
+        titulo: "Empresa, Empresário Individual e EIRELI",
+        blocos: [
+          // 1 - empresa x empresário
+          {
+            tipo: "topico",
+            titulo: "Empresa x Empresário",
+            lista: [
+              "**Empresa** → a atividade organizada para a produção ou circulação de bens ou serviços",
+              "**Empresário** → quem pratica e organiza a atividade",
+              "Em sociedade empresária, quem pratica a atividade é a pessoa jurídica, e ser sócio não torna alguém empresário",
+              "Exemplo → na farmácia, a empresa é a comercialização de remédios",
+              "**Empresário individual** → pessoa física, patrimônio pessoal e da empresa se confundem, e ele responde pessoalmente",
+              "**Sociedade empresária** → pessoa jurídica com patrimônio próprio, e em regra os sócios não respondem pessoalmente"
+            ]
+          },
+          // 2 - capacidade
+          {
+            tipo: "topico",
+            titulo: "Requisitos: Capacidade e Impedimentos",
+            lista: [
+              "**Art. 972** → exercem empresa os que têm pleno gozo da capacidade civil e não são legalmente impedidos",
+              "Não podem ser empresários os menores de 18 anos (salvo emancipado), ébrios habituais, viciados em tóxicos, deficientes mentais, excepcionais e pródigos",
+              "**Impedidos** → membros do Ministério Público, magistrados e membros da Defensoria Pública",
+              "**Impedidos** → empresários falidos, leiloeiros, despachantes aduaneiros e cônsules em seus distritos",
+              "**Impedidos** → médicos no exercício simultâneo de farmácia e farmacêuticos no da medicina",
+              "**Impedidos** → condenados à pena que vede o acesso a cargos públicos, servidores públicos civis e militares da ativa",
+              "**Impedidos** → deputados e senadores em empresa que goze de favor de contrato com pessoa jurídica de direito público",
+              "**Impedidos** → estrangeiros, em certos casos"
+            ]
+          },
+          // 3 - incapaz art 974
+          {
+            tipo: "topico",
+            titulo: "Incapaz e Continuação da Empresa (Art. 974)",
+            lista: [
+              "O incapaz pode **continuar** a empresa antes exercida por ele enquanto capaz, por seus pais ou pelo autor da herança",
+              "Atua por meio de representante ou assistido",
+              "O menor não emancipado não pode **iniciar** a atividade",
+              "Vale também para quem se tornou incapaz depois de ser capaz",
+              "Exigência → autorização judicial, revogável a qualquer tempo pelo juiz",
+              "Exigência → assistência ou representação, conforme o grau de incapacidade",
+              "**§2º** → bens que o incapaz já possuía, estranhos à empresa, não respondem pelo resultado dela",
+              "**§3º** → a Junta registra sociedade com sócio incapaz se ele não administra, o capital está totalmente integralizado e há assistência ou representação"
+            ]
+          },
+          // 4 - responsabilidade
+          {
+            tipo: "topico",
+            titulo: "Responsabilidade e Regime de Bens",
+            lista: [
+              "O empresário individual responde de forma **ilimitada**, com bens pessoais",
+              "Empresário casado pode alienar imóveis ou gravá-los de ônus real sem outorga conjugal, em qualquer regime",
+              "Para destinar imóveis ao patrimônio empresarial, exige outorga conjugal",
+              "Sócios casados podem contratar sociedade entre si ou com terceiros, salvo comunhão universal ou separação obrigatória de bens",
+              "Nesses dois regimes, o cônjuge pode contratar sociedade individualmente com terceiros"
+            ]
+          },
+          // 5 - eireli
+          {
+            tipo: "topico",
+            titulo: "EIRELI",
+            lista: [
+              "**EIRELI** (Empresa Individual de Responsabilidade Limitada) → Lei nº 12.441/2011, Art. 980-A do Código Civil",
+              "Pessoa jurídica de titular único, que detém 100% do capital e não pode ter sócios",
+              "Não há responsabilidade pessoal, as dívidas recaem sobre os bens da empresa",
+              "Capital mínimo → **100 salários mínimos**, integralizado em bens ou dinheiro, nunca em serviços",
+              "Exige registro na Junta Comercial",
+              "Nome → firma ou denominação + `EIRELI`",
+              "Aplicam-se, no que couber, as regras da sociedade limitada",
+              "Objetivo → limitar a responsabilidade ao capital investido e blindar o patrimônio pessoal",
+              "Atualização → a Lei nº 14.195/2021 extinguiu a EIRELI e a converteu em sociedade limitada unipessoal"
+            ]
+          }
+        ]
+      },
+      {
+        id: "registro_estabelecimento_nome",
+        titulo: "Registro, Estabelecimento e Nome Empresarial",
+        blocos: [
+          // 6 - registro
+          {
+            tipo: "topico",
+            titulo: "Registro Empresarial",
+            lista: [
+              "**Art. 967** → inscrição obrigatória no Registro Público de Empresas Mercantis, antes do início da atividade",
+              "Natureza **declaratória**, não constitutiva: é condição de regularidade",
+              "Quem não registra continua empresário, e seus negócios são válidos, mas fica **irregular**",
+              "O irregular não pode pedir recuperação judicial ou extrajudicial",
+              "O irregular não pode requerer falência de devedor seu",
+              "O irregular não pode participar de licitações",
+              "Os sócios do irregular respondem pessoal e ilimitadamente pelas obrigações"
+            ]
+          },
+          // 7 - local registro
+          {
+            tipo: "lista",
+            itens: [
+              "**Empresário e sociedade empresária** → Junta Comercial (Registro Público de Empresas Mercantis)",
+              "**Sociedade simples** → Registro Civil das Pessoas Jurídicas",
+              "**MEI** → Portal do Empreendedor"
+            ]
+          },
+          // 8 - estabelecimento
+          {
+            tipo: "topico",
+            titulo: "Estabelecimento Empresarial",
+            lista: [
+              "Regulado nos Arts. 1.142 a 1.149 do Código Civil",
+              "**Estabelecimento** → conjunto de bens do empresário usados na empresa, e não o espaço físico",
+              "Reúne bens móveis, imóveis, corpóreos e incorpóreos (marcas, patentes, propriedade intelectual)",
+              "Pode ser objeto unitário de direitos e negócios compatíveis com sua natureza (Art. 1.143)",
+              "Natureza jurídica → **universalidade de fato**",
+              "Não se confunde com o terreno nem com o patrimônio do empresário",
+              "O estabelecimento pode ser alienado, e o nome empresarial em regra não"
+            ]
+          },
+          // 9 - trespasse
+          {
+            tipo: "topico",
+            titulo: "Trespasse",
+            lista: [
+              "**Trespasse** → contrato de alienação, usufruto ou arrendamento do estabelecimento",
+              "Só produz efeitos perante terceiros após averbação na inscrição do empresário e publicação na imprensa oficial (Art. 1.144)",
+              "Se o alienante fica sem bens para pagar o passivo, a eficácia exige pagamento de todos os credores (Art. 1.145)",
+              "Ou consentimento dos credores, expresso ou tácito em 30 dias após a notificação",
+              "**Não concorrência** → o alienante não pode concorrer com o adquirente por **5 anos**",
+              "No arrendamento ou usufruto, a proibição dura todo o prazo do contrato, mesmo acima de 5 anos (Art. 1.147)",
+              "**Contratos** → o adquirente se sub-roga nos contratos sem caráter pessoal, salvo disposição em contrário",
+              "Terceiros podem rescindir em 90 dias da publicação, se houver justa causa, ressalvada a responsabilidade do alienante (Art. 1.148)",
+              "**Cessão de créditos** → produz efeitos para os devedores desde a publicação, e o devedor que pagou ao cedente de boa-fé fica dispensado (Art. 1.149)"
+            ]
+          },
+          // 10 - nome empresarial
+          {
+            tipo: "topico",
+            titulo: "Nome Empresarial: Firma e Denominação",
+            lista: [
+              "**Nome empresarial** → identifica o empresário individual, a sociedade empresária e a EIRELI",
+              "**Firma individual** → só do empresário individual",
+              "**Firma social (razão social)** → sociedade com sócios de responsabilidade ilimitada, que respondem solidária e ilimitadamente se o nome figura na firma",
+              "A firma contém o nome do empresário e pode indicar o gênero da atividade",
+              "**Denominação** → sociedade com sócios de responsabilidade limitada",
+              "A denominação indica a atividade e pode ter nome (homenagem) ou elemento fantasia",
+              "A proteção decorre do registro, na esfera estadual e estendida ao território nacional se registrado na forma da lei especial (Art. 33, Lei nº 8.934/1994)"
+            ]
+          },
+          // 11 - princípios do nome
+          {
+            tipo: "topico",
+            titulo: "Princípios do Nome Empresarial",
+            lista: [
+              "Previstos no Art. 34 da Lei nº 8.934/1994",
+              "**Veracidade** → o nome corresponde à realidade, e não se mantém na firma o nome de sócio falecido, excluído ou retirado",
+              "**Novidade** → o nome deve ser diferente dos existentes, com busca prévia na Junta",
+              "**Nome empresarial** ≠ **marca** → o nome identifica o empresário, a marca identifica produto ou serviço"
+            ]
+          },
+          // 12 - tipos de nome
+          {
+            tipo: "topico",
+            titulo: "Nome por Tipo de Sociedade",
+            lista: [
+              "**Empresário individual** → firma, nome completo ou abreviado + objeto (opcional)",
+              "**EIRELI** → firma ou denominação + `EIRELI`",
+              "**Sociedade limitada** → firma ou denominação + `LIMITADA` ou `LTDA`",
+              "**Sociedade anônima** → só denominação + `Sociedade Anônima` ou `Companhia`",
+              "**Comandita por ações** → firma ou denominação + `Comandita por Ações`",
+              "**Nome coletivo** → só firma + `Companhia`",
+              "**Comandita simples** → só firma, nome de um comanditado + `& CIA`",
+              "**Conta de participação** → não possui nome, é proibida de adotar nome social"
+            ]
+          }
+        ]
+      },
+      {
+        id: "mei_me_epp",
+        titulo: "MEI, ME e EPP",
+        blocos: [
+          // 13 - mei
+          {
+            tipo: "topico",
+            titulo: "MEI",
+            lista: [
+              "**Definição** → quem trabalha por conta própria e se legaliza como pequeno empresário optante pelo Simples Nacional",
+              "Só empresário individual, com um único titular",
+              "Receita bruta anual até **R$ 81.000,00**",
+              "Pode ter um funcionário, que não pode ser sócio",
+              "Base legal → Lei Complementar nº 123/2006, a partir do Art. 18-A",
+              "Registro → Portal do Empreendedor",
+              "Não precisa de contrato social, mas tem certificado da condição de microempreendedor",
+              "Tributação → Simples Nacional"
+            ]
+          },
+          // 14 - me
+          {
+            tipo: "topico",
+            titulo: "ME e EPP",
+            lista: [
+              "**Definição** → sociedade empresária, sociedade simples, EIRELI e empresário registrados no Registro de Empresas ou no Registro Civil de Pessoas Jurídicas",
+              "Podem ser empresário individual, sociedade empresária, EIRELI ou sociedade simples",
+              "Base legal → Lei Complementar nº 123/2006, a partir do Art. 3º",
+              "Podem ter sócios, exigem contrato social e registro na Junta Comercial",
+              "**ME** → receita bruta anual até **R$ 360.000,00**",
+              "**EPP** → receita bruta anual acima de R$ 360.000,00 até **R$ 4.800.000,00**",
+              "**ME** → comércio e serviços até 9 pessoas, indústria e construção até 19",
+              "**EPP** → comércio e serviços de 10 a 49 pessoas, indústria e construção de 20 a 99",
+              "**Tributação da ME** → Simples Nacional",
+              "**Tributação da EPP** → até R$ 360 mil Simples Nacional, até R$ 4,8 milhões Lucro Presumido, acima disso Lucro Real"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  // aula: Sociedades
+  {
+    aula: "Sociedades",
+    ideia_central: "O direito societário regula os tipos de sociedades previstos na lei civil brasileira (simples e empresárias), definindo para cada um registro, nome empresarial, capital social, responsabilidade dos sócios, administração e dissolução.",
+    secoes: [
+      {
+        id: "direito_societario_classificacao",
+        titulo: "Direito Societário, Tipos e Classificação",
+        blocos: [
+          // 1 - sócio e sociedade
+          {
+            tipo: "topico",
+            titulo: "Sócio e Sociedade",
+            lista: [
+              "**Direito societário** → regula formação, atividade, conflitos entre sócios, administração e dissolução das sociedades",
+              "A sociedade nasce da união de interesses de pelo menos **duas pessoas** (os sócios)",
+              "**Sócio** → pessoa física ou jurídica que contribui para o **capital social**, condição indispensável",
+              "O capital pode ser formado por bens, serviços, capital ou dinheiro",
+              "**Sócio não é empresário** → quem exerce a atividade é a pessoa jurídica, e os sócios apenas a representam"
+            ]
+          },
+          // 2 - simples x empresária
+          {
+            tipo: "topico",
+            titulo: "Sociedade Simples x Empresária",
+            lista: [
+              "**Art. 982** → é empresária a sociedade que tem por objeto atividade própria de empresário sujeito a registro (Art. 967), e simples, as demais",
+              "**Empresária** → deve adotar um tipo dos Arts. 1.039 a 1.092, e o registro é na Junta Comercial",
+              "**Simples** → pode adotar um tipo, exceto S.A. e comandita por ações, ou seguir as normas próprias, e o registro é no Registro Civil de Pessoa Jurídica",
+              "**Tipos da empresária** → nome coletivo, comandita simples, comandita por ações, anônima e limitada",
+              "**Tipos da simples** → nome coletivo, comandita simples, limitada e simples pura",
+              "**Art. 1.150** → a simples que adota tipo de sociedade empresária segue as normas do registro empresarial"
+            ]
+          },
+          // 3 - classificação
+          {
+            tipo: "topico",
+            titulo: "Classificação das Sociedades",
+            lista: [
+              "**De pessoas** → baseadas nos atributos dos sócios, que podem vetar a entrada de estranhos (nome coletivo, comandita simples, simples, limitada)",
+              "**De capital** → importam a exploração do objeto e os recursos, e o sócio pode ceder sua participação a quem quiser (comandita por ações, anônima, limitada)",
+              "**Contratuais** → ato constitutivo é o contrato social (nome coletivo, comandita simples, limitada)",
+              "**Estatutárias** → ato constitutivo é o estatuto social (comandita por ações, anônima)",
+              "**Responsabilidade ilimitada** → nome coletivo",
+              "**Responsabilidade limitada** → limitada e anônima",
+              "**Responsabilidade mista** → comandita simples e comandita por ações"
+            ]
+          },
+          // 4 - imagem classificação
+          {
+            tipo: "imagem",
+            id: "figura_1_classificacao_das_sociedades",
+            src: "figura_1_classificacao_das_sociedades.png",
+            pasta: "imagens_legislacao/aula_09",
+            num: 1,
+            alt: "Figura 1 – Classificação das sociedades: mapa conceitual com três critérios. Quanto à responsabilidade dos sócios: De pessoas (objeto social baseia-se nos atributos individuais dos sócios; sócios têm direito de vetar o ingresso de estranhos; tipos: em nome coletivo, em comandita simples, simples, limitada) e De capital (mais importante é a exploração do objeto social + entrada de recursos; não se pode vetar a entrada de novos sócios; sócio pode alienar sua participação a quem quiser; tipos: em comandita por ações, anônima, limitada). Quanto ao ato constitutivo: Contratuais (ato constitutivo = contrato social; em nome coletivo, em comandita simples, limitada) e Estatutárias (ato constitutivo = estatuto social; em comandita por ações, limitada). Quanto à composição: Ilimitada (em nome coletivo), Limitada (limitada, anônima) e Mista (alguns sócios respondem ilimitadamente e outros limitadamente; em comandita simples, em comandita por ações). Fonte: Adaptado de Ramos (2014)."
+          }
+        ]
+      },
+      {
+        id: "sociedades_simples",
+        titulo: "Sociedades Simples",
+        blocos: [
+          // 5 - contrato
+          {
+            tipo: "topico",
+            titulo: "Características e Contrato Social",
+            lista: [
+              "Exercem atividade econômica, mas não de objeto próprio de empresário (Art. 966)",
+              "Registro → Registro Civil de Pessoas Jurídicas",
+              "Nome → denominação + `ss`",
+              "O contrato social é **escrito**, público ou particular (Art. 997)",
+              "A administração é exercida por pessoa física",
+              "Os sócios podem ser pessoas físicas ou jurídicas",
+              "A contribuição dos sócios pode ser em **serviços**",
+              "Todos participam dos lucros e perdas"
+            ]
+          },
+          // 6 - alteração
+          {
+            tipo: "topico",
+            titulo: "Alteração do Contrato (Art. 999)",
+            lista: [
+              "**Unanimidade** → capital social, quota de cada sócio, denominação, prazo, dados dos sócios, lucros e perdas, responsabilidade e contribuição em serviço",
+              "**Maioria absoluta** → demais matérias, se o contrato não exigir unanimidade",
+              "A maioria é calculada pelo valor das quotas de cada sócio"
+            ]
+          },
+          // 7 - responsabilidade e lucros
+          {
+            tipo: "topico",
+            titulo: "Responsabilidade, Lucros e Quotas",
+            lista: [
+              "**Ilimitada** → é o padrão, inclusive se o contrato for omisso (Arts. 1.023 e 1.024)",
+              "**Limitada** → exige previsão expressa (Art. 997, VIII)",
+              "**Lucros** → seguem o contrato, normalmente proporcionais às quotas",
+              "O sócio só de serviços recebe pela média do valor das quotas, e nenhum sócio é excluído (Art. 1.007)",
+              "**Cessão de quotas** → possível se os demais sócios não se opuserem (Art. 1.022)",
+              "O cedente responde solidariamente com quem recebeu até **2 anos** após a averbação",
+              "Quem recebe as quotas responde pelas dívidas anteriores (Art. 1.003, parágrafo único)"
+            ]
+          },
+          // 8 - dissolução
+          {
+            tipo: "topico",
+            titulo: "Dissolução",
+            lista: [
+              "**Judicial** → a pedido dos sócios, se for inexequível, anulada a constituição ou exaurido o fim social (Art. 1.034)",
+              "**Extrajudicial** → falta de pluralidade de sócios não reconstituída em **180 dias**, ou extinção da autorização para funcionar",
+              "**Prazo indeterminado** → dissolução por maioria absoluta dos sócios",
+              "**Prazo determinado** → dissolução antes do prazo exige unanimidade",
+              "Vencido o prazo, a sociedade não é extinta e a liquidação se prorroga por tempo indeterminado (Art. 1.033)"
+            ]
+          },
+          // 9 - administração
+          {
+            tipo: "topico",
+            titulo: "Administração",
+            lista: [
+              "**Art. 1.011** → administrador é sempre **pessoa física**, atividade personalíssima, com diligência e cuidado",
+              "**Investido pelo contrato** → poderes irrevogáveis, salvo justa causa, e não pode ser substituído sem consentimento dos demais (Arts. 1.019 e 997, VI)",
+              "**Investido por ato separado** → revogável a qualquer tempo, e o ato deve ser averbado (Art. 1.012)",
+              "O administrador responde pessoal e solidariamente pelos atos anteriores à averbação",
+              "**Atos conjuntos** → em regra exigem o concurso de todos, salvo atos urgentes com risco de dano grave ou irremediável (Art. 1.014)",
+              "**Excesso de poder** → o administrador responde pessoalmente, e a sociedade pode opor o excesso a terceiros (Art. 1.015)",
+              "A sociedade só opõe o excesso se houver limitação no registro, o terceiro conhecia o limite ou a operação foi estranha ao objeto",
+              "**Impedidos** → quem tem impedimento em lei especial e os condenados a pena que vede cargos públicos",
+              "**Impedidos** → condenados, enquanto durar o efeito, por crime falimentar, prevaricação, peita, suborno, concussão ou peculato",
+              "**Impedidos** → condenados por crime contra economia popular, sistema financeiro, concorrência, consumo, fé pública ou propriedade"
+            ]
+          }
+        ]
+      },
+      {
+        id: "sociedades_empresarias",
+        titulo: "Sociedades Empresárias",
+        blocos: [
+          // 10 - comum
+          {
+            tipo: "topico",
+            titulo: "Sociedade em Comum",
+            lista: [
+              "Regulada nos Arts. 986 a 990, com as normas da sociedade simples no que faltar",
+              "Não tem registro dos atos constitutivos, logo **não tem personalidade jurídica**",
+              "**Patrimônio especial** (Art. 988) → bens e dívidas sociais",
+              "Os bens sociais respondem pelos atos de gestão dentro dos poderes concedidos (Art. 989)",
+              "O pacto limitativo de poderes só vale contra o terceiro que o conheça ou deva conhecer",
+              "**Responsabilidade** → sócios respondem solidária e ilimitadamente (Art. 990)",
+              "Não tem benefício de ordem o sócio que contratou pela sociedade",
+              "**Processo** → no polo ativo não tem capacidade processual, no passivo tem e pode ser objeto de falência"
+            ]
+          },
+          // 11 - conta de participação
+          {
+            tipo: "topico",
+            titulo: "Conta de Participação",
+            lista: [
+              "Contrato especial de investimento, tratado como sociedade **secreta**",
+              "Não tem personalidade jurídica, patrimônio nem nome empresarial",
+              "Constituição **sem formalidade** (Art. 992)",
+              "O contrato produz efeito só entre os sócios, e a inscrição em registro não confere personalidade (Art. 993)",
+              "**Sócio ostensivo (extensivo)** → exerce a atividade, atua perante terceiros e tem responsabilidade ilimitada",
+              "A falência do sócio ostensivo dissolve a sociedade",
+              "**Sócio participante** → apenas fornece capital, é oculto e responde só perante o ostensivo",
+              "A falência do participante segue seus contratos"
+            ]
+          },
+          // 12 - limitada características
+          {
+            tipo: "topico",
+            titulo: "Sociedade Limitada: Base",
+            lista: [
+              "Maior representante empresarial do Brasil, por **limitação de responsabilidade** e **contratualidade**",
+              "Regulada nos Arts. 1.052 a 1.086, com normas da sociedade simples e, se o contrato prever, da S.A. (Art. 1.053)",
+              "**Nome** → firma ou denominação (pode ter nome de sócios) + `LIMITADA` ou `LTDA` (Art. 1.064)",
+              "**Capital** → dividido em quotas, iguais ou desiguais, sem quotas preferenciais",
+              "A quota é indivisível perante a sociedade, mas pode ter mais de um dono",
+              "É **vedada** a contribuição em serviços, e não há capital mínimo (Arts. 1.055 e 1.056)",
+              "Os sócios respondem solidariamente pela exata estimação dos bens e pela integralização do capital",
+              "**Responsabilidade** → em regra limitada ao valor das quotas",
+              "Por atos ilegais ou com excesso de poder, o sócio responde pessoalmente"
+            ]
+          },
+          // 13 - cessão e administração
+          {
+            tipo: "topico",
+            titulo: "Limitada: Cessão e Administração",
+            lista: [
+              "**Cessão de quotas** → segue o contrato social (Art. 1.057)",
+              "Se o contrato é omisso, a cessão a outro sócio independe dos demais",
+              "Se o contrato é omisso, a cessão a não sócio exige que sócios com mais de 1/4 do capital não se oponham",
+              "**Administrador sócio** designado em ato separado → mais da metade do capital (Art. 1.061)",
+              "**Administrador não sócio**, capital não integralizado → unanimidade dos sócios",
+              "**Administrador não sócio**, capital integralizado → no mínimo 2/3 dos sócios",
+              "Administração dada a todos os sócios não alcança quem ingressa depois (Art. 1.060, parágrafo único)",
+              "Contrato omisso → administradores podem praticar todos os atos de gestão, exceto vender e onerar imóveis"
+            ]
+          },
+          // 14 - conselho e deliberações
+          {
+            tipo: "topico",
+            titulo: "Limitada: Conselho e Deliberações",
+            lista: [
+              "**Conselho fiscal** → facultativo, com 3 ou mais membros (sócios ou não) residentes no país",
+              "Sócios minoritários, com pelo menos 1/5 do capital, elegem 1 membro separadamente",
+              "**Exclusão de sócio minoritário** → procedimento extrajudicial",
+              "Requisitos → previsão no contrato, ato grave do sócio, reunião especialmente convocada, maioria absoluta do capital e direito de defesa",
+              "**Reunião** → até 10 sócios, e **assembleia** → obrigatória acima de 10 sócios, com instalação por 3/4 do capital em 1ª convocação",
+              "**3/4 do capital** → modificação do contrato, incorporação, fusão e cessação do estado de liquidação",
+              "**Mais da metade do capital** → designação e destituição de administradores, remuneração e pedido de recuperação judicial",
+              "**Maioria dos presentes** → aprovação das contas, nomeação e destituição de liquidantes e demais casos",
+              "**Convocação** → administradores, conselho fiscal, sócios com mais de 1/5 do capital, ou qualquer sócio se a administração atrasar mais de 60 dias (Art. 1.073)"
+            ]
+          },
+          // 15 - sa características
+          {
+            tipo: "topico",
+            titulo: "Sociedade Anônima: Base",
+            lista: [
+              "Tipo indicado a grandes empreendimentos, regido pela **Lei nº 6.404/76 (LSA)**, e pelo Código Civil nos casos omissos",
+              "**Sociedade de capital**, estatutária, com capital dividido em **ações**",
+              "É vedada a contribuição em serviços",
+              "**Responsabilidade** → limitada ao preço de emissão das ações subscritas ou adquiridas",
+              "Objeto com fins lucrativos, sem contrariar lei, ordem pública e bons costumes (Arts. 1º e 2º LSA)",
+              "**Nome** → denominação + `Sociedade Anônima`, `S.A.` ou `Companhia`/`CIA` (Art. 1.160 CC e Art. 3º LSA)",
+              "`Companhia` não pode vir no final do nome",
+              "**Capital social** → contribuições em dinheiro ou bens suscetíveis de avaliação em dinheiro (Art. 7º LSA)"
+            ]
+          },
+          // 16 - aberta fechada
+          {
+            tipo: "topico",
+            titulo: "Companhia Aberta e Fechada",
+            lista: [
+              "**Aberta** → pode negociar valores mobiliários no mercado de valores mobiliários",
+              "**Fechada** → não tem autorização para negociar valores mobiliários nesse mercado (Art. 4º LSA)",
+              "**Mercado de valores mobiliários** → bolsa de valores (secundário) + mercado de balcão (primário e secundário)"
+            ]
+          },
+          // 17 - constituição
+          {
+            tipo: "topico",
+            titulo: "Constituição da S.A.",
+            lista: [
+              "**Requisitos preliminares** (Art. 80 LSA) → subscrição de todas as ações do capital por pelo menos 2 pessoas",
+              "Realização de 10% do preço de emissão das ações subscritas em dinheiro",
+              "Depósito do valor realizado em dinheiro no Banco do Brasil ou outro banco autorizado pela CVM",
+              "**Registro** → na Junta Comercial (Art. 94 LSA)"
+            ]
+          },
+          // 18 - valores mobiliários
+          {
+            tipo: "topico",
+            titulo: "Valores Mobiliários",
+            lista: [
+              "**Ações** → os mais comuns, e o único título pelo qual se divide o capital social",
+              "**Debêntures** → títulos de crédito de empréstimo feito pela sociedade a terceiros, com direito contra a emissora (Art. 52 LSA)",
+              "**Bônus de subscrição** → títulos negociáveis com direito de preferência na compra de novas ações, em prazo e preço definidos (Arts. 75 a 79)",
+              "**Partes beneficiárias** → títulos sem valor nominal, de sociedades fechadas, estranhos ao capital (Arts. 46 a 49)",
+              "Dão direito a participar dos lucros, mas não os direitos do acionista, exceto fiscalização"
+            ]
+          },
+          // 19 - responsabilidade administradores
+          {
+            tipo: "topico",
+            titulo: "Responsabilidade dos Administradores",
+            lista: [
+              "Não respondem por **ato regular** de gestão",
+              "Respondem civilmente se agirem com **dolo ou culpa** dentro de suas atribuições, ou com violação de lei ou estatuto",
+              "Não respondem por atos ilícitos de outros administradores, salvo conivência, negligência em descobri-los ou omissão em impedi-los",
+              "**Ação de responsabilidade** → cabe à companhia, decidida em assembleia",
+              "Se a assembleia decidir não promover a ação, acionistas com no mínimo **5%** do capital podem fazê-lo",
+              "Se passarem **3 meses** sem ação, qualquer acionista pode promovê-la"
+            ]
+          },
+          // 20 - órgãos
+          {
+            tipo: "topico",
+            titulo: "Órgãos da S.A.",
+            lista: [
+              "Administração → **Diretoria** + **Conselho de Administração** (se existir) + **Conselho Fiscal**",
+              "**Assembleia geral** → órgão máximo, decide os negócios do objeto da companhia",
+              "A assembleia é convocada pela administração, com anúncio publicado 3 vezes",
+              "**Conselho de administração** → colegiado de deliberação, obrigatório em companhia aberta, sociedade de economia mista e capital autorizado, e facultativo em fechada",
+              "Tem no mínimo 3 membros, eleitos pela assembleia, gestão de 3 anos com reeleição",
+              "Competências → orientar negócios, eleger e fiscalizar diretores, convocar assembleia, emitir ações ou bônus, autorizar venda de ativo não circulante e escolher auditores",
+              "**Diretoria** → órgão de representação, não deliberativo, com no mínimo 2 membros e mandato de 3 anos",
+              "Eleita pelo conselho de administração ou, sem ele, pela assembleia",
+              "**Conselho fiscal** → existência obrigatória e funcionamento facultativo, salvo na sociedade de economia mista, onde é permanente"
+            ]
+          },
+          // 21 - imagem órgãos
+          {
+            tipo: "imagem",
+            id: "figura_2_orgaos_sociais",
+            src: "figura_2_orgaos_sociais.png",
+            pasta: "imagens_legislacao/aula_09",
+            num: 2,
+            alt: "Figura 2 – Órgãos sociais: mapa conceitual com quatro órgãos. Assembleia geral: órgão máximo da S/A, pode decidir todos os negócios relativos ao objeto da companhia, convocada pela administração mediante anúncio publicado por 3 vezes (CIA fechada: 8 dias, 1º anúncio e 5 dias, 2º anúncio; CIA aberta: 15 dias, 1 anúncio e 8 dias, 2º anúncio). Conselho de administração: órgão de deliberação colegiado; obrigatório para companhias abertas, sociedade de economia mista e sociedades de capital autorizado; facultativo para companhias fechadas; no mínimo 3 membros (não necessariamente acionistas), eleitos pela assembleia geral, destituíveis a qualquer tempo, gestão de 3 anos (permitida reeleição) e pode existir representante dos empregados; principais competências: orientação dos negócios, eleger e destituir diretores, fiscalizar diretores, convocar a assembleia geral, deliberar sobre emissão de ações ou bônus de subscrição, autorizar a alienação de bens do ativo não circulante, escolher auditores independentes. Diretoria: órgão de representação da companhia (não é órgão colegiado de deliberação); no mínimo 2 membros (não necessariamente acionistas), eleitos pelo conselho de administração ou, se não houver, pela assembleia geral, mandato de 3 anos (permitida reeleição). Conselho fiscal: órgão de existência obrigatória e funcionamento facultativo; com a exceção da sociedade de economia mista, em que o conselho fiscal tem funcionamento permanente. Fonte: Adaptado de Ramos (2014)."
+          },
+          // 22 - assembleia
+          {
+            tipo: "topico",
+            titulo: "Assembleia Geral",
+            lista: [
+              "**Prazos do anúncio** → companhia fechada 8 dias no 1º e 5 dias no 2º, aberta 15 dias no 1º e 8 dias no 2º",
+              "**Convocação pelo conselho fiscal** → se os administradores atrasarem mais de 1 mês, e em casos graves e urgentes (extraordinária)",
+              "**Convocação por qualquer acionista** → se os administradores atrasarem mais de 60 dias",
+              "**Convocação por acionistas com no mínimo 5%** → se os administradores não atenderem o pedido em 8 dias",
+              "**Quórum de instalação** (1ª convocação) → 1/4 do capital com direito a voto",
+              "**Deliberação** → maioria absoluta dos votos",
+              "**Ordinária** → nos 4 primeiros meses após o fim do exercício social",
+              "Competências da ordinária → tomar contas dos administradores, votar as demonstrações contábeis e destinar o lucro líquido e dividendos",
+              "Competências da ordinária → eleger administradores e conselho fiscal e aprovar a correção do capital",
+              "**Extraordinária** → demais casos que exijam deliberação"
+            ]
+          },
+          // 23 - comandita por ações
+          {
+            tipo: "topico",
+            titulo: "Comandita por Ações",
+            lista: [
+              "Sociedade **híbrida**: comandita + anônima",
+              "Regida pelo Código Civil (Arts. 1.090 a 1.092) e pela LSA (Arts. 280 a 284)",
+              "Capital dividido em ações (Art. 1.091 CC e Art. 280 LSA)",
+              "**Nome** → firma ou denominação + `comandita por ações`",
+              "Na firma, só aparece nome de sócio diretor ou gerente, que responde solidária e ilimitadamente",
+              "**Comanditado** → diretor, com responsabilidade ilimitada, solidária e subsidiária",
+              "**Comanditário** → demais sócios",
+              "**Só sócio pode administrar**",
+              "Diretores são nomeados no ato constitutivo, e a destituição exige no mínimo 2/3 do capital",
+              "O diretor destituído continua responsável por **2 anos** pelas obrigações da sua gestão (Art. 1.091 CC e Art. 282 LSA)"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  // aula: Dissolução de sociedades
+  {
+    aula: "Dissolução de sociedades",
+    ideia_central: "A dissolução da sociedade é o procedimento de terminação da personalidade jurídica da sociedade empresária, podendo ser parcial ou total, e é seguida pela liquidação e partilha (dissolução total) ou pela apuração dos haveres (dissolução parcial).",
+    secoes: [
+      {
+        id: "dissolucao_parcial",
+        titulo: "Dissolução e Dissolução Parcial",
+        blocos: [
+          // 1 - conceito
+          {
+            tipo: "topico",
+            titulo: "Conceito e Fases",
+            lista: [
+              "**Dissolução** → fim da personalidade jurídica da sociedade empresária",
+              "Segundo Fábio Ulhôa Coelho, são três fases: **dissolução**, **liquidação** e **partilha**",
+              "**Dissolução** → ato ou fato desencadeante",
+              "**Liquidação** → solução das pendências obrigacionais da sociedade",
+              "**Partilha** → repartição do acervo entre os sócios",
+              "O fim é exceção, e o esperado é a **continuação** da empresa"
+            ]
+          },
+          // 2 - tipos
+          {
+            tipo: "topico",
+            titulo: "Parcial x Total",
+            lista: [
+              "**Dissolução parcial** → rompe o vínculo de um sócio, e a sociedade continua",
+              "**Dissolução total** → extingue a sociedade e sua personalidade jurídica",
+              "**Parcial** → causas ligadas a situações pessoais dos sócios",
+              "**Total** → causas ligadas à sociedade ou à vontade coletiva dos sócios"
+            ]
+          },
+          // 3 - causas parcial
+          {
+            tipo: "lista",
+            itens: [
+              "**Causas da dissolução parcial** → morte de sócio, retirada, exclusão, falência do sócio e liquidação da quota a pedido de credor particular"
+            ]
+          },
+          // 4 - morte
+          {
+            tipo: "topico",
+            titulo: "Morte do Sócio",
+            lista: [
+              "Provoca a retirada do sócio se nenhum sucessor quiser substituí-lo",
+              "Os sucessores são **livres** para ingressar ou não, sem obrigação",
+              "Se quiserem ingressar, precisam da concordância dos demais sócios",
+              "Havendo ingresso, não há razão para dissolução"
+            ]
+          },
+          // 5 - retirada
+          {
+            tipo: "topico",
+            titulo: "Retirada de Sócio",
+            lista: [
+              "**Prazo indeterminado** → o sócio sai a qualquer tempo, com aviso prévio de **60 dias** aos demais",
+              "**Prazo determinado** → a saída antes do fim exige **justa causa** comprovada em juízo"
+            ]
+          },
+          // 6 - exclusão
+          {
+            tipo: "topico",
+            titulo: "Exclusão de Sócio",
+            lista: [
+              "Cabe contra o sócio que não cumpre a obrigação de colaborar, como integralizar sua parte no prazo combinado",
+              "Os demais sócios decidem a exclusão, que pode ser **extrajudicial**",
+              "A exclusão exige causa prevista em lei, nunca a mera vontade dos demais sócios",
+              "**Art. 1.030** → exclusão judicial por falta grave no cumprimento das obrigações ou por incapacidade superveniente"
+            ]
+          },
+          // 7 - falência e credor
+          {
+            tipo: "topico",
+            titulo: "Falência e Credor do Sócio",
+            lista: [
+              "**Sócio falido** → excluído de pleno direito, com apuração real do seu patrimônio (Art. 1.030, parágrafo único)",
+              "**Credor particular do sócio** → pode pedir a liquidação da quota do devedor se a sociedade não estiver dissolvida (Art. 1.026, parágrafo único)",
+              "O valor é apurado em balanço especial (Art. 1.031) e depositado em dinheiro no juízo da execução em até **90 dias**"
+            ]
+          }
+        ]
+      },
+      {
+        id: "dissolucao_total",
+        titulo: "Dissolução Total",
+        blocos: [
+          // 8 - causas
+          {
+            tipo: "topico",
+            titulo: "Causas da Dissolução Total",
+            lista: [
+              "Elencadas por Gladson Mamede: vontade dos sócios, vencimento do prazo, objeto ilícito, falência, inexequibilidade do objeto, unipessoalidade e anulação da constituição",
+              "Também podem decorrer de previsão no contrato ou de motivos ligados à atividade",
+              "O contrato pode prever a dissolução por redução do número de sócios ou frustração do lucro"
+            ]
+          },
+          // 9 - vontade
+          {
+            tipo: "topico",
+            titulo: "Vontade dos Sócios",
+            lista: [
+              "Concordância geral para apurar o saldo do patrimônio comum, pagar o passivo e encerrar a pessoa jurídica",
+              "Pode ocorrer antes do prazo determinado",
+              "**S.A.** → decidida em assembleia geral extraordinária",
+              "**Limitada** → exige quórum de **3/4**"
+            ]
+          },
+          // 10 - prazo objeto falência
+          {
+            tipo: "topico",
+            titulo: "Prazo, Objeto Ilícito e Falência",
+            lista: [
+              "**Vencimento do prazo** → fim da duração prevista da sociedade",
+              "**Objeto ilícito** → a atividade se tornou ilícita",
+              "**Falência da sociedade** → falta capital para honrar os encargos, e a dissolução é judicial"
+            ]
+          },
+          // 11 - inexequibilidade
+          {
+            tipo: "topico",
+            titulo: "Inexequibilidade do Objeto",
+            lista: [
+              "**Art. 1.034, II** → dissolução judicial a pedido de qualquer sócio se o fim social foi exaurido ou é inexequível",
+              "Também pode ser **extrajudicial** se a sociedade perde aptidão econômica ou o objeto deixa de existir",
+              "**S.A.** → tende a ser judicial",
+              "**Limitada** → o desacordo entre sócios que desgasta a empresa pode ser enquadrado aqui"
+            ]
+          },
+          // 12 - unipessoalidade
+          {
+            tipo: "topico",
+            titulo: "Unipessoalidade e Anulação",
+            lista: [
+              "**Unipessoalidade** → todas as quotas reunidas em uma só pessoa, física ou jurídica",
+              "**Art. 1.033, IV** → dissolve-se se a pluralidade não for reconstituída em **180 dias**",
+              "Passado o prazo, a sociedade entra em liquidação",
+              "**Anulação da constituição ou dos registros** → a sentença de anulação ou nulidade tem efeito de dissolução",
+              "Sua execução é a liquidação, que extingue a personalidade jurídica"
+            ]
+          }
+        ]
+      },
+      {
+        id: "liquidacao_haveres",
+        titulo: "Liquidação, Partilha e Apuração dos Haveres",
+        blocos: [
+          // 13 - fase seguinte
+          {
+            tipo: "topico",
+            titulo: "Fase Posterior",
+            lista: [
+              "A dissolução não é a última fase",
+              "**Dissolução total** → segue-se liquidação e partilha",
+              "**Dissolução parcial** → segue-se apuração dos haveres"
+            ]
+          },
+          // 14 - liquidação
+          {
+            tipo: "topico",
+            titulo: "Liquidação e Partilha",
+            lista: [
+              "**Liquidação** → levantamento geral do patrimônio, apuração do ativo e pagamento das dívidas",
+              "**Partilha** → divisão do que sobra entre os sócios, na proporção de suas partes",
+              "**Liquidação judicial** → quando os sócios discordam sobre a dissolução",
+              "**Liquidação extrajudicial** → quando há acordo sobre a razão da dissolução",
+              "Na dissolução total: executa-se o ativo, quita-se o passivo, divide-se o remanescente e, ao fim, termina a personalidade jurídica"
+            ]
+          },
+          // 15 - liquidante
+          {
+            tipo: "topico",
+            titulo: "Liquidante",
+            lista: [
+              "Na liquidação, a personalidade fica limitada aos atos para resolver as obrigações",
+              "O **liquidante** (liquidatário) substitui o administrador e representa a sociedade, judicial e extrajudicialmente",
+              "Tem obrigações e responsabilidade análogas às do administrador",
+              "Seus atos são fiscalizados pelos sócios, e ele deve prestar contas",
+              "Pode praticar todos os atos necessários à liquidação"
+            ]
+          },
+          // 16 - apuração
+          {
+            tipo: "topico",
+            titulo: "Apuração dos Haveres",
+            lista: [
+              "**Apuração dos haveres** → apuração real do patrimônio para determinar o valor da participação do sócio que sai",
+              "Não busca extinguir a sociedade, e sim definir o valor devido ao retirante",
+              "**Art. 1.031** → a quota, pelo montante realizado, é liquidada pela situação patrimonial da data da resolução, em balanço especial",
+              "**§1º** → o capital social é reduzido, salvo se os demais sócios suprirem o valor da quota",
+              "**§2º** → a quota é paga em dinheiro em **90 dias** da liquidação, salvo acordo ou contrato em contrário",
+              "O retirante recebe o mesmo que receberia na dissolução total, para evitar enriquecimento ilícito dos demais sócios"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  // aula: Falência
+  {
+    aula: "Falência",
+    ideia_central: "A falência é o instituto do direito empresarial, regulado pela Lei nº 11.101/2005, aplicável ao devedor empresário e à sociedade empresária insolvente, que afasta o devedor de suas atividades para preservar e otimizar a utilização produtiva dos bens, ativos e recursos, pagando os credores conforme a ordem legal de preferência.",
+    secoes: [
+      {
+        id: "conceito_principios_juizo",
+        titulo: "Conceito, Princípios e Juízo Falimentar",
+        blocos: [
+          // 1 - conceito
+          {
+            tipo: "topico",
+            titulo: "Conceito",
+            lista: [
+              "**Falência** → instituto cabível só ao devedor **empresário** e à sociedade empresária",
+              "Regulada pela **Lei nº 11.101/2005** (LRE)",
+              "Visa organizar a situação do devedor insolvente, para que os credores não fiquem totalmente no prejuízo",
+              "**Art. 75** → afasta o devedor da atividade para preservar e otimizar o uso produtivo de bens, ativos e recursos, inclusive intangíveis",
+              "Serve de mecanismo de controle da economia, excluindo empresários sem sucesso",
+              "As obrigações do falido são extintas mesmo que as dívidas não sejam totalmente pagas"
+            ]
+          },
+          // 2 - princípios
+          {
+            tipo: "topico",
+            titulo: "Princípios da Falência",
+            lista: [
+              "***Par conditio creditorum*** → tratamento igualitário entre os credores",
+              "**Maximização dos ativos** → buscar a maior quantia possível para preservar e otimizar os bens e recursos produtivos",
+              "**Celeridade e economia processual** → juízo universal, publicidade eficaz e organização do processo",
+              "**Vinculação patrimonial** → todos os bens e direitos do devedor ficam comprometidos com o pagamento dos credores"
+            ]
+          },
+          // 3 - falência x RJ
+          {
+            tipo: "topico",
+            titulo: "Falência x Recuperação Judicial",
+            lista: [
+              "**Falência** → gera o fim da atividade",
+              "**Falência** → o devedor perde o direito de administrar e dispor dos bens",
+              "**Recuperação judicial** → possibilita a continuidade da atividade",
+              "**Recuperação judicial** → devedor e administradores são mantidos, sob fiscalização do comitê e do administrador judicial, se houver"
+            ]
+          },
+          // 4 - juízo
+          {
+            tipo: "topico",
+            titulo: "Juízo Falimentar",
+            lista: [
+              "**Indivisível** → em regra, julga todas as ações sobre bens, interesses e negócios do falido",
+              "**Exceções** → causas trabalhistas, causas fiscais, ações de quantia ilíquida e ações em que o falido é autor ou litisconsorte ativo, não reguladas pela LRE",
+              "**Universal** → uma regra única para todos os credores (Art. 76)",
+              "**Foro** → juízo do local do principal estabelecimento do devedor, ou da filial de empresa com sede no exterior"
+            ]
+          },
+          // 5 - polos
+          {
+            tipo: "topico",
+            titulo: "Quem Pede e Quem Responde",
+            lista: [
+              "**Polo ativo** (Art. 97) → o próprio devedor (**autofalência**), cônjuge sobrevivente, herdeiro, inventariante, quotista ou acionista e qualquer credor",
+              "O credor empresário deve provar a regularidade de sua atividade",
+              "**Polo passivo** (Art. 1º) → só empresários e sociedades empresárias"
+            ]
+          }
+        ]
+      },
+      {
+        id: "pressupostos_efeitos",
+        titulo: "Pressupostos, Termo Legal e Efeitos",
+        blocos: [
+          // 6 - pressupostos
+          {
+            tipo: "topico",
+            titulo: "Pressupostos",
+            lista: [
+              "Devedor **empresário**",
+              "Estado de **insolvência**, que é a incapacidade jurídica de pagar as dívidas",
+              "**Sentença declaratória de falência**",
+              "A insolvência se caracteriza por impontualidade injustificada, atos de falência e execução frustrada"
+            ]
+          },
+          // 7 - exclusões
+          {
+            tipo: "topico",
+            titulo: "Quem Não Se Sujeita (Art. 2º)",
+            lista: [
+              "Sociedades simples",
+              "Cooperativas e cooperativas de crédito",
+              "Consórcios",
+              "Instituições financeiras",
+              "Operadoras de planos de saúde",
+              "Sociedades de capitalização e seguradoras",
+              "Entidades de previdência complementar",
+              "Profissionais liberais e sociedades de advogados",
+              "Empresas públicas e sociedades de economia mista"
+            ]
+          },
+          // 8 - sentença
+          {
+            tipo: "topico",
+            titulo: "Sentença e Recursos",
+            lista: [
+              "A sentença fixa o **termo legal** da falência",
+              "Suspende as ações e execuções contra o falido",
+              "Proíbe atos de disposição ou oneração de bens do falido",
+              "Manda anotar a falência no registro, como falido",
+              "**Decisão que decreta a falência** → cabe agravo de instrumento",
+              "**Sentença que julga improcedente o pedido** → cabe apelação"
+            ]
+          },
+          // 9 - termo legal
+          {
+            tipo: "topico",
+            titulo: "Termo Legal e Atos Ineficazes",
+            lista: [
+              "**Termo legal** → período fixado pelo juiz, de no máximo **90 dias** antes do marco inicial",
+              "Marco inicial → pedido de falência, pedido de recuperação judicial ou protesto por falta de pagamento",
+              "Os atos do devedor nesse período podem ser considerados **ineficazes** (Arts. 129 e 130)",
+              "Pagamento de dívidas vincendas",
+              "Pagamento de dívidas vencidas por forma não prevista no contrato",
+              "Constituição de garantia real para dívida anterior",
+              "Atos gratuitos e renúncia a herança ou legado, até **2 anos** antes da falência",
+              "Venda de estabelecimento sem consentimento expresso ou pagamento de todos os credores, se não restarem bens suficientes",
+              "Atos sobre imóveis, salvo prenotação anterior"
+            ]
+          },
+          // 10 - suspensão e administração
+          {
+            tipo: "topico",
+            titulo: "Suspensão das Ações e Administração",
+            lista: [
+              "A decretação suspende a prescrição e as ações e execuções contra o devedor, inclusive as dos credores particulares do sócio",
+              "**Juiz** → conduz o processo, pode autorizar a venda antecipada de bens e nomeia o administrador judicial",
+              "**Ministério Público** → fiscal da lei",
+              "**Órgãos** → administrador judicial, comitê de credores e assembleia geral de credores"
+            ]
+          },
+          // 11 - efeitos
+          {
+            tipo: "topico",
+            titulo: "Efeitos da Sentença",
+            lista: [
+              "**Arts. 102 e 103** → falência dos sócios de responsabilidade ilimitada",
+              "O devedor perde o direito de administrar e dispor dos bens",
+              "O devedor fica inabilitado para atividade empresarial"
+            ]
+          },
+          // 12 - restituição
+          {
+            tipo: "topico",
+            titulo: "Restituição de Bens de Terceiros",
+            lista: [
+              "O proprietário pode pedir a restituição dos bens em poder do devedor na data da falência",
+              "Cabe restituição da coisa vendida a crédito e entregue ao devedor nos **15 dias** antes do pedido de falência, ou seu valor em dinheiro",
+              "Cabe restituição do adiantamento a contrato de câmbio para exportação",
+              "Cabe restituição dos valores entregues por contratante de boa-fé, se o contrato for revogado ou ineficaz"
+            ]
+          }
+        ]
+      },
+      {
+        id: "orgaos_ordem_encerramento",
+        titulo: "Órgãos, Ordem dos Créditos e Encerramento",
+        blocos: [
+          // 13 - imagem
+          {
+            tipo: "imagem",
+            id: "figura_1_orgaos_da_falencia",
+            src: "figura_1_orgaos_da_falencia.png",
+            pasta: "imagens_legislacao/aula_11",
+            num: 1,
+            alt: "Figura 1 – Órgãos da falência: mapa conceitual com três órgãos. Assembleia geral de credores: órgão colegiado que delibera sobre matérias que afetam os interesses dos credores; presidida pelo administrador judicial; classes de credores (titulares de crédito): 1 – derivados da legislação do trabalho ou de acidentes de trabalho, 2 – com garantia real, 3 – quirografários + com privilégio (geral ou especial) + subordinados, 4 – enquadrados como microempresa (ME) ou empresa de pequeno porte (EPP); quóruns: 1ª convocação: maior que 1/2 dos créditos de cada classe, 2ª convocação: qualquer quantidade; aprovação (regra geral): maior que 1/2 dos votos presentes (voto proporcional ao crédito). Comitê de credores: é facultativo; composição: representante indicado pela classe de credores (trabalhistas; com garantia real + privilégio especial; quirografários + com privilégio geral; enquadrados como ME ou EPP); principais atribuições: fiscalizar as atividades e examinar as contas do administrador judicial e zelar pelo bom andamento do processo e cumprimento da lei. Administrador judicial: órgão auxiliar do juiz; preferencialmente advogados, administradores, contadores, pessoa jurídica autorizada; remuneração fixada pelo juiz, observados a capacidade de pagamento do devedor, complexidade do trabalho e valores de mercado (créditos devidos ao administrador judicial e seus auxiliares serão extraconcursais); funções: na falência, administrar a sociedade (o devedor é afastado); na recuperação judicial, fiscalizar as atividades da empresa e o cumprimento da recuperação judicial. Fonte: Adaptado de Ramos (2014)."
+          },
+          // 14 - assembleia
+          {
+            tipo: "topico",
+            titulo: "Assembleia Geral de Credores",
+            lista: [
+              "Órgão colegiado que delibera sobre matérias de interesse dos credores, presidido pelo administrador judicial",
+              "**Classe 1** → créditos trabalhistas e de acidente de trabalho",
+              "**Classe 2** → créditos com garantia real",
+              "**Classe 3** → quirografários, com privilégio (geral ou especial) e subordinados",
+              "**Classe 4** → credores ME e EPP",
+              "**1ª convocação** → mais da metade dos créditos de cada classe",
+              "**2ª convocação** → qualquer quantidade",
+              "**Aprovação** → mais da metade dos votos presentes, com voto proporcional ao crédito"
+            ]
+          },
+          // 15 - comitê
+          {
+            tipo: "topico",
+            titulo: "Comitê de Credores",
+            lista: [
+              "Órgão **facultativo**",
+              "Tem um representante de cada classe: trabalhistas, garantia real e privilégio especial, quirografários e privilégio geral, ME e EPP",
+              "Fiscaliza as atividades e examina as contas do administrador judicial",
+              "Zela pelo bom andamento do processo e pelo cumprimento da lei"
+            ]
+          },
+          // 16 - administrador judicial
+          {
+            tipo: "topico",
+            titulo: "Administrador Judicial",
+            lista: [
+              "Órgão auxiliar do juiz, preferencialmente advogado, administrador, contador ou pessoa jurídica autorizada",
+              "Remuneração fixada pelo juiz, conforme capacidade de pagamento do devedor, complexidade do trabalho e valores de mercado",
+              "Os créditos do administrador e seus auxiliares são **extraconcursais**",
+              "**Na falência** → administra a sociedade, pois o devedor é afastado",
+              "**Na recuperação judicial** → fiscaliza as atividades e o cumprimento do plano"
+            ]
+          },
+          // 17 - ordem
+          {
+            tipo: "topico",
+            titulo: "Ordem de Pagamento (Art. 83)",
+            lista: [
+              "1º → créditos **extraconcursais**, surgidos durante a falência",
+              "2º → créditos trabalhistas, até **150 salários mínimos** por credor, e de acidente de trabalho",
+              "3º → créditos com **garantia real**, até o limite do bem gravado",
+              "4º → créditos **tributários**, exceto multas",
+              "5º → créditos com **privilégio especial**",
+              "6º → créditos com **privilégio geral**",
+              "7º → créditos **quirografários**",
+              "8º → multas contratuais e penas pecuniárias (penais, administrativas e tributárias)",
+              "9º → créditos **subordinados**"
+            ]
+          },
+          // 18 - encerramento
+          {
+            tipo: "topico",
+            titulo: "Encerramento",
+            lista: [
+              "Ocorre após a realização do ativo e o pagamento dos credores",
+              "O administrador judicial apresenta o relatório final",
+              "O juiz encerra a falência por **sentença**",
+              "O prazo prescricional das obrigações do falido volta a correr no dia do trânsito em julgado da sentença de encerramento"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  // aula: Recuperação judicial e extrajudicial
+  {
+    aula: "Recuperação judicial e extrajudicial",
+    ideia_central: "A recuperação empresarial, regulada pela Lei nº 11.101/2005 (LRE), oferece ao devedor duas vias para superar a crise e preservar a empresa: a recuperação judicial, com plano e acompanhamento do juiz por dois anos, e a recuperação extrajudicial, acordo entre devedor e credores com fim homologatório, mais célere e sem assembleia de credores.",
+    secoes: [
+      {
+        id: "recuperacao_judicial",
+        titulo: "Recuperação Judicial",
+        blocos: [
+          // 1 - objetivo
+          {
+            tipo: "topico",
+            titulo: "Objetivo e Regulação",
+            lista: [
+              "Criada pela **Lei nº 11.101/2005 (LRE)**, substituiu a antiga **concordata**",
+              "Permite à empresa em crise acordar com os credores",
+              "**Art. 47** → viabilizar a superação da crise econômico-financeira",
+              "Mantém a fonte produtora, o emprego dos trabalhadores e os interesses dos credores",
+              "Preserva a empresa, sua função social e o estímulo à atividade econômica",
+              "O credor participa de todas as fases e pode consentir ou não"
+            ]
+          },
+          // 2 - requisitos
+          {
+            tipo: "topico",
+            titulo: "Quem Pede e Requisitos (Art. 48)",
+            lista: [
+              "**Sujeito ativo** → só o **devedor** (empresário ou sociedade empresária)",
+              "O credor só pode pedir a **falência**",
+              "Exercer regularmente a atividade há **mais de 2 anos**",
+              "Não ser falido, ou ter as responsabilidades extintas por sentença transitada em julgado",
+              "Não ter obtido recuperação judicial há menos de **5 anos**",
+              "Não ter sido condenado por crime falimentar, nem ter administrador ou sócio controlador condenado",
+              "Os requisitos são **cumulativos**"
+            ]
+          },
+          // 3 - foro
+          {
+            tipo: "topico",
+            titulo: "Foro",
+            lista: [
+              "Juízo do local do **principal estabelecimento** do devedor",
+              "Ou da **filial de empresa com sede no exterior**",
+              "O principal estabelecimento não é necessariamente a matriz"
+            ]
+          },
+          // 4 - créditos sujeitos
+          {
+            tipo: "topico",
+            titulo: "Créditos Sujeitos e Exceções",
+            lista: [
+              "**Art. 49** → sujeitam-se todos os créditos existentes na data do pedido, vencidos ou não",
+              "**Exceção** → créditos tributários (Art. 6º, §7º, e Art. 57)",
+              "**Exceção** → credor proprietário fiduciário",
+              "**Exceção** → credor arrendador mercantil",
+              "**Exceção** → proprietário ou promitente vendedor de imóvel com cláusula de irrevogabilidade ou irretratabilidade (Art. 49, §3º)",
+              "**Exceção** → credor de adiantamento de contrato de câmbio (Art. 49, §4º)"
+            ]
+          },
+          // 5 - meios
+          {
+            tipo: "topico",
+            titulo: "Meios de Recuperação (Art. 50)",
+            lista: [
+              "Rol **exemplificativo**",
+              "Prazos e condições especiais para pagar obrigações vencidas ou vincendas",
+              "Cisão, incorporação, fusão ou transformação da sociedade, subsidiária integral e cessão de cotas ou ações",
+              "Alteração do controle societário e do contrato",
+              "Substituição de administradores e eleição separada de administradores pelos credores, com poder de veto",
+              "Aumento de capital e conversão de dívida em capital social",
+              "Trespasse ou arrendamento de estabelecimento, inclusive a sociedade dos empregados",
+              "Redução salarial, compensação de horários e redução da jornada, por acordo ou convenção coletiva",
+              "Dação em pagamento ou novação de dívidas",
+              "Sociedade de credores e sociedade de propósito específico para adjudicar ativos",
+              "Venda parcial de bens e venda integral da devedora (unidade produtiva isolada)",
+              "Equalização de encargos financeiros, usufruto da empresa, administração compartilhada e emissão de valores mobiliários"
+            ]
+          },
+          // 6 - prazo
+          {
+            tipo: "topico",
+            titulo: "Prazo e Acompanhamento (Art. 61)",
+            lista: [
+              "O plano pode durar mais de 2 anos",
+              "Os **2 anos** são o período de **acompanhamento judicial**, contados da concessão",
+              "O devedor fica em recuperação até cumprir as obrigações do plano que vencerem em até 2 anos",
+              "Terminado o prazo, o juiz encerra a recuperação por **sentença**",
+              "Descumprir o plano nesse prazo causa a **convolação em falência** (Art. 61, §1º, e Art. 73)",
+              "A convolação só ocorre se o descumprimento se der dentro dos 2 anos"
+            ]
+          },
+          // 7 - convolação
+          {
+            tipo: "topico",
+            titulo: "Convolação em Falência (Art. 73)",
+            lista: [
+              "O juiz decreta a falência durante a recuperação, no próprio processo",
+              "Por deliberação da assembleia geral de credores",
+              "Se o devedor não apresentar o plano no prazo do Art. 53",
+              "Se o plano dos credores for rejeitado, nos termos do Art. 56, §7º, e do Art. 58-A",
+              "Por descumprimento de obrigação do plano (Art. 61, §1º)",
+              "Por descumprimento dos parcelamentos do Art. 68 ou da transação do Art. 10-C da Lei nº 10.522/2002",
+              "Por esvaziamento patrimonial que cause liquidação substancial da empresa, em prejuízo de credores não sujeitos à recuperação, inclusive as Fazendas Públicas"
+            ]
+          }
+        ]
+      },
+      {
+        id: "recuperacao_extrajudicial",
+        titulo: "Recuperação Extrajudicial",
+        blocos: [
+          // 8 - conceito
+          {
+            tipo: "topico",
+            titulo: "Conceito e Regulação",
+            lista: [
+              "Instituto novo da LRE, regulado nos **Arts. 161 a 167**",
+              "No Decreto-lei 7.661/1945, acordos desse tipo eram alvo de penalidades",
+              "**Acordo** entre o devedor e os credores (ou grupo de credores), com **fim homologatório**",
+              "O juiz **homologa** o acordo, mesmo ele sendo feito fora do processo judicial",
+              "A LRE incentiva a **solução de mercado**"
+            ]
+          },
+          // 9 - vantagens
+          {
+            tipo: "topico",
+            titulo: "Vantagens",
+            lista: [
+              "Processo mais **célere** e eficiente",
+              "**Não há** assembleia de credores",
+              "Não há previsão legal de atuação do Ministério Público, salvo violação das leis",
+              "Afasta a falência"
+            ]
+          },
+          // 10 - imagem vantagens
+          {
+            tipo: "imagem",
+            id: "figura_1_vantagens_da_recuperacao_extrajudicial",
+            src: "figura_1_vantagens_da_recuperacao_extrajudicial.png",
+            pasta: "imagens_legislacao/aula_12",
+            num: 1,
+            alt: "Figura 1 – Vantagens da recuperação extrajudicial: quatro losangos coloridos. Processo mais célere e eficiente; Não existe a figura da assembleia de credores; Não existe previsão legal da atuação/fiscalização do Ministério Público, salvo nos casos de violação das leis; Afasta a existência da falência. Fonte: Autora."
+          },
+          // 11 - requisitos
+          {
+            tipo: "topico",
+            titulo: "Requisitos (Art. 161)",
+            lista: [
+              "O devedor deve cumprir os requisitos do **Art. 48**, os mesmos da recuperação judicial",
+              "Atividade regular há mais de 2 anos",
+              "Não ser falido, ou ter as responsabilidades extintas",
+              "Não ter obtido recuperação judicial há menos de 5 anos",
+              "Sem condenação por crime falimentar do devedor, administrador ou sócio",
+              "**§3º** → não pode pedir homologação com recuperação judicial pendente",
+              "**§3º** → nem se obteve recuperação judicial ou homologação de outro plano extrajudicial há menos de **2 anos**",
+              "Preenchidos os requisitos, o plano segue para **homologação judicial**"
+            ]
+          },
+          // 12 - plano
+          {
+            tipo: "topico",
+            titulo: "Plano de Recuperação Extrajudicial",
+            lista: [
+              "Acordo com as condições combinadas entre devedor e credores, contendo os meios de recuperação",
+              "**Art. 161, §1º** → só inclui créditos constituídos até a data do pedido de homologação",
+              "**Art. 161, §2º** → não pode prever pagamento antecipado de dívidas",
+              "**Art. 163, §5º** → não pode afastar a variação cambial sem anuência do credor",
+              "Exige tratamento igualitário entre os credores",
+              "**Art. 163, §4º** → alienar, suprimir ou substituir garantia real exige autorização do credor garantido",
+              "Pode obrigar todos os credores abrangidos se assinado por credores com mais da metade dos créditos de cada espécie"
+            ]
+          },
+          // 13 - não sujeitos
+          {
+            tipo: "topico",
+            titulo: "Créditos Não Sujeitos",
+            lista: [
+              "Créditos tributários",
+              "Créditos trabalhistas e de acidente de trabalho",
+              "Credor proprietário fiduciário",
+              "Credor arrendador mercantil",
+              "Proprietário ou promitente vendedor de imóvel com cláusula de irrevogabilidade ou irretratabilidade",
+              "Credor de adiantamento de contrato de câmbio"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+],
 };

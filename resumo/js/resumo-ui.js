@@ -10,7 +10,7 @@
 import { resolveIcone, parseSemestre } from '../../src/global.js';
 import { playSound } from '../../shared/js/audio/audio-api.js';
 import { State, esc, parseInline, contarAulasAP1, aplicarNumeracaoAP } from './resumo-utils.js';
-import { abrirModal, abrirModalResumao, abrirModalProfessor } from './resumo-reader.js';
+import { abrirModal, abrirModalResumao, abrirModalProfessor, abrirLeituraContinua } from './resumo-reader.js';
 import { renderExtra, temExtra } from './resumo-extra.js';
 
 /* ══════════════════════════════════════════════
@@ -285,6 +285,7 @@ export function mostrarEstado(estado) {
   document.getElementById('state-empty').style.display      = estado === 'empty'      ? 'flex' : 'none';
   document.getElementById('resumos-grid').style.display     = estado === 'grid'       ? 'grid' : 'none';
   // Modo Extra: central de recursos (js/resumo-extra.js) — container próprio, fora do grid de aulas.
+  if (estado !== 'grid') document.querySelector('#hero-stats [data-continuo]')?.setAttribute('hidden', '');
   const extraEl = document.getElementById('extra-panel');
   if (extraEl) extraEl.style.display                        = estado === 'extra'      ? ''     : 'none';
 
@@ -463,9 +464,16 @@ export function renderHeroStats(total) {
       </svg>
       <span class="hero-copy-btn__label">Copiar tudo</span>
     </button>` : '';
+  const continuoHtml = total > 1 ? `
+    <button class="hero-copy-btn hero-continuo-btn" type="button" data-continuo hidden data-tip="Leitura contínua" aria-label="Leitura contínua">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="6" y="3" width="12" height="7" rx="1.5"/><rect x="6" y="14" width="12" height="7" rx="1.5"/><path d="M12 10v4"/>
+      </svg>
+    </button>` : '';
   c.innerHTML = disc
-    ? `<div class="stat-pill">${resolveIcone(disc.icone)} ${disc.nome}</div>${copyAllHtml}`
+    ? `<div class="stat-pill">${resolveIcone(disc.icone)} ${disc.nome}</div>${continuoHtml}${copyAllHtml}`
     : '';
+  _aplicarBotaoContinuo();
 
   if (sub) sub.textContent = total === 0
     ? `Nenhum resumo disponível para ${disc?.nome ?? 'esta disciplina'} ainda.`
@@ -722,6 +730,48 @@ function _criarCardProfessor(prof, idx) {
   return card;
 }
 
+/* ══════════════════════════════════════════════
+   LEITURA CONTÍNUA — barra acima do grid
+   Só aparece com 2+ aulas no modo atual (respeita o filtro de
+   professor). O botão abre o leitor com todas em sequência.
+══════════════════════════════════════════════ */
+function _minutosAula(aula) {
+  const secoes = aula.secoes ?? [];
+  let blocos = 0;
+  secoes.forEach(s => { blocos += (s.blocos ?? []).length; });
+  return Math.max(2, Math.round(secoes.length * 1.5 + blocos * 0.5));
+}
+
+let _continuoItens = [];
+
+function _atualizarBarraContinua(itens) {
+  _continuoItens = itens;
+  _aplicarBotaoContinuo();
+}
+
+// Botão discreto ao lado de "Copiar tudo" (criado em renderHeroStats).
+function _aplicarBotaoContinuo() {
+  const btn = document.querySelector('#hero-stats [data-continuo]');
+  if (!btn) return;
+  const itens = _continuoItens;
+  const mostrar = itens.length >= 2 && State.modo !== 'extra';
+  btn.hidden = !mostrar;
+  if (!mostrar) return;
+  const min = itens.reduce((t, it) => t + _minutosAula(it.conteudo), 0);
+  const tempo = min >= 60 ? `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min` : `${min} min`;
+  btn.dataset.tip = `Ler as ${itens.length} aulas em uma tela só, sem parar (~${tempo})`;
+  btn.setAttribute('aria-label', `Leitura contínua: ${btn.dataset.tip}`);
+}
+
+export function initLeituraContinua() {
+  const hero = document.getElementById('hero-stats');
+  if (!hero || hero.dataset.continuoReady) return;
+  hero.dataset.continuoReady = '1';
+  hero.addEventListener('click', e => {
+    if (e.target.closest('[data-continuo]')) abrirLeituraContinua(_continuoItens);
+  });
+}
+
 export function renderGrid() {
   const grid = document.getElementById('resumos-grid');
   if (!grid) return;
@@ -743,6 +793,9 @@ export function renderGrid() {
   const passaFiltroProfessor = idx =>
     !State.professorFiltro || State.aulas[idx]?.professor === State.professorFiltro;
 
+  // Leitura contínua: mesmos itens que viram card, na mesma ordem.
+  const continuo = [];
+
   if (State.modo === 'sintese') {
     State.aulas.forEach((aula, idx) => {
       if (!passaFiltroProfessor(idx)) return;
@@ -751,6 +804,7 @@ export function renderGrid() {
       if (!temSint) return;
       const card = _criarCardSintese(aula, idx);
       grid.appendChild(card);
+      continuo.push({ conteudo: sint, titulo: aula.aula, idx });
     });
   } else if (State.modo === 'resumao') {
     State.resumao.forEach((res, idx) => {
@@ -760,6 +814,7 @@ export function renderGrid() {
       if (!temRes) return;
       const card = _criarCardResumao(res, idx);
       grid.appendChild(card);
+      continuo.push({ conteudo: res, titulo: res.aula, idx });
     });
   } else if (State.modo === 'professor') {
     State.professor.forEach((prof, idx) => {
@@ -769,13 +824,17 @@ export function renderGrid() {
       if (!temProf) return;
       const card = _criarCardProfessor(prof, idx);
       grid.appendChild(card);
+      continuo.push({ conteudo: prof, titulo: prof.aula, idx });
     });
   } else {
     State.aulas.forEach((aula, idx) => {
       if (!passaFiltroProfessor(idx)) return;
       grid.appendChild(_criarCard(aula, idx));
+      continuo.push({ conteudo: aula, titulo: aula.aula, idx });
     });
   }
+
+  _atualizarBarraContinua(continuo);
 
   // Grid vazio só por causa do filtro de professor (havia conteúdo,
   // o filtro que zerou) → reaproveita o estado "sem resultado" que já

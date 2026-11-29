@@ -547,3 +547,11 @@
     transition: opacity var(--sb-duration) var(--sb-ease) !important;
   }
 }
+
+/* v21 — "Tipo de Conteúdo" só aparece depois que o conteúdo carregou
+   (resumo.html nasce com display:none; resumo-ui.js revela). Entrada
+   suave para não "saltar" na sidebar. */
+#modo-header, #modo-list { animation: sidebar-modo-in 0.28s var(--ease-out, ease-out) both; }
+@keyframes sidebar-modo-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #modo-header, #modo-list { animation: none; } }
+

@@ -26,7 +26,7 @@ import '../src/session-tracker.js';
 import { carregarIA } from '../shared/js/ia/carregar-ia.js';
 
 import { State, resolverContexto, renderSemestreBadge } from './js/resumo-utils.js';
-import { renderHeader, renderSidebar, carregarConteudo, setModo, setProfessorFiltro } from './js/resumo-ui.js';
+import { renderHeader, renderSidebar, carregarConteudo, setModo, setProfessorFiltro, initLeituraContinua } from './js/resumo-ui.js';
 import { bindModal, bindTocChrome, bindCopyButton, bindThemeToggle } from './js/resumo-reader.js';
 import { initPdfModal } from './js/pdf/resumo-pdf.js';
 import { initBusca, limparBusca, atualizarContextoBusca, definirEscopoInicial } from './js/resumo-busca.js';
@@ -183,6 +183,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initPdfModal();
   initBusca({ trocarDisciplina });
   initFormatador();
+  initLeituraContinua();   // v21: botão "Ler tudo em sequência"
   // Home: busca nasce em "Todas as disciplinas" — ainda não há uma
   // disciplina "atual" de verdade para restringir a busca a ela.
   if (State.emHome) definirEscopoInicial('todas');

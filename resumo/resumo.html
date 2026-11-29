@@ -5,6 +5,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Resumos — Nexus Study</title>
+
+  <!-- v21 — Zoom antes da primeira pintura. O zoom da área vem de
+       shared/js/utils/zoom.js, que é módulo e só roda DEPOIS do HTML
+       ser pintado: a página aparecia em 100% e "recuava" para 84%.
+       Este bloco aplica o mesmo valor na hora. Mantenha 84 igual a
+       ZOOM_POR_AREA.resumos em zoom.js (o valor salvo pelo usuário
+       em localStorage tem prioridade, como no zoom.js). -->
+  <script>
+    (function () {
+      try {
+        var z = 84, s = JSON.parse(localStorage.getItem('nexus_zoom_por_area') || 'null');
+        if (s && typeof s.resumos === 'number') z = s.resumos;
+        document.documentElement.style.zoom = z + '%';
+      } catch (e) {}
+    })();
+  </script>
   <link rel="icon" type="image/x-icon" href="../shared/img/favicons/resumo/resumo.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -58,6 +74,11 @@
   <!-- Formatador — card na Home + tela da ferramenta (lógica em
        js/formatador/). Depois de resumo-home.css, que ele complementa. -->
   <link rel="stylesheet" href="css/formatador.css" />
+
+  <!-- Leitura contínua — botão "Ler tudo em sequência" + cabeçalho de
+       cada aula dentro do leitor (lógica em js/resumo-ui.js e
+       js/resumo-reader.js#abrirLeituraContinua). -->
+  <link rel="stylesheet" href="css/resumo-continuo.css" />
 
 
   <!-- Preload da IA -->
@@ -125,10 +146,13 @@
            reaproveita _setModo() (resumo.js), a MESMA função já usada
            pelo toggle no topo da página — nenhuma lógica nova de
            troca de conteúdo foi criada aqui, só um novo gatilho. -->
-      <div class="sidebar__header" id="modo-header">
+      <!-- v21: nasce oculto; _atualizarModoSidebar() (resumo-ui.js) o
+           mostra quando o conteúdo da disciplina termina de carregar —
+           antes disso aparecia o título "Tipo de Conteúdo" sozinho. -->
+      <div class="sidebar__header" id="modo-header" style="display:none">
         <span class="sidebar__title">Tipo de Conteúdo</span>
       </div>
-      <nav class="disc-list disc-list--modo" id="modo-list" aria-label="Tipo de conteúdo">
+      <nav class="disc-list disc-list--modo" id="modo-list" aria-label="Tipo de conteúdo" style="display:none">
         <button class="disc-item mode-btn--active" data-modo="completo" type="button">
           <span class="disc-item__info">
             <span class="disc-item__nome">Resumo</span>

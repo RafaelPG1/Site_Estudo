@@ -1352,4 +1352,1173 @@ window.__nexusConteudo = {
 
    ],
 
+simplificado: [
+  // aula: Introdução à Segurança de Redes
+  {
+    aula: "Introdução à Segurança de Redes",
+    ideia_central: "Segurança de redes protege confidencialidade, integridade e disponibilidade contra vulnerabilidades, ameaças e ataques, usando criptografia, autenticação, firewalls, VPNs e protocolos seguros, dentro da legislação brasileira.",
+    secoes: [
+      {
+        id: "ameacas_e_defesas",
+        titulo: "Vulnerabilidades, Ameaças e Ataques",
+        blocos: [
+          // 1 - vulnerabilidade ameaça ataque
+          {
+            tipo: "topico",
+            titulo: "Vulnerabilidade x Ameaça x Ataque",
+            lista: [
+              "**Vulnerabilidade** → fraqueza ou falha explorável (ex.: software desatualizado)",
+              "**Ameaça** → algo ou alguém que pode explorar a fraqueza (ex.: vírus conhecido)",
+              "**Ataque** → exploração efetiva da vulnerabilidade, a ameaça se materializa"
+            ]
+          },
+          // 2 - principais vulnerabilidades
+          {
+            tipo: "lista",
+            itens: [
+              "**Falta de criptografia** → dados trafegam em texto aberto",
+              "**Configurações padrão** → senhas e ajustes de fábrica mantidos",
+              "**Senhas fracas** → exigem senhas fortes e políticas de autenticação",
+              "**Ausência de firewalls e controle de acesso** → rede exposta",
+              "**Software desatualizado** → falhas conhecidas em versões antigas"
+            ]
+          },
+          // 3 - hackers
+          {
+            tipo: "topico",
+            titulo: "Hackers",
+            lista: [
+              "**Hacker** → pessoa com profundo conhecimento técnico em informática, redes e segurança",
+              "**White Hat** → protege sistemas com permissão do dono (hacker ético)",
+              "**Black Hat** → atua de forma ilegal ou maliciosa para roubar dados ou causar prejuízo",
+              "**Grey Hat** → entre o legal e o ilegal, explora sem permissão mas sem intenção maliciosa",
+              "**Hacktivistas** → motivados por causas políticas",
+              "**Script Kiddies** → amadores sem conhecimento profundo",
+              "**Hackers de Estado** → envolvidos em espionagem cibernética"
+            ]
+          },
+          // 4 - principais ataques
+          {
+            tipo: "topico",
+            titulo: "Principais Tipos de Ataques",
+            lista: [
+              "**Malware** → código criado para danificar, roubar dados ou causar instabilidade",
+              "**Malware** inclui vírus, worms, cavalos de Troia, spyware e ransomware",
+              "**Ransomware** → malware que criptografa os dados e exige resgate financeiro",
+              "**Engenharia social** → o atacante manipula pessoas para obter informações ou ações",
+              "**Phishing** → engenharia social em que o atacante se passa por entidade confiável",
+              "**DDoS** → sobrecarga de tráfego que deixa o serviço indisponível",
+              "**Força bruta** → tentativa de inúmeras senhas até acertar, eficaz contra senhas fracas",
+              "**SQL Injection** → código SQL malicioso inserido em campo de entrada sem validação",
+              "**Man-in-the-Middle** → intercepta e pode alterar a comunicação entre duas partes"
+            ]
+          },
+          // 5 - wannacry
+          {
+            tipo: "topico",
+            titulo: "WannaCry",
+            lista: [
+              "**Ransomware** de ataque global em maio de 2017",
+              "Criptografava arquivos e exigia pagamento em Bitcoin",
+              "Espalhava-se sozinho pela vulnerabilidade `EternalBlue`",
+              "A falha estava no protocolo `SMBv1` do Windows",
+              "Falha descoberta pela NSA e vazada pelo grupo Shadow Brokers",
+              "Afetou mais de 200 mil computadores em mais de 150 países"
+            ]
+          },
+          // 6 - medidas segurança
+          {
+            tipo: "topico",
+            titulo: "Barreiras e Medidas de Segurança",
+            lista: [
+              "**Segurança física** → controle de acesso, biometria, câmeras e alarmes",
+              "**Segurança lógica** → criptografia, firewalls, antivírus, `IDS/IPS`, autenticação multifator",
+              "**Controles de acesso** → políticas, permissões, privilégios e gerenciamento de senhas",
+              "**Backups e recuperação de desastres** → backups regulares e planos de recuperação",
+              "**Monitoramento e auditoria** → ferramentas de rede, logs e auditorias periódicas",
+              "**Políticas e treinamento** → conscientização dos colaboradores"
+            ]
+          },
+          // 7 - legislação
+          {
+            tipo: "topico",
+            titulo: "Legislação Brasileira",
+            lista: [
+              "**Lei Carolina Dieckmann** (Lei nº 12.737/2012) → crime de invasão de dispositivo de informática",
+              "**LGPD** (Lei nº 13.709/2018) → regula coleta, armazenamento e compartilhamento de dados pessoais",
+              "**Lei nº 14.155/2021** → agravou invasão de dispositivo, furto e estelionato por meios eletrônicos",
+              "**Lei nº 14.811/2024** → criminalizou bullying e cyberbullying"
+            ]
+          }
+        ]
+      },
+      {
+        id: "criptografia_e_autenticacao",
+        titulo: "Criptografia e Autenticação",
+        blocos: [
+          // 8 - história
+          {
+            tipo: "topico",
+            titulo: "História da Criptografia",
+            lista: [
+              "**Código de César** (c. 58 a.C.) → letras deslocadas por um número fixo no alfabeto",
+              "**Alberti** (1466) → ciframento de Alberti",
+              "**Vigenère** (1586) → cifra polialfabética, difícil de quebrar até o século XIX",
+              "**Guerras Mundiais** → uso intensificado, como a máquina Enigma da Alemanha"
+            ]
+          },
+          // 9 - imagem césar
+          {
+            tipo: "imagem",
+            id: "representacao_visual_cifra_cesar_tabela_substituicao",
+            src: "representacao_visual_cifra_cesar_tabela_substituicao.png",
+            pasta: "imagens_redes2/aula_06",
+            num: 2,
+            alt: "Esquema com deslocamento de letras do alfabeto ilustrando o código de César, e uma tabela quadrada completa de A a Z representando a substituição alfabética usada em cifras polialfabéticas como a de Vigenère"
+          },
+          // 10 - era digital
+          {
+            tipo: "topico",
+            titulo: "Criptografia na Era Digital",
+            lista: [
+              "**Simétrica** → AES, DES, 3DES",
+              "**Assimétrica** → RSA, ECC, DSA",
+              "**Funções hash** → SHA-2, SHA-3",
+              "**Assinaturas digitais** → aplicação da criptografia assimétrica",
+              "**Criptografia** → métodos e algoritmos que tornam a informação ilegível a não autorizados",
+              "Objetivos → confidencialidade, integridade e, às vezes, autenticidade",
+              "**Aplicações** → Wi-Fi (`WPA2`, `WPA3`), conexões web (`SSL/TLS`), discos (BitLocker, VeraCrypt)"
+            ]
+          },
+          // 11 - simétrica
+          {
+            tipo: "topico",
+            titulo: "Criptografia Simétrica",
+            lista: [
+              "Usa a mesma chave secreta para cifrar e decifrar",
+              "Texto plano → texto cifrado no remetente, e o inverso no destinatário",
+              "A segurança depende da proteção da chave",
+              "A chave pode ser entregue por canal seguro ou por canal criptografado (ex.: VPN)",
+              "Em sistemas modernos, a chave simétrica é trocada com criptografia assimétrica",
+              "Emissor cifra a chave com a chave pública do destinatário, que decifra com a privada",
+              "Dois tipos de funcionamento → **cifra de fluxo** e **cifra de bloco**"
+            ]
+          },
+          // 12 - cifra fluxo
+          {
+            tipo: "topico",
+            titulo: "Cifra de Fluxo",
+            lista: [
+              "**Stream Cipher** → cifra bit a bit ou byte a byte",
+              "Gera um `keystream` pseudoaleatório combinado aos dados, geralmente por `XOR`",
+              "Rápida, boa para transmissões contínuas como streaming e tempo real",
+              "Exemplo → `RC4`, historicamente muito usado e hoje inseguro"
+            ]
+          },
+          // 13 - cifra bloco des
+          {
+            tipo: "topico",
+            titulo: "Cifra de Bloco: DES",
+            lista: [
+              "Dados divididos em blocos fixos, cada um processado como unidade",
+              "**DES** → blocos de 64 bits e chave de 56 bits (8 bits de paridade)",
+              "16 rodadas de substituição e permutação",
+              "**Permutação** → reorganizar a ordem dos bits segundo uma tabela predefinida",
+              "Inseguro hoje, pois a chave pequena cai por força bruta",
+              "Obsoleto, mas importante historicamente",
+              "Baseado na **Rede de Feistel**"
+            ]
+          },
+          // 14 - imagem feistel
+          {
+            tipo: "imagem",
+            id: "diagrama_rede_feistel_des",
+            src: "diagrama_rede_feistel_des.png",
+            pasta: "imagens_redes2/aula_06",
+            num: 3,
+            alt: "Diagrama da Rede de Feistel do DES mostrando o bloco de 64 bits dividido em metades R e L de 32 bits, passando por rodadas sucessivas com aplicação de função e XOR, troca de metades, repetição por mais 13 rodadas, até produzir o texto cifrado C"
+          },
+          // 15 - etapas feistel
+          {
+            tipo: "topico",
+            titulo: "Etapas da Rede de Feistel",
+            lista: [
+              "**1ª** → divide o bloco de 64 bits em `L0` e `R0` de 32 bits",
+              "**2ª** → aplica a função `F` sobre `R` com a chave `k` e combina com `L` por `XOR`",
+              "**3ª** → troca as metades (swap)",
+              "**4ª** → repete 16 vezes com subchaves diferentes",
+              "**5ª** → junta `L` e `R`, gerando o texto cifrado"
+            ]
+          },
+          // 16 - 3des aes
+          {
+            tipo: "topico",
+            titulo: "3DES e AES",
+            lista: [
+              "**3DES** → reforça o DES aplicando-o três vezes com 3 chaves",
+              "3DES → cifra com a 1ª chave, decifra com a 2ª e cifra com a 3ª",
+              "3DES é mais seguro que o DES, mas mais lento",
+              "**AES** → substituto moderno do DES",
+              "AES usa blocos de 128 bits e chaves de 128, 192 ou 256 bits",
+              "AES faz 10, 12 ou 14 rodadas com operações de álgebra finita",
+              "AES é rápido, seguro e usado em Wi-Fi, VPNs e criptografia de discos"
+            ]
+          },
+          // 17 - rsa
+          {
+            tipo: "topico",
+            titulo: "Criptografia Assimétrica: RSA",
+            lista: [
+              "**Assimétrica** → par de chaves, pública (cifra) e privada (decifra)",
+              "A chave pública pode ser compartilhada, e a privada deve ficar em segredo",
+              "**RSA** (Rivest-Shamir-Adleman) → baseado na dificuldade de fatorar números primos grandes",
+              "Usado para cifrar mensagens e em assinaturas digitais",
+              "Muito usado em HTTPS, e-mails e VPNs",
+              "Chave pública → `(e, n)` e chave privada → `(d, n)`"
+            ]
+          },
+          // 18 - rsa etapas
+          {
+            tipo: "topico",
+            titulo: "RSA: Etapas",
+            lista: [
+              "Escolha dois primos grandes `p` e `q`",
+              "Calcule `n = p × q`",
+              "Calcule `φ(n) = (p-1)(q-1)` (função totiente de Euler)",
+              "Escolha `e` com `1 < e < φ(n)` e coprimo de `φ(n)` (expoente público)",
+              "Calcule `d` tal que `(d × e) mod φ(n) = 1` (expoente privado)",
+              "**Criptografia** → `C = M^e mod n`",
+              "**Descriptografia** → `M = C^d mod n`, só com a chave privada"
+            ]
+          },
+          // 19 - hash
+          {
+            tipo: "topico",
+            titulo: "Funções Hash",
+            lista: [
+              "**Hash** → transforma uma entrada em sequência fixa de bits, o resumo (hash digest)",
+              "A mesma entrada gera sempre a mesma saída",
+              "Rápida de calcular",
+              "**Irreversível** → não se obtém a entrada a partir do hash",
+              "Pequena mudança na entrada causa grande mudança no hash",
+              "**Colisão** → duas entradas diferentes com o mesmo hash, quase impossível",
+              "Exemplos → `SHA-2` e `SHA-3`"
+            ]
+          },
+          // 20 - assinatura digital
+          {
+            tipo: "topico",
+            titulo: "Assinatura Digital",
+            lista: [
+              "Aplicação da criptografia assimétrica",
+              "**Autenticidade** → sabe-se quem assinou",
+              "**Integridade** → o conteúdo não foi alterado",
+              "**Não repúdio** → o autor não pode negar a assinatura",
+              "Remetente aplica hash à mensagem (ex.: SHA-256)",
+              "Remetente cifra o hash com sua chave privada, gerando a assinatura",
+              "Envia a mensagem original e a assinatura",
+              "Destinatário calcula o hash da mensagem recebida",
+              "Destinatário decifra a assinatura com a chave pública do remetente",
+              "Hashes iguais → mensagem autêntica e íntegra",
+              "Hashes diferentes → mensagem alterada ou assinatura falsa"
+            ]
+          },
+          // 21 - autenticação
+          {
+            tipo: "topico",
+            titulo: "Métodos de Autenticação",
+            lista: [
+              "Verificam a identidade do usuário antes de liberar acesso",
+              "**Conhecimento** → algo que o usuário sabe (senha, PIN)",
+              "**Posse** → algo que ele possui (token, celular)",
+              "**Inerência** → algo que ele é (biometria)",
+              "**MFA** → combina dois ou mais fatores",
+              "**SSO** (Logon Único) → um login para vários aplicativos"
+            ]
+          },
+          // 22 - senha token
+          {
+            tipo: "topico",
+            titulo: "Senha e Token",
+            lista: [
+              "**Senha** → fácil de usar, mas vulnerável a força bruta, phishing e vazamento",
+              "Boas práticas → senhas fortes, troca periódica, não reutilizar",
+              "**Token** → algo que o usuário possui, físico ou digital",
+              "**Hardware token** → dispositivo que gera códigos temporários",
+              "**Software token** → app no celular, como Google Authenticator e Authy",
+              "Token é mais seguro que senha simples, mas pode ser perdido, danificado ou roubado"
+            ]
+          },
+          // 23 - biometria mfa
+          {
+            tipo: "topico",
+            titulo: "Biometria e MFA",
+            lista: [
+              "**Biometria** → digital, rosto, íris, voz",
+              "Biometria é difícil de falsificar e dispensa memorização",
+              "Desvantagens → custo alto, risco à privacidade, dado biométrico não pode ser trocado",
+              "**MFA** → reduz drasticamente o risco de acesso não autorizado",
+              "MFA é mais complexo e exige hardware ou software adicional"
+            ]
+          }
+        ]
+      },
+      {
+        id: "firewall_vpn_protocolos",
+        titulo: "Firewalls, VPN e Protocolos Seguros",
+        blocos: [
+          // 24 - firewall
+          {
+            tipo: "topico",
+            titulo: "Firewall",
+            lista: [
+              "**Firewall** → barreira entre rede confiável (interna) e não confiável (externa)",
+              "Controla tráfego de entrada e saída por regras predefinidas",
+              "Analisa cabeçalhos dos pacotes (IP, porta de origem/destino, protocolo)",
+              "Decide se o pacote é permitido, bloqueado ou redirecionado",
+              "**Filtragem de pacotes** → inspeciona cada pacote que entra ou sai",
+              "**Controle de acesso** → define quais serviços e portas ficam disponíveis",
+              "**Proteção contra ameaças** → bloqueia acessos não autorizados e varreduras de porta"
+            ]
+          },
+          // 25 - imagem firewall
+          {
+            tipo: "imagem",
+            id: "diagrama_fluxo_usuario_firewall_internet",
+            src: "diagrama_fluxo_usuario_firewall_internet.png",
+            pasta: "imagens_redes2/aula_06",
+            num: 4,
+            alt: "Usuário em um computador conectado a um bloco central identificado como FIREWALL, que se conecta a uma nuvem rotulada INTERNET, com setas duplas indicando tráfego de dados em ambos os sentidos"
+          },
+          // 26 - imagem classificação
+          {
+            tipo: "imagem",
+            id: "diagrama_classificacao_firewall_software_hardware",
+            src: "diagrama_classificacao_firewall_software_hardware.png",
+            pasta: "imagens_redes2/aula_06",
+            num: 5,
+            alt: "Diagrama hierárquico com o termo Firewall no topo, ramificando-se em duas caixas abaixo: Softwares e Hardware"
+          },
+          // 27 - firewall software
+          {
+            tipo: "topico",
+            titulo: "Firewalls de Software",
+            lista: [
+              "**Windows** → Windows Defender Firewall, integrado ao sistema",
+              "**Linux** → `iptables`, `firewalld`, `UFW`, com filtragem de pacotes e inspeção de estado",
+              "**macOS** → Application Firewall (PF), bloqueia conexões não autorizadas de aplicativos",
+              "**Multiplataforma** → `pfSense`, baseado em FreeBSD, comum em redes corporativas"
+            ]
+          },
+          // 28 - firewall hardware
+          {
+            tipo: "topico",
+            titulo: "Firewalls de Hardware",
+            lista: [
+              "**Cisco ASA** → corporativo, com VPN, IDS/IPS, controle de acesso e NAT",
+              "**Fortinet FortiGate** → NGFW, integra antivírus, filtragem de conteúdo, VPN e inspeção SSL",
+              "**Sophos XG** → corporativo, com filtragem web e controle de aplicações",
+              "**Palo Alto Networks** → NGFW de alto desempenho, com políticas baseadas em identidade",
+              "**pfSense** → appliance baseado em software livre, com VPN, NAT e IDS",
+              "**WatchGuard Firebox** → corporativo, com proteção de perímetro"
+            ]
+          },
+          // 29 - software x hardware
+          {
+            tipo: "topico",
+            titulo: "Firewall de Software x Hardware",
+            lista: [
+              "**Instalação** → software em cada máquina, hardware em equipamento dedicado",
+              "**Proteção** → software protege o dispositivo, hardware protege toda a rede",
+              "**Custo** → software gratuito ou barato, hardware mais caro",
+              "**Manutenção** → software atualizado máquina a máquina, hardware centralizada",
+              "**Desempenho** → software pode afetar o sistema, hardware tem alto desempenho"
+            ]
+          },
+          // 30 - vpn
+          {
+            tipo: "topico",
+            titulo: "VPN",
+            lista: [
+              "**VPN** (Rede Privada Virtual) → conexão segura e criptografada sobre rede pública",
+              "Cria um \"túnel seguro\" como se os dispositivos estivessem em uma LAN",
+              "**Confidencialidade** → dados criptografados",
+              "**Integridade** → o conteúdo recebido é idêntico ao enviado",
+              "**Autenticidade** → confirma a identidade de cliente e servidor"
+            ]
+          },
+          // 31 - encapsulamento
+          {
+            tipo: "lista",
+            itens: [
+              "O dado original é preparado para envio",
+              "O protocolo VPN encapsula o dado em um novo pacote com cabeçalhos adicionais",
+              "O pacote é criptografado e enviado pela internet",
+              "No destino, é descriptografado e desencapsulado, restaurando o dado original",
+              "O encapsulamento impede terceiros de ver o conteúdo real"
+            ]
+          },
+          // 32 - ssl tls
+          {
+            tipo: "topico",
+            titulo: "Protocolos Seguros: SSL/TLS",
+            lista: [
+              "Aplicam criptografia, autenticação e verificação de integridade",
+              "Os três mais usados → `SSL/TLS`, `IPSec` e `SSH`",
+              "**SSL/TLS** → segurança entre cliente e servidor, base do `https://`",
+              "Atua na camada de transporte (camada 4 do OSI)",
+              "Cria canal seguro entre navegador e servidor",
+              "Usa certificados digitais `X.509` para autenticar o site",
+              "Garante confidencialidade, autenticidade e integridade"
+            ]
+          },
+          // 33 - ipsec
+          {
+            tipo: "topico",
+            titulo: "Protocolos Seguros: IPSec",
+            lista: [
+              "**IPSec** → conjunto de protocolos na camada de rede (camada 3)",
+              "Muito usado em VPNs corporativas",
+              "Oferece autenticação, criptografia e verificação de integridade nos pacotes IP",
+              "**Modo Transporte** → protege só o conteúdo do pacote (entre hosts)",
+              "**Modo Túnel** → encapsula o pacote inteiro (VPNs site-to-site)"
+            ]
+          },
+          // 34 - ssh
+          {
+            tipo: "topico",
+            titulo: "Protocolos Seguros: SSH",
+            lista: [
+              "**SSH** → acesso remoto criptografado a servidores e dispositivos",
+              "Substitui o Telnet, que trafegava texto simples",
+              "Atua na camada de aplicação (camada 7)",
+              "Usa chaves assimétricas para criar a sessão segura",
+              "Permite acesso remoto a terminais, transferência segura (`SCP`, `SFTP`) e execução remota de comandos"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  // aula: Serviços Multimídia em Redes de Computadores
+  {
+    aula: "Serviços Multimídia em Redes de Computadores",
+    ideia_central: "Serviços multimídia na Internet (streaming armazenado, em tempo real e interativo) dependem de digitalização, compressão e mecanismos de tempo real (timestamp, buffer, numeração de sequência), apoiados por TCP, UDP, RTP, RTCP e RTSP, tendo o VoIP como aplicação interativa com desafios de QoS e segurança.",
+    secoes: [
+      {
+        id: "fundamentos_multimidia",
+        titulo: "Categorias, Digitalização e Compressão",
+        blocos: [
+          // 1 - categorias
+          {
+            tipo: "topico",
+            titulo: "Categorias de Serviços Multimídia",
+            lista: [
+              "**Streaming** → reproduz áudio ou vídeo enquanto os dados ainda chegam, sem baixar o arquivo todo",
+              "**Streaming armazenado** → conteúdo gravado no servidor (Netflix, Spotify, YouTube)",
+              "**Streaming ao vivo** → transmitido enquanto o evento ocorre, com pequeno atraso (lives, esportes)",
+              "**Áudio e vídeo interativos** → comunicação nos dois sentidos com baixa latência (videoconferência)"
+            ]
+          },
+          // 2 - imagem categorias
+          {
+            tipo: "imagem",
+            id: "figura_1_categorias_servicos_multimidia",
+            src: "figura_1_categorias_servicos_multimidia.png",
+            pasta: "imagens_redes2/aula_07",
+            num: 1,
+            alt: "Diagrama em árvore: 'Áudio/vídeo na Internet' se divide em três categorias: 'Streaming de áudio/vídeo armazenado', 'Streaming de áudio/vídeo em tempo real' e 'Áudio/vídeo interativo'."
+          },
+          // 3 - digitalização
+          {
+            tipo: "topico",
+            titulo: "Digitalização",
+            lista: [
+              "**Sinal analógico** → varia continuamente no tempo (som do microfone)",
+              "**Sinal digital** → valores discretos codificados em bits",
+              "**Digitalização** → converte sinal analógico em dados digitais",
+              "**Amostragem** → coleta valores do sinal em intervalos regulares",
+              "**Quantização** → aproxima os valores amostrados para níveis discretos",
+              "**Codificação** → representa os valores quantizados em bits"
+            ]
+          },
+          // 4 - compressão
+          {
+            tipo: "topico",
+            titulo: "Compressão",
+            lista: [
+              "Reduz largura de banda, armazenamento e tempo de transmissão",
+              "**Sem perdas** (lossless) → recupera exatamente os dados originais",
+              "**Com perdas** (lossy) → elimina informação menos relevante para reduzir mais",
+              "**DCT** (JPEG) → concentra a informação no coeficiente `DC`, e os `AC` ficam nulos em imagem uniforme",
+              "A quantização, etapa seguinte, pode causar perda de informação"
+            ]
+          },
+          // 5 - imagem dct
+          {
+            tipo: "imagem",
+            id: "figura_2_transformacao_dct_jpeg",
+            src: "figura_2_transformacao_dct_jpeg.png",
+            pasta: "imagens_redes2/aula_07",
+            num: 2,
+            alt: "Figura 29.4 – Caso 1: escala de cinza uniforme. Uma imagem é convertida na matriz de pixels P(x,y), com todos os valores 20, e a transformação gera a matriz T(m,n), com 160 no primeiro coeficiente (DC) e 0 nos demais (AC)."
+          },
+          // 6 - mpeg
+          {
+            tipo: "topico",
+            titulo: "Compressão de Vídeo: MPEG",
+            lista: [
+              "**MPEG** (Moving Picture Experts Group) → família de padrões de compressão de áudio e vídeo",
+              "Vídeo é uma sequência ordenada de quadros (frames)",
+              "**Compressão espacial** → reduz dados dentro de cada quadro",
+              "**Compressão temporal** → reduz dados entre quadros consecutivos"
+            ]
+          },
+          // 7 - formatos mpeg
+          {
+            tipo: "topico",
+            titulo: "Formatos e Codecs",
+            lista: [
+              "**MP4** (MPEG-4 Part 14) → formato de vídeo mais popular da internet",
+              "**MP3** (MPEG-1 Audio Layer III) → formato universal de áudio",
+              "**AVC / H.264** (MPEG-4 Part 10) → codec de vídeo mais usado hoje",
+              "**HEVC / H.265** (MPEG-H Part 2) → sucessor do H.264, para 4K e 8K, arquivos cerca de metade do tamanho"
+            ]
+          }
+        ]
+      },
+      {
+        id: "streaming_distribuicao",
+        titulo: "Streaming e Distribuição de Conteúdo",
+        blocos: [
+          // 8 - método 1
+          {
+            tipo: "topico",
+            titulo: "1º Método: Servidor Web",
+            lista: [
+              "Arquivo comprimido baixado por `HTTP/HTTPS` com requisição `GET`",
+              "A reprodução só começa após o download completo",
+              "Desvantagem → espera pelo download e não há streaming contínuo"
+            ]
+          },
+          // 9 - imagem método 1
+          {
+            tipo: "imagem",
+            id: "figura_3_metodo_1_servidor_web",
+            src: "figura_3_metodo_1_servidor_web.png",
+            pasta: "imagens_redes2/aula_07",
+            num: 3,
+            alt: "Uso de um servidor Web: (1) o Browser do cliente envia GET arquivo de áudio/vídeo ao Servidor Web; (2) o servidor envia a RESPOSTA; (3) o arquivo de áudio/vídeo é repassado ao Media player."
+          },
+          // 10 - método 2
+          {
+            tipo: "topico",
+            titulo: "2º Método: Web com Metafile",
+            lista: [
+              "O media player acessa o servidor Web para baixar o arquivo",
+              "O servidor guarda o arquivo de mídia e um **metafile** com informações sobre ele",
+              "O navegador recebe o metafile e o repassa ao media player",
+              "O player usa o metafile para pedir o arquivo ao servidor Web"
+            ]
+          },
+          // 11 - imagem método 2
+          {
+            tipo: "imagem",
+            id: "figura_4_metodo_2_servidor_web_metafile",
+            src: "figura_4_metodo_2_servidor_web_metafile.png",
+            pasta: "imagens_redes2/aula_07",
+            num: 4,
+            alt: "Uso de um servidor Web com metafile: (1) o Browser envia GET metafile ao Servidor Web; (2) o servidor envia a RESPOSTA; (3) o metafile é repassado ao Media player; (4) o Media player envia GET arquivo de áudio/vídeo ao Servidor Web; (5) o servidor envia a RESPOSTA."
+          },
+          // 12 - método 3
+          {
+            tipo: "topico",
+            titulo: "3º Método: Media Server",
+            lista: [
+              "**Media Server** → transmite por streaming, reprodução começa antes do arquivo completo",
+              "Pode usar protocolos de mídia e `UDP`, sem retransmissão de segmentos perdidos",
+              "Reduz atrasos, mas pode haver perda de dados",
+              "O `TCP` também pode ser usado em streaming, conforme a aplicação",
+              "O `UDP` é alternativa quando a baixa latência é prioridade",
+              "O cliente envia `GET` ao servidor Web e recebe o metafile",
+              "O player usa a URL do metafile para acessar o media server",
+              "O download pode usar qualquer protocolo sobre `UDP`"
+            ]
+          },
+          // 13 - imagem método 3
+          {
+            tipo: "imagem",
+            id: "figura_5_metodo_3_media_server",
+            src: "figura_5_metodo_3_media_server.png",
+            pasta: "imagens_redes2/aula_07",
+            num: 5,
+            alt: "Uso de um media server: (1) o Browser envia GET metafile ao Servidor Web; (2) RESPOSTA; (3) o metafile é repassado ao Media player; (4) o Media player envia GET arquivo de áudio/vídeo ao Media server; (5) o Media server envia RESPONSE."
+          },
+          // 14 - método 4 rtsp
+          {
+            tipo: "topico",
+            titulo: "4º Método: Media Server e RTSP",
+            lista: [
+              "**RTSP** (Real-Time Streaming Protocol) → protocolo de controle da reprodução",
+              "`PLAY` → inicia ou retoma",
+              "`PAUSE` → pausa",
+              "`TEARDOWN` → encerra a sessão",
+              "Usa canal de controle separado do fluxo de dados (out-of-band)",
+              "Não transporta áudio e vídeo, outros protocolos fazem o transporte",
+              "Não garante mais velocidade nem elimina perdas de pacotes",
+              "O player envia `SETUP` ao media server para abrir a conexão",
+              "O player envia `PLAY` e o arquivo é baixado por protocolo sobre `UDP`",
+              "A conexão termina com `TEARDOWN`"
+            ]
+          },
+          // 15 - imagem método 4
+          {
+            tipo: "imagem",
+            id: "figura_6_metodo_4_media_server_rtsp",
+            src: "figura_6_metodo_4_media_server_rtsp.png",
+            pasta: "imagens_redes2/aula_07",
+            num: 6,
+            alt: "Media Server e RTSP: (1) GET metafile do Browser ao Servidor Web; (2) RESPOSTA; (3) metafile repassado ao Media player; (4) ESTABELECIMENTO DA CONEXÃO entre Media player e Media server; (5) RESPOSTA; (6) PLAY; (7) RESPOSTA, seguida do streaming de áudio e vídeo; (8) ENCERRAMENTO DA CONEXÃO; (9) RESPOSTA."
+          },
+          // 16 - armazenado tempo real
+          {
+            tipo: "topico",
+            titulo: "Armazenado x Tempo Real",
+            lista: [
+              "**Armazenado** → conteúdo já gravado, sob demanda, geralmente unicast, com buffer antes e durante",
+              "**Tempo real** → transmitido enquanto é produzido, reprodução próxima à captura",
+              "Tempo real usa unicast ou multicast, conforme a arquitetura",
+              "Em tempo real, atrasos e variações na entrega prejudicam a experiência",
+              "**Unicast** → de um emissor para um receptor específico",
+              "**Multicast** → um fluxo para um grupo de receptores interessados",
+              "Muitas aplicações atuais usam várias transmissões unicast"
+            ]
+          }
+        ]
+      },
+      {
+        id: "tempo_real_voip",
+        titulo: "Tempo Real, Protocolos e VoIP",
+        blocos: [
+          // 17 - características tempo real
+          {
+            tipo: "lista",
+            itens: [
+              "**Relação temporal** entre os pacotes",
+              "**Timestamp** (marca temporal)",
+              "**Buffer de reprodução**",
+              "**Numeração de sequência** dos pacotes",
+              "**Multicasting**",
+              "**Tradução ou transcodificação**",
+              "**Mixagem**",
+              "**Suporte** dos protocolos da camada de transporte"
+            ]
+          },
+          // 18 - relação temporal
+          {
+            tipo: "topico",
+            titulo: "Relação Temporal e Jitter",
+            lista: [
+              "**Relação temporal** → preservar os intervalos de tempo entre os dados",
+              "Com o mesmo atraso em todos os pacotes, os intervalos originais se mantêm",
+              "**Jitter** → variação do atraso de chegada dos pacotes",
+              "Com jitter, o receptor pode ficar sem dados para continuar a reprodução"
+            ]
+          },
+          // 19 - imagem relação
+          {
+            tipo: "imagem",
+            id: "figura_7_relacao_temporal_pacotes",
+            src: "figura_7_relacao_temporal_pacotes.png",
+            pasta: "imagens_redes2/aula_07",
+            num: 7,
+            alt: "Relação de tempo: três pacotes transmitidos pelo servidor em 00.00.00, 00.00.10 e 00.00.20 chegam ao cliente em 00.00.01, 00.00.11 e 00.00.21 (e 00.00.31 ao final), todos com o mesmo atraso, preservando os intervalos originais (30 s)."
+          },
+          // 20 - imagem jitter
+          {
+            tipo: "imagem",
+            id: "figura_8_jitter",
+            src: "figura_8_jitter.png",
+            pasta: "imagens_redes2/aula_07",
+            num: 8,
+            alt: "Jitter: os pacotes transmitidos em 00.00.00, 00.00.10 e 00.00.20 chegam ao cliente em 00.00.01, 00.00.15 e 00.00.27 (e 00.00.37 ao final), com atrasos diferentes, alterando os intervalos entre os pacotes."
+          },
+          // 21 - timestamp
+          {
+            tipo: "topico",
+            titulo: "Timestamp",
+            lista: [
+              "Indica a referência temporal dos dados no fluxo",
+              "Permite ao receptor saber quando reproduzir cada dado",
+              "Ajuda a reconstruir o tempo do fluxo",
+              "Sozinho não elimina o jitter, e em geral exige buffer de reprodução"
+            ]
+          },
+          // 22 - imagem timestamp
+          {
+            tipo: "imagem",
+            id: "figura_9_timestamp",
+            src: "figura_9_timestamp.png",
+            pasta: "imagens_redes2/aula_07",
+            num: 9,
+            alt: "Timestamp: pacotes com timestamps 0, 10 e 20 transmitidos pelo servidor chegam ao cliente em 00.00.01, 00.00.15 e 00.00.27 (e 00.00.37 ao final); a escala 'Tempo de reprodução' à esquerda marca 00.00.08, 00.00.18, 00.00.28 e 00.00.38."
+          },
+          // 23 - buffer
+          {
+            tipo: "topico",
+            titulo: "Buffer de Reprodução",
+            lista: [
+              "Memória que guarda dados recebidos antes de reproduzi-los",
+              "Compensa variações no tempo de chegada dos pacotes",
+              "A reprodução espera acumular dados suficientes no buffer",
+              "O conteúdo toca continuamente enquanto novos pacotes chegam",
+              "Exemplo → começar a reproduzir 7 segundos após o início da recepção absorve atrasos curtos"
+            ]
+          },
+          // 24 - imagem buffer
+          {
+            tipo: "imagem",
+            id: "figura_10_buffer_reproducao",
+            src: "figura_10_buffer_reproducao.png",
+            pasta: "imagens_redes2/aula_07",
+            num: 10,
+            alt: "Buffer de reprodução: três momentos do buffer entre 'Chegada' e 'Reprodução'. No instante 00:00:08 o buffer contém 7 segundos de dados; no instante 00:00:18, 3; no instante 00:00:28, 1."
+          },
+          // 25 - sequência multicast
+          {
+            tipo: "topico",
+            titulo: "Sequência, Multicasting e Tradução",
+            lista: [
+              "**Numeração de sequência** → posição do pacote no fluxo, mostra ordem e lacunas",
+              "Timestamp dá a referência temporal, e o número de sequência ajuda em perdas e ordenação",
+              "**Multicasting** → pacotes replicados onde os caminhos dos receptores se dividem",
+              "Multicast depende de suporte e configuração na infraestrutura, e muitas plataformas usam unicast",
+              "**Tradução (transcodificação)** → adapta o fluxo à rede ou ao receptor",
+              "Pode alterar resolução, taxa de bits ou codec",
+              "Exemplo → vídeo de 5 Mbps convertido para versão menor se o receptor suporta menos de 1 Mbps"
+            ]
+          },
+          // 26 - protocolos transporte
+          {
+            tipo: "topico",
+            titulo: "Protocolos de Transporte",
+            lista: [
+              "**TCP** → entrega ordenada com retransmissão, útil para confiabilidade mas aumenta o atraso",
+              "**UDP** → menor sobrecarga e sem retransmissão, serve a quem prioriza entrega no tempo certo",
+              "**RTP** (Real-time Transport Protocol) → acrescenta informações temporais, numeração de sequência e identificação do fluxo",
+              "`RTP` costuma rodar sobre `UDP` em aplicações multimídia interativas"
+            ]
+          },
+          // 27 - rtcp
+          {
+            tipo: "topico",
+            titulo: "RTCP",
+            lista: [
+              "**RTCP** (Real-time Transport Control Protocol) → complementa o RTP",
+              "Monitora a qualidade da transmissão e informa o desempenho",
+              "Usado em videoconferências, VoIP e transmissões multimídia",
+              "**Sender Report (SR)** → estatísticas de envio e recepção de pacotes RTP",
+              "**Receiver Report (RR)** → qualidade da rede e desempenho da recepção",
+              "**Source Description (SDES)** → nome e contato da fonte",
+              "**BYE** → fonte deixa a sessão",
+              "**APP** → mensagens específicas de uma aplicação"
+            ]
+          },
+          // 28 - interativo e voip
+          {
+            tipo: "topico",
+            titulo: "Áudio e Vídeo Interativos e VoIP",
+            lista: [
+              "**Interativo** → participantes enviam e recebem áudio e/ou vídeo ao mesmo tempo, com baixa latência",
+              "**VoIP** (Voice over IP) → chamadas de voz sobre redes IP",
+              "Telefonia convencional pode usar comutação de circuitos, e o VoIP envia a voz digitalizada em pacotes",
+              "Usa protocolos específicos para estabelecer, controlar e encerrar chamadas",
+              "**Vantagens** → redução de custos, flexibilidade e recursos avançados (correio de voz, conferência, gravação)",
+              "Exemplos → WhatsApp, Microsoft Teams, Google Meet, Telegram, Messenger, Discord, Skype (em desuso)"
+            ]
+          },
+          // 29 - voip qos
+          {
+            tipo: "topico",
+            titulo: "VoIP: Desafios de QoS",
+            lista: [
+              "A qualidade depende das condições da rede IP",
+              "**Latência** → tempo de chegada dos pacotes de voz, atraso alto atrapalha a conversa",
+              "**Jitter** → variação do tempo de chegada, causa falhas e cortes",
+              "**Perda de pacotes** → trechos de áudio ausentes",
+              "**Congestionamento** → muitos dispositivos disputando a banda",
+              "**QoS** → priorizar voz, gerenciar congestionamento, dimensionar banda e monitorar a rede",
+              "QoS ajuda, mas não elimina problemas fora da rede administrada"
+            ]
+          },
+          // 30 - voip segurança
+          {
+            tipo: "topico",
+            titulo: "VoIP: Desafios de Segurança",
+            lista: [
+              "**Interceptação de chamadas** → captura do tráfego, expõe a conversa se não houver criptografia",
+              "**Fraudes telefônicas** → uso indevido de contas e credenciais para chamadas não autorizadas",
+              "**Roubo de credenciais** → senhas fracas permitem se passar por usuário legítimo",
+              "**Spoofing** → falsificação de identidade para fraude e engenharia social",
+              "**Mitigação** → `TLS`, autenticação forte, senhas seguras, atualização, controle de acesso e monitoramento"
+            ]
+          },
+          // 31 - servidores voip
+          {
+            tipo: "topico",
+            titulo: "Servidores VoIP Locais",
+            lista: [
+              "Executam telefonia IP dentro de empresa, escola ou laboratório",
+              "Fazem chamadas entre ramais pela LAN, sem depender de operadora ou Internet",
+              "Opções → `Asterisk` e `FreePBX`",
+              "A comunicação interna continua em queda da Internet, se a rede local funcionar"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  // aula: Gerenciamento de redes de computadores
+  {
+    aula: "Gerenciamento de redes de computadores",
+    ideia_central: "Gerenciar redes é testar, monitorar, configurar e resolver problemas dos componentes para garantir operação eficiente, segura e confiável, em cinco áreas da ISO, usando o protocolo SNMP com SMI e MIB e ferramentas como Zabbix, Nagios e Cacti.",
+    secoes: [
+      {
+        id: "areas_gerenciamento",
+        titulo: "Conceito e Áreas de Gerenciamento",
+        blocos: [
+          // 1 - conceito
+          {
+            tipo: "topico",
+            titulo: "Gerenciamento de Redes",
+            lista: [
+              "**Gerenciamento de redes** → testar, monitorar, configurar e resolver problemas dos componentes",
+              "Atende requisitos da organização, com operação regular e eficiente e qualidade de serviço predefinida",
+              "Usa hardware, software e pessoas (Forouzan e Mosharraf, 2013)",
+              "**Objetivo** → rede eficiente, segura e confiável, que suporta o tráfego e as necessidades dos usuários",
+              "A **ISO** define cinco áreas de gerenciamento"
+            ]
+          },
+          // 2 - imagem áreas
+          {
+            tipo: "imagem",
+            id: "figura_2_areas_gerenciamento_iso",
+            src: "figura_2_areas_gerenciamento_iso.png",
+            pasta: "imagens_redes2/aula_08",
+            num: 2,
+            alt: "Diagrama em árvore: 'Gerenciamento de redes' se divide em cinco áreas: Gerenciamento de configuração, Gerenciamento de falhas, Gerenciamento de desempenho, Gerenciamento de segurança e Gerenciamento de contabilização. Fonte: Forouzan e Mosharraf (2013, p. 694)"
+          },
+          // 3 - configuração
+          {
+            tipo: "topico",
+            titulo: "Gerenciamento de Configuração",
+            lista: [
+              "Trata do estado de cada entidade e de sua relação com as demais",
+              "**Configuração inicial**",
+              "**Reconfiguração** → modificar estrutura, topologia, parâmetros ou configurações para novas necessidades, correção ou desempenho",
+              "**Documentação** → registrar a configuração original e cada alteração",
+              "**Hardware** → reconfigurado manualmente",
+              "**Software** → pode ser automatizado",
+              "**Conta de usuário** → adicionar e excluir usuários e definir permissões, individuais ou de grupo"
+            ]
+          },
+          // 4 - documentação
+          {
+            tipo: "topico",
+            titulo: "Documentação",
+            lista: [
+              "**Mapas de hardware** → rastreiam equipamentos e conexões, com mapa lógico das sub-redes e mapa da localização física",
+              "**Especificações de hardware** → tipo, número de série, fornecedor, compra e garantia",
+              "**Software** → tipo, versão, data de instalação e contrato de licença",
+              "**Conta de usuário** → arquivos atualizados e protegidos em particular"
+            ]
+          },
+          // 5 - falhas
+          {
+            tipo: "topico",
+            titulo: "Gerenciamento de Falhas",
+            lista: [
+              "Lida com interrupções no sistema",
+              "**Reativo** → detecta, isola, corrige e registra a falha depois que ocorre",
+              "**Proativo** → prevê e previne falhas, agindo sobre sinais antecipados antes de ficar crítico"
+            ]
+          },
+          // 6 - desempenho
+          {
+            tipo: "topico",
+            titulo: "Gerenciamento de Desempenho",
+            lista: [
+              "Monitora e controla a rede para funcionar com a máxima eficiência",
+              "**Capacidade** → quantidade máxima de dados transmitida de forma eficiente em um período",
+              "**Tráfego** → transferência de pacotes, interno (dentro da rede) e externo (com entidades de fora)",
+              "**Vazão** → taxa efetiva de transferência de dados",
+              "**Tempo de resposta** → da requisição do serviço até sua concessão"
+            ]
+          },
+          // 7 - segurança
+          {
+            tipo: "topico",
+            titulo: "Gerenciamento de Segurança",
+            lista: [
+              "Controla o acesso à rede segundo uma política predefinida",
+              "**Confidencialidade** → informação só para pessoas autorizadas",
+              "**Integridade** → dados precisos e sem modificação não autorizada ou acidental",
+              "**Disponibilidade** → acesso à informação quando necessário, por autorizados",
+              "**Autenticidade** → informações e partes legítimas",
+              "**Conformidade** → cumprir a política da empresa e os padrões do setor",
+              "**Não repúdio** (irretratabilidade) → uma ação não pode ser negada depois"
+            ]
+          },
+          // 8 - contabilização
+          {
+            tipo: "topico",
+            titulo: "Gerenciamento de Contabilização",
+            lista: [
+              "Controla o acesso dos usuários aos recursos de rede por meio de tarifas",
+              "Impede que usuários monopolizem os recursos limitados",
+              "Impede o uso ineficiente do sistema",
+              "Permite planejar a curto e longo prazo conforme a demanda"
+            ]
+          }
+        ]
+      },
+      {
+        id: "snmp",
+        titulo: "Protocolo SNMP",
+        blocos: [
+          // 9 - snmp
+          {
+            tipo: "topico",
+            titulo: "SNMP",
+            lista: [
+              "**SNMP** (Simple Network Management Protocol) → estrutura de gerenciamento na camada de aplicação do `TCP/IP`",
+              "Oferece operações básicas de monitoramento e manutenção",
+              "**SNMPv1** → padrão inicial, com limitações",
+              "**SNMPv2** → melhorias e novas funções",
+              "**SNMPv3** → foco em segurança, autenticação e privacidade",
+              "Poucas estações gerentes controlam vários agentes"
+            ]
+          },
+          // 10 - imagem gerentes agentes
+          {
+            tipo: "imagem",
+            id: "figura_4_gerentes_e_agentes",
+            src: "figura_4_gerentes_e_agentes.png",
+            pasta: "imagens_redes2/aula_08",
+            num: 4,
+            alt: "Diagrama de rede com uma estação Gerente, roteadores e uma estação Agente conectados por dispositivos de rede; três pontos rotulados 'Agente' e uma 'Variável dos agentes' ligada a um roteador. Fonte: Forouzan e Mosharraf (2013, p. 698)"
+          },
+          // 11 - gerente agente
+          {
+            tipo: "topico",
+            titulo: "Gerente e Agente",
+            lista: [
+              "**Gerente** → host que executa o programa-servidor SNMP",
+              "**Agente** → estação gerenciada (roteador ou host) que executa o programa-cliente SNMP",
+              "O gerenciamento vem da interação simples entre gerente e agente",
+              "Gerente inspeciona o agente por solicitação de informações",
+              "Gerente força o agente a executar tarefa reinicializando valores em sua base de dados",
+              "Agente avisa o gerente de situação incomum por alertas"
+            ]
+          },
+          // 12 - pdus
+          {
+            tipo: "topico",
+            titulo: "PDUs do SNMPv3",
+            lista: [
+              "O SNMPv3 define oito PDUs (Protocol Data Units)",
+              "`GetRequest` (A0)",
+              "`GetNextRequest` (A1)",
+              "`Response` (A2)",
+              "`SetRequest` (A3)",
+              "`GetBulkRequest` (A5)",
+              "`InformRequest` (A6)",
+              "`Trap` (A7, SNMPv2)",
+              "`Report` (A8)"
+            ]
+          },
+          // 13 - imagem pdus
+          {
+            tipo: "imagem",
+            id: "figura_5_pdus_snmp",
+            src: "figura_5_pdus_snmp.png",
+            pasta: "imagens_redes2/aula_08",
+            num: 5,
+            alt: "Diagrama entre 'Gerente SNMP' e 'Agente SNMP' com setas: GetRequest, GetNextRequest, GetBulkRequest e SetRequest do gerente ao agente; Response e Trap do agente ao gerente; InformRequest e Report 'Para outro gerente'. Fonte: Forouzan e Mosharraf (2013, p. 710)"
+          },
+          // 14 - operações
+          {
+            tipo: "topico",
+            titulo: "Operações SNMP",
+            lista: [
+              "**GetRequest** → pede o valor de variáveis específicas (ex.: uso de CPU)",
+              "**GetNextRequest** → pede o próximo valor na MIB, permitindo percorrer os dados item a item",
+              "**GetBulkRequest** → recupera grande quantidade de dados de uma vez",
+              "**SetRequest** → altera o valor de variáveis (ex.: IP de uma interface)",
+              "**Response** → responde a solicitação do gerente",
+              "**Trap** → notifica o gerente de eventos de forma assíncrona (ex.: porta caída)",
+              "**InformRequest** → notificação com confirmação entre gerentes",
+              "**Report** → relata erros internos do SNMPv3"
+            ]
+          },
+          // 15 - erros
+          {
+            tipo: "topico",
+            titulo: "Erros SNMP",
+            lista: [
+              "**0** `noError` → nenhum erro",
+              "**1** `tooBig` → resposta grande demais para uma só mensagem",
+              "**2** `noSuchName` → variável não existe",
+              "**3** `badValue` → valor a armazenar é inválido",
+              "**4** `readOnly` → valor não pode ser modificado",
+              "**5** `genErr` → outros erros"
+            ]
+          }
+        ]
+      },
+      {
+        id: "smi_mib_ferramentas",
+        titulo: "SMI, MIB e Ferramentas",
+        blocos: [
+          // 16 - componentes
+          {
+            tipo: "topico",
+            titulo: "Componentes de Gerenciamento",
+            lista: [
+              "**SNMP** → define o formato do pacote entre gerente e agente e interpreta o resultado",
+              "**SMI** (Structure of Management Information) → regras para nomear objetos, definir tipos e codificar valores",
+              "**MIB** (Management Information Base) → coleção de objetos nomeados, seus tipos e relações",
+              "A MIB fica no agente e é consultada pelo gerente"
+            ]
+          },
+          // 17 - exemplo getrequest
+          {
+            tipo: "topico",
+            titulo: "Exemplo: GetRequest",
+            lista: [
+              "Objetivo → saber quantos datagramas UDP o agente recebeu",
+              "A **MIB** encontra o objeto com esse número",
+              "A **SMI** codifica o nome do objeto",
+              "O **SNMP** cria a mensagem `GetRequest` e encapsula o pedido codificado"
+            ]
+          },
+          // 18 - imagem exemplo
+          {
+            tipo: "imagem",
+            id: "figura_7_exemplo_getrequest",
+            src: "figura_7_exemplo_getrequest.png",
+            pasta: "imagens_redes2/aula_08",
+            num: 7,
+            alt: "Diagrama de sequência entre Gerente, Internet e Agente: (1) Requisição 'Desejo saber o número de datagramas de usuário UDP recebidos?'; (2) SMI: 'Valores inteiros são definidos usando três atributos'; (3) MIB: 'O objetivo tem um valor inteiro e é denominado udpInDatagrama com id 1.3.6.1.2.1.7.1.0'; SNMP: 'Encapsula o pedido em uma mensagem SNMP do tipo GetRequest'; (4) Pacote SNMP GetRequest ao Agente; (5) Pacote SNMP Resposta; (6) Resposta 'Seis datagramas de usuário recebidos'. Fonte: Forouzan e Mosharraf (2013, p. 702)"
+          },
+          // 19 - smi
+          {
+            tipo: "topico",
+            titulo: "SMI",
+            lista: [
+              "Define três atributos de um objeto → nome, tipo de dados e método de codificação",
+              "Objeto gerenciado (interface, status, contador de tráfego) tem identificador único, o `OID` (Object Identifier)",
+              "O OID é hierárquico, em árvore que começa em uma raiz sem nome",
+              "**Inteiros com pontos** → usados pelo SNMP (ex.: `1.3.6.1.2.1`)",
+              "**Nomes com pontos** → usados por pessoas (ex.: `iso.org.dod.internet.mgmt.mib-2`)",
+              "Tipos de dados definidos pela `ASN.1` (Abstract Syntax Notation One), em simples e estruturados"
+            ]
+          },
+          // 20 - imagem oid
+          {
+            tipo: "imagem",
+            id: "figura_8_identificador_de_objeto",
+            src: "figura_8_identificador_de_objeto.png",
+            pasta: "imagens_redes2/aula_08",
+            num: 8,
+            alt: "Figura 9.6 – Identificador de objeto na SMI: árvore com 'raiz' e ramos itu-t (0), iso (1) e iso-itu-u (2); descendo de iso: org (3), dod (6), internet (1) = 1.3.6.1 (iso.org.dod.internet), mgmt (2) e mib-2 (1) = 1.3.6.1.2.1 (iso.org.dod.internet.mgmt.mib-2). Abaixo: iso.org.dod.internet.mgmt.mib-2 ↔ 1.3.6.1.2.1"
+          },
+          // 21 - tipos simples
+          {
+            tipo: "topico",
+            titulo: "Tipos de Dados Simples",
+            lista: [
+              "`INTEGER` / `Integer32` → 4 bytes, de –2^31 a 2^31 –1",
+              "`Unsigned32` → 4 bytes, de 0 a 2^32 –1",
+              "`OCTET STRING` → variável, até 65.535 bytes",
+              "`OBJECT IDENTIFIER` → variável, identificador de objeto",
+              "`IPAddress` → 4 bytes, endereço IP",
+              "`Counter32` → 4 bytes, volta a zero ao atingir o máximo",
+              "`Counter64` → 8 bytes, de 0 a 2^64",
+              "`Gauge32` → 4 bytes, permanece no máximo até ser reiniciado",
+              "`TimeTicks` → 4 bytes, incrementa a cada 1/100 s",
+              "`BITS` → sequência de bits",
+              "`Opaque` → sequência de bits não interpretada"
+            ]
+          },
+          // 22 - estruturados e ber
+          {
+            tipo: "topico",
+            titulo: "Tipos Estruturados e Codificação BER",
+            lista: [
+              "**Sequência** → combinação de tipos simples, não necessariamente iguais",
+              "**Sequência de** → combinação de tipos simples, todos do mesmo tipo",
+              "**BER** (Basic Encoding Rules) → codifica os dados para transmissão",
+              "Cada dado vira uma tripla **rótulo, comprimento e valor** (`TLV`)",
+              "**Rótulo** → 1 byte, define o tipo do dado",
+              "Rótulos → `INTEGER` 02, `OCTET STRING` 04, `NULL` 05, `OBJECT IDENTIFIER` 06, `SEQUÊNCIA` 30",
+              "Rótulos → `IPAddress` 40, `Counter` 41, `Gauge` 42, `TimeTicks` 43, `Opaque` 44",
+              "Exemplo → `INTEGER` 14 = `02 04 00 00 00 0E`"
+            ]
+          },
+          // 23 - imagem ber
+          {
+            tipo: "imagem",
+            id: "figura_9_formato_codificacao_ber",
+            src: "figura_9_formato_codificacao_ber.png",
+            pasta: "imagens_redes2/aula_08",
+            num: 9,
+            alt: "Formato da codificação BER: um bloco com três campos, Rótulo (um byte), Comprimento (um ou mais bytes) e Valor (tamanho variável); o campo Comprimento é detalhado: se o primeiro bit é 0, os demais bits indicam o comprimento do campo valor; se é 1, os demais bits indicam n, e os próximos n bytes definem o comprimento do campo valor."
+          },
+          // 24 - mib
+          {
+            tipo: "topico",
+            titulo: "MIB-2",
+            lista: [
+              "Cada agente tem sua própria `MIB2`, com todos os objetos gerenciáveis",
+              "Os grupos ficam abaixo de `mib-2` na árvore de OIDs",
+              "`sys` → informações gerais do nó (nome, localização, tempo de vida)",
+              "`if` → interfaces do nó (número, endereço físico e IP)",
+              "`at` → tradução de endereços, tabela ARP",
+              "`ip` → informações do IP (tabela de roteamento, endereço)",
+              "`icmp` → pacotes enviados e recebidos e total de erros",
+              "`tcp` → tabela de conexões, tempo-limite, portas, pacotes",
+              "`udp` → portas e pacotes enviados e recebidos",
+              "`egp` → operação do EGP",
+              "`trans` → método de transmissão, reservado para uso futuro",
+              "`snmp` → informações do próprio SNMP"
+            ]
+          },
+          // 25 - imagem mib
+          {
+            tipo: "imagem",
+            id: "figura_11_arvore_mib2",
+            src: "figura_11_arvore_mib2.png",
+            pasta: "imagens_redes2/aula_08",
+            num: 11,
+            alt: "Duas árvores: a primeira, a árvore de identificadores de objeto (raiz, itu-t 0, iso 1, iso-itu-u 2, org 3, dod 6, internet 1 = 1.3.6.1, mgmt 2, mib-2 1 = 1.3.6.1.2.1). A segunda, abaixo de mib-2 (1.3.6.1.2.1), os grupos: sys 1, if 2, at 3, ip 4, icmp 5, tcp 6, udp 7, egp 8, trans 10 e snmp 11. Fontes: Forouzan e Mosharraf (2013, p. 703 e p. 707)"
+          },
+          // 26 - siglas e ferramentas
+          {
+            tipo: "topico",
+            titulo: "Siglas e Ferramentas",
+            lista: [
+              "**ARP** → tabela local que mapeia endereços IP a endereços MAC",
+              "**EGP** → protocolo de roteamento entre sistemas autônomos na internet",
+              "**ICMP** → protocolo para mensagens de controle e de erro",
+              "**Ferramentas de monitoramento** → Zabbix, Nagios e Cacti"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+],
 };

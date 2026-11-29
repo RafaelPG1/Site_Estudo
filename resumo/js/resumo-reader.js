@@ -27,14 +27,52 @@ export function buildTOC(secoes) {
   // abre um grupo no índice (rótulo sem número, como no corpo da leitura)
   // e as seguintes ficam sob ele até o próximo divisor. Conteúdos sem
   // divisor não entram nesse ramo: a marcação é a mesma de sempre.
+  const lista = secoes ?? [];
+  const modoAulas = lista.some(sec => sec.continuo);   // leitura contínua
   let emGrupo = false;
-  const items = (secoes ?? []).map((sec, i) => {
+  let aulaAtual = -1;
+  // Quantas seções cada aula tem (para o "3 seções" do cabeçalho).
+  const contagem = {};
+  if (modoAulas) {
+    let k = -1;
+    lista.forEach(sec => { if (sec.continuo) { k++; contagem[k] = 0; } else if (k >= 0) contagem[k]++; });
+  }
+  const items = lista.map((sec, i) => {
+    if (modoAulas) {
+      // Leitura contínua: cada aula é um grupo recolhível (só a aula em
+      // leitura fica aberta). Os tópicos não levam número global — o número
+      // já faz parte do título ("1.1 Conceitos…") e o índice 02/03/04
+      // era só ruído.
+      if (sec.continuo) {
+        aulaAtual++;
+        const c = sec.continuo;
+        const n = c.numero != null ? String(c.numero).padStart(2, '0') : String(aulaAtual + 1).padStart(2, '0');
+        const q = contagem[aulaAtual];
+        return `
+    <li class="rm-toc__item rm-toc__item--grupo rm-toc__aula" data-sec="${i}" data-aula="${aulaAtual}">
+      <button class="rm-toc__link rm-toc__aula-btn" data-sec="${i}" aria-label="Ir para a aula ${n}: ${esc(c.titulo)}">
+        <span class="rm-toc__aula-num">${n}</span>
+        <span class="rm-toc__aula-txt">
+          <span class="rm-toc__title">${esc(c.titulo)}</span>
+          <span class="rm-toc__aula-meta">${q} ${q === 1 ? 'seção' : 'seções'}</span>
+        </span>
+        <svg class="rm-toc__aula-seta" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+    </li>`;
+      }
+      return `
+    <li class="rm-toc__item rm-toc__sub" data-sec="${i}" data-aula="${aulaAtual}">
+      <button class="rm-toc__link" data-sec="${i}">
+        <span class="rm-toc__title">${esc(sec.titulo)}</span>
+      </button>
+    </li>`;
+    }
     if (sec.divisor) {
       emGrupo = true;
       // "Conteúdo 1 — Título": o rótulo vira uma etiqueta pequena e o título
       // ganha a linha inteira (títulos unidos são longos). Sem esse formato,
       // cai no título inteiro, como antes.
-      const m = String(sec.titulo ?? '').match(/^(Conteúdo\s+\d+)\s+—\s+([\s\S]+)$/);
+      const m = String(sec.titulo ?? '').match(/^((?:Conteúdo|Aula)\s+[\d\/]+)\s+—\s+([\s\S]+)$/);
       return `
     <li class="rm-toc__item rm-toc__item--grupo" data-sec="${i}">
       <button class="rm-toc__link" data-sec="${i}">
@@ -56,6 +94,8 @@ export function buildTOC(secoes) {
   const listMobile  = document.getElementById('rm-toc-list-mobile');
   if (listDesktop) listDesktop.innerHTML = items;
   if (listMobile)  listMobile.innerHTML  = items;
+  [listDesktop, listMobile].forEach(l => l?.classList.toggle('rm-toc__list--aulas', modoAulas));
+  if (modoAulas) _sincronizarTocAulas(0);
 
   document.querySelectorAll('.rm-toc__link').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -69,6 +109,22 @@ export function buildTOC(secoes) {
   });
 
   _atualizarBotaoToggle();
+}
+
+// Leitura contínua: abre só a aula que contém a seção `idx` e marca o
+// cabeçalho dela. Não faz nada fora desse modo (sem data-aula).
+function _sincronizarTocAulas(idx) {
+  const alvo = document.querySelector(`.rm-toc__item[data-sec="${idx}"][data-aula]`);
+  if (!alvo) return;
+  const aula = alvo.dataset.aula;
+  document.querySelectorAll('.rm-toc__item[data-aula]').forEach(li => {
+    const atual = li.dataset.aula === aula;
+    if (li.classList.contains('rm-toc__sub')) li.hidden = !atual;
+    else {
+      li.classList.toggle('rm-toc__aula--atual', atual);
+      li.querySelector('.rm-toc__aula-btn')?.setAttribute('aria-expanded', String(atual));
+    }
+  });
 }
 
 function _abrirTocSheet() {
@@ -238,6 +294,7 @@ function _initReadingScrollSystem(scrollEl) {
       li.classList.toggle('rm-toc__item--active', Number(li.dataset.sec) === idx);
     });
     sections.forEach(sec => sec.classList.toggle('rm-collapse--current', sec === current));
+    _sincronizarTocAulas(idx);
 
     const titulo = current?.querySelector('.rm-collapse__trigger .rm-toc__title, .rm-collapse__trigger span, .rm-collapse__divisor-label')?.textContent;
     if (label) {
@@ -517,7 +574,9 @@ function _buildReaderBody(aula, idx) {
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
           </svg>
-          ${secoes.length} seç${secoes.length !== 1 ? 'ões' : 'ão'}
+          ${aula._continuo
+            ? `${aula._continuo.aulas} aulas · ${aula._continuo.secoes} seç${aula._continuo.secoes !== 1 ? 'ões' : 'ão'}`
+            : `${secoes.length} seç${secoes.length !== 1 ? 'ões' : 'ão'}`}
         </span>
         ${aula.professor ? `<span class="reader__hero-chip">👤 ${esc(aula.professor)}</span>` : ''}
       </div>
@@ -531,6 +590,20 @@ function _buildReaderBody(aula, idx) {
   }
 
   secoes.forEach((sec, i) => {
+    // Leitura contínua: cabeçalho de cada aula (ver abrirLeituraContinua).
+    // Mantém as classes rm-collapse/--divisor e data-sec para o índice e o
+    // scroll-spy tratarem como qualquer divisor.
+    if (sec.divisor && sec.continuo) {
+      const c = sec.continuo;
+      html += `
+        <div class="rm-collapse rm-collapse--divisor rm-collapse--aula rm-collapse--open" data-sec="${i}">
+          <span class="rm-aula-head__num" aria-hidden="true">${esc(c.numero)}</span>
+          <div class="rm-aula-head__eyebrow">Parte ${c.n} de ${c.total} · ${c.secoes} seç${c.secoes !== 1 ? 'ões' : 'ão'}</div>
+          <h2 class="rm-aula-head__title">${esc(c.titulo)}</h2>
+          ${c.ideia ? `<p class="rm-aula-head__ideia">${parseInline(c.ideia)}</p>` : ''}
+        </div>`;
+      return;
+    }
     // Divisor de junção (ver formatador.js/juntarAulas): marca onde
     // cada metade de um conteúdo unido começa. Ocupa um índice de
     // seção como qualquer outra (mantém o índice do TOC e do
@@ -547,8 +620,8 @@ function _buildReaderBody(aula, idx) {
       return;
     }
     html += `
-      <div class="rm-collapse" data-sec="${i}">
-        <button class="rm-collapse__trigger" aria-expanded="false">
+      <div class="rm-collapse${aula._continuo ? ' rm-collapse--open' : ''}" data-sec="${i}">
+        <button class="rm-collapse__trigger" aria-expanded="${aula._continuo ? 'true' : 'false'}">
           <span class="rm-collapse__icon">${String(i + 1).padStart(2,'0')}</span>
           <span style="flex:1;text-align:left;font-size:0.9rem;font-weight:600;color:inherit;line-height:1.35">${esc(sec.titulo)}</span>
           <svg class="rm-collapse__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -1277,4 +1350,74 @@ export function bindThemeToggle() {
     _aplicarTemaLeitura(claro);
     try { localStorage.setItem(READER_THEME_KEY, claro ? 'light' : 'dark'); } catch (_) {}
   });
+}
+
+/* ══════════════════════════════════════════════
+   LEITURA CONTÍNUA — junta várias aulas numa única tela de rolagem.
+   Reaproveita o leitor inteiro (índice agrupado por aula, scroll-spy,
+   barra de progresso, copiar): monta UMA aula sintética em que cada
+   aula real vira um cabeçalho (`divisor` + `continuo`) seguido das
+   suas seções, todas já abertas. `itens`: [{ conteudo, titulo, idx }].
+   Não grava "Continuar lendo" (isso é por aula).
+══════════════════════════════════════════════ */
+export function abrirLeituraContinua(itens) {
+  if (!itens?.length) return;
+  playSound('click', 'resumos');
+  playSound('openModal', 'resumos');
+
+  const off = State.aulaOffset || 0;
+  const pad = n => String(n).padStart(2, '0');
+  const secoes = [];
+  let totalSecoes = 0;
+
+  itens.forEach(({ conteudo, titulo, idx }, n) => {
+    const bruto = String(titulo ?? conteudo.aula ?? '');
+    const m = bruto.match(/^Aula\s*([\d\/]+)\s*[—–-]\s*(.+)$/i);
+    const numero = m ? (/^\d+$/.test(m[1]) ? pad(m[1]) : m[1]) : pad(idx + 1 + off);
+    const tit = m ? m[2] : bruto;
+    const reais = conteudo.secoes ?? [];
+    totalSecoes += reais.length;
+    secoes.push({
+      divisor: true,
+      titulo: `Aula ${numero} — ${tit}`,
+      continuo: { n: n + 1, total: itens.length, numero, titulo: tit, secoes: reais.length, ideia: conteudo.ideia_central || '' },
+    });
+    secoes.push(...reais);
+  });
+
+  const aula = {
+    aula: 'Leitura contínua',
+    secoes,
+    _continuo: { aulas: itens.length, secoes: totalSecoes },
+  };
+
+  document.body.classList.add('reader-open');
+
+  const discLabel = document.getElementById('rm-disc-label');
+  if (discLabel) discLabel.textContent = State.disciplina?.nome ?? '';
+  const aulaLabel = document.getElementById('rm-aula-label');
+  if (aulaLabel) aulaLabel.textContent = `${itens.length} aulas`;
+  const badge = document.getElementById('rm-tipo-badge');
+  if (badge) {
+    badge.textContent = 'Leitura contínua';
+    badge.className   = 'reader__bar-badge badge--conceito';
+  }
+
+  const body = document.getElementById('rm-body');
+  if (body) body.innerHTML = _buildReaderBody(aula);
+
+  // Sempre começa tudo aberto: descarta qualquer estado salvo de visita anterior.
+  const _accordionKey = _storageKeyAccordion('__leitura_continua__');
+  try { localStorage.removeItem(_accordionKey); } catch (_) {}
+  _bindReaderAccordion(_accordionKey);
+  buildTOC(secoes);
+
+  document.getElementById('read-modal').classList.add('read-modal--open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('read-modal-panel')?.focus();
+
+  _readerScroll?.cleanup();
+  const scrollEl = document.getElementById('rm-body-wrapper');
+  if (scrollEl) scrollEl.scrollTop = 0;
+  _readerScroll = _initReadingScrollSystem(scrollEl);
 }
