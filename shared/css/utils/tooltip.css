@@ -1,0 +1,33 @@
+/* =============================================
+   NEXUS STUDY — shared/css/utils/tooltip.css  (v27)
+   Tooltip visual do site (shared/js/utils/tooltip.js). Fica em <body>,
+   por isso não depende dos tokens de nenhuma página (fallbacks próprios).
+   ============================================= */
+.nx-tip {
+  position: fixed; z-index: 9999; left: 0; top: 0;
+  width: max-content;                          /* largura não muda conforme a posição → medida exata */
+  max-width: min(300px, calc(100vw - 16px));
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
+  background: #121a33;                         /* opaco: a seta se funde ao corpo */
+  color: var(--text-1, #e8ecf6);
+  font: 500 0.75rem/1.5 var(--font-body, system-ui, sans-serif);
+  box-shadow: 0 14px 30px -10px rgba(0,0,0,0.65), 0 2px 6px rgba(0,0,0,0.35);
+  pointer-events: none;                        /* nunca atrapalha o clique */
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nx-tip[data-lado="baixo"] { transform: translateY(-4px); }
+.nx-tip.is-on { opacity: 1; transform: none; }
+.nx-tip__seta {
+  position: absolute; left: var(--seta-x, 50%);
+  width: 10px; height: 10px; margin-left: -5px;
+  background: #121a33;
+  border: 1px solid rgba(255,255,255,0.14);
+  transform: rotate(45deg);
+}
+.nx-tip[data-lado="cima"]  .nx-tip__seta { bottom: -6px; border-width: 0 1px 1px 0; }
+.nx-tip[data-lado="baixo"] .nx-tip__seta { top: -6px;    border-width: 1px 0 0 1px; }
+@media (hover: none), (pointer: coarse) { .nx-tip { display: none; } }   /* toque: sem tooltip */
+@media (prefers-reduced-motion: reduce) { .nx-tip { transition: none; } }

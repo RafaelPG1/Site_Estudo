@@ -6,21 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Resumos — Nexus Study</title>
 
-  <!-- v21 — Zoom antes da primeira pintura. O zoom da área vem de
-       shared/js/utils/zoom.js, que é módulo e só roda DEPOIS do HTML
-       ser pintado: a página aparecia em 100% e "recuava" para 84%.
-       Este bloco aplica o mesmo valor na hora. Mantenha 84 igual a
-       ZOOM_POR_AREA.resumos em zoom.js (o valor salvo pelo usuário
-       em localStorage tem prioridade, como no zoom.js). -->
-  <script>
-    (function () {
-      try {
-        var z = 84, s = JSON.parse(localStorage.getItem('nexus_zoom_por_area') || 'null');
-        if (s && typeof s.resumos === 'number') z = s.resumos;
-        document.documentElement.style.zoom = z + '%';
-      } catch (e) {}
-    })();
-  </script>
   <link rel="icon" type="image/x-icon" href="../shared/img/favicons/resumo/resumo.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -79,6 +64,7 @@
        cada aula dentro do leitor (lógica em js/resumo-ui.js e
        js/resumo-reader.js#abrirLeituraContinua). -->
   <link rel="stylesheet" href="css/resumo-continuo.css" />
+  <link rel="stylesheet" href="../shared/css/utils/tooltip.css" />
 
 
   <!-- Preload da IA -->
@@ -90,6 +76,8 @@
   <link rel="modulepreload" href="../shared/js/ia/core/ui.js" />
   <link rel="modulepreload" href="../shared/js/ia/resumo/search_resumo.js" />
   <link rel="modulepreload" href="../shared/js/ia/resumo/assistant_resumo.js" />
+  <link rel="stylesheet" href="../shared/css/utils/tooltip.css" />
+  <script src="../shared/js/utils/zoom-pre.js"></script>
 </head>
 <body>
 
@@ -696,5 +684,6 @@
   <script type="module" src="resumo.js"></script>
   <script src="../shared/js/utils/quick-access.js"></script>
     <script src="../shared/js/ia/core/fab.js"></script>
+  <script type="module" src="../shared/js/utils/tooltip.js"></script>
 </body>
 </html>

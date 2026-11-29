@@ -1,13 +1,14 @@
 /* =============================================
-   NEXUS STUDY — resumo/js/resumo-tooltip.js  (v26)
-   Tooltip visual para a página inteira de Resumos.
+   NEXUS STUDY — shared/js/utils/tooltip.js  (v27)
+   Tooltip visual para o site inteiro (home, resumos, ...).
    - Troca o title="" do navegador (feio, lento, sem estilo) por um
      tooltip próprio: o atributo vira data-tt e o title é removido.
    - Botões só com ícone (sem texto) usam o aria-label como tooltip.
    - Vale também para o que o JS cria depois (MutationObserver).
-   Visual: reaproveita as classes .fmt-tip / .fmt-tip__seta de
-   css/formatador.css. Elementos com data-tip (índice, formatador) têm
-   tooltip próprio e ficam de fora.
+   Visual: shared/css/utils/tooltip.css. Elementos com data-tip (índice,
+   formatador) têm tooltip próprio e ficam de fora.
+   Para ligar numa página: <link> do tooltip.css + este arquivo como
+   <script type="module"> (ele se inicia sozinho, uma vez).
    ============================================= */
 const MOUSE  = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
 const ATRASO = 320;   // ms até aparecer no hover (foco por teclado: imediato)
@@ -15,9 +16,11 @@ const MARGEM = 8;
 const FOLGA  = 8;
 
 const FORA = '[data-tip], .fmt, .rm-toc__action, .hero-continuo-btn';
+// title em iframe/link/style etc. não é dica visual (iframe usa como nome acessível).
+const IGNORAR_TAG = /^(IFRAME|LINK|STYLE|OBJECT|EMBED|SCRIPT|META|HTML|BODY|ABBR)$/;
 
 function _converter(el) {
-  if (!el.hasAttribute?.('title') || el.closest(FORA)) return;
+  if (!el.hasAttribute?.('title') || IGNORAR_TAG.test(el.tagName) || el.closest(FORA)) return;
   const t = el.getAttribute('title');
   if (!t) return;
   el.dataset.tt = t;
@@ -41,7 +44,7 @@ function _texto(el) {
   return el.dataset.tt || (el.dataset.ttAuto ? el.getAttribute('aria-label') : '');
 }
 
-export function iniciarTooltipsResumo() {
+export function iniciarTooltips() {
   if (document.documentElement.dataset.ttReady) return;
   document.documentElement.dataset.ttReady = '1';
 
@@ -49,11 +52,11 @@ export function iniciarTooltipsResumo() {
 
   const criar = () => {
     tip = document.createElement('div');
-    tip.className = 'fmt-tip';
+    tip.className = 'nx-tip';
     tip.id = 'nx-tip';
     tip.setAttribute('role', 'tooltip');
     seta = document.createElement('span');
-    seta.className = 'fmt-tip__seta';
+    seta.className = 'nx-tip__seta';
     tip.append(document.createElement('span'), seta);
     document.body.appendChild(tip);
   };
@@ -132,3 +135,6 @@ export function iniciarTooltipsResumo() {
     }
   }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['title'] });
 }
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciarTooltips, { once: true });
+else iniciarTooltips();

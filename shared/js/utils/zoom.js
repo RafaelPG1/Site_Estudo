@@ -110,6 +110,13 @@ function _zoomDaArea(area) {
 /* ── Aplicação ────────────────────────────────────────────── */
 function _aplicarZoom(valor) {
   document.documentElement.style.zoom = `${valor}%`;
+  // v29: guarda o zoom aplicado para zoom-pre.js usá-lo antes da primeira
+  // pintura na próxima visita (evita a página aparecer em 100% e "recuar").
+  try {
+    const c = JSON.parse(localStorage.getItem('nexus_zoom_aplicado') || 'null') || {};
+    c[getAreaFromPath()] = valor;
+    localStorage.setItem('nexus_zoom_aplicado', JSON.stringify(c));
+  } catch (_) {}
 }
 
 /* ── Aplicação escopada (não em documentElement) ─────────────
