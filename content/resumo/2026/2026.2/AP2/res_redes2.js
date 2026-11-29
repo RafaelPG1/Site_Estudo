@@ -3249,4 +3249,15 @@ resumao:  [
 },
 ],
 
+
+  extra: {
+  mapasMentais: [
+    {
+      titulo: "Mapa Mental Redes 2",
+      pasta: "redes2/mapa_mental",
+      src: "Mapa Mental de Redes de Computadores II.png"   // confirme que o arquivo existe exatamente aqui
+    }
+  ],
+}
+
 };

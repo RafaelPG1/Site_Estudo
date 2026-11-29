@@ -4132,5 +4132,17 @@ resumao: [
     }
   ]
 }
-]
+],
+
+
+  extra: {
+  mapasMentais: [
+    {
+      titulo: "Mapa Mental Legislação",
+      pasta: "legislacao/mapa_mental",
+      src: "Mapa Mental de Direito Empresarial.png"   // confirme que o arquivo existe exatamente aqui
+    }
+  ],
+}
+
 };
