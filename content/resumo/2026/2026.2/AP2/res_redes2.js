@@ -2521,4 +2521,732 @@ simplificado: [
     ]
   }
 ],
+
+resumao:  [
+{
+  aula: "AULA RESUMÃO",
+  ideia_central: "Segurança de redes (ameaças, criptografia, autenticação, firewalls, VPN e protocolos seguros), serviços multimídia (streaming, tempo real e VoIP) e gerenciamento de redes (áreas ISO, SNMP, SMI e MIB).",
+  secoes: [
+    {
+      id: "visao_geral",
+      titulo: "Visão Geral",
+      blocos: [
+        {
+          tipo: "lista",
+          itens: [
+            "**Aula 6** → introdução à segurança de redes: vulnerabilidades, ataques, criptografia, hash, assinatura digital, autenticação, firewalls, VPN e protocolos seguros",
+            "**Aula 7** → serviços multimídia: digitalização, compressão, streaming, tempo real (RTP, RTCP, RTSP) e VoIP",
+            "**Aula 8** → gerenciamento de redes: cinco áreas da ISO, protocolo SNMP, SMI, MIB e ferramentas de monitoramento"
+          ]
+        }
+      ]
+    },
+    {
+      id: "conceitos_essenciais",
+      titulo: "Conceitos Essenciais",
+      blocos: [
+        {
+          tipo: "subtitulo",
+          texto: "Segurança de redes"
+        },
+        {
+          tipo: "tabela",
+          colunas: ["Conceito", "Definição"],
+          linhas: [
+            ["Vulnerabilidade", "Fraqueza ou falha que pode ser explorada para comprometer a segurança (ex.: software desatualizado)"],
+            ["Ameaça", "Algo ou alguém que pode explorar a fraqueza (ex.: um vírus conhecido)"],
+            ["Ataque", "Ato de exploração de uma vulnerabilidade, em que a ameaça se materializa"],
+            ["Hacker", "Pessoa com profundo conhecimento técnico em informática, redes e segurança"],
+            ["Malware", "Programa criado para danificar, roubar dados ou causar instabilidade: vírus, worms, cavalos de Troia, spyware e ransomware"],
+            ["Ransomware", "Malware que criptografa os dados e exige resgate financeiro"],
+            ["Engenharia social", "Manipulação de pessoas para obter informações sensíveis ou ações específicas"],
+            ["Phishing", "Engenharia social em que o atacante se passa por entidade confiável para obter senhas e dados bancários"],
+            ["DDoS", "Sobrecarga de servidor, sistema ou rede com grande volume de tráfego, tornando-o indisponível"],
+            ["Força bruta", "Tentativa de inúmeras combinações de senha, eficaz contra senhas fracas"],
+            ["SQL Injection", "Inserção de código SQL malicioso em campo de entrada para manipular o banco de dados"],
+            ["Man-in-the-Middle", "O atacante intercepta e possivelmente altera a comunicação entre duas partes sem que saibam"],
+            ["Função hash", "Transforma uma entrada em resumo de tamanho fixo (hash digest)"],
+            ["Assinatura digital", "Aplicação da criptografia assimétrica para garantir autenticidade, integridade e não repúdio"],
+            ["MFA", "Autenticação multifator: combina dois ou mais fatores"],
+            ["SSO", "Logon único: acesso a vários aplicativos com um só login"],
+            ["Firewall", "Barreira entre rede confiável e não confiável que permite ou bloqueia pacotes por regras predefinidas"],
+            ["VPN", "Conexão segura e criptografada entre dois pontos de rede pública, formando um túnel seguro"]
+          ]
+        },
+        {
+          tipo: "subtitulo",
+          texto: "Multimídia"
+        },
+        {
+          tipo: "tabela",
+          colunas: ["Conceito", "Definição"],
+          linhas: [
+            ["Streaming", "Reproduz áudio ou vídeo enquanto os dados ainda são recebidos, sem baixar o arquivo completo"],
+            ["Digitalização", "Conversão de sinal analógico em dados digitais por amostragem, quantização e codificação"],
+            ["MPEG", "Família de padrões de compressão de áudio e vídeo digital"],
+            ["Latência", "Tempo que os pacotes levam para chegar ao destino"],
+            ["Jitter", "Variação do atraso de chegada dos pacotes"],
+            ["Timestamp", "Marca temporal que indica a referência de tempo dos dados no fluxo"],
+            ["Buffer de reprodução", "Memória que armazena dados antes da reprodução para compensar variações de chegada"],
+            ["Numeração de sequência", "Identifica a posição do pacote no fluxo, ordena e revela perdas"],
+            ["Multicast", "Um fluxo enviado a um grupo de receptores interessados"],
+            ["Transcodificação", "Adaptação do fluxo (resolução, taxa de bits, codec) às condições do receptor ou da rede"],
+            ["RTCP", "Protocolo complementar ao RTP que monitora a qualidade da transmissão em tempo real"],
+            ["RTSP", "Protocolo de controle de reprodução de mídia em um Media Server, em canal separado (out-of-band)"],
+            ["VoIP", "Voz sobre IP: chamadas de voz em pacotes de dados por redes IP"],
+            ["QoS", "Qualidade de Serviço: priorização de voz, gestão de congestionamento, dimensionamento de banda e monitoramento"],
+            ["Servidor VoIP local", "Sistema de telefonia IP interno (Asterisk, FreePBX) que mantém ramais na LAN mesmo sem Internet"]
+          ]
+        },
+        {
+          tipo: "subtitulo",
+          texto: "Gerenciamento de redes"
+        },
+        {
+          tipo: "tabela",
+          colunas: ["Conceito", "Definição"],
+          linhas: [
+            ["Gerenciamento de redes", "Tarefa de testar, monitorar, configurar e resolver problemas dos componentes de rede, usando hardware, software e pessoas (Forouzan e Mosharraf, 2013)"],
+            ["SNMP", "Estrutura de gerenciamento de dispositivos que usa a camada de aplicação do TCP/IP"],
+            ["Gerente", "Host que executa o programa-servidor SNMP"],
+            ["Agente", "Estação gerenciada (roteador ou host) que executa o programa-cliente SNMP"],
+            ["SMI", "Define regras para nomear objetos, seus tipos de dados e a codificação"],
+            ["MIB", "Coleção de objetos nomeados, seus tipos e relações, localizada no agente e consultada pelo gerente"],
+            ["OID", "Identificador único de objeto, em estrutura de árvore"],
+            ["ASN.1", "Notação usada pela SMI para definir os tipos de dados"],
+            ["BER", "Regras Básicas de Codificação: cada dado vira uma tripla rótulo, comprimento e valor (TLV)"],
+            ["Zabbix, Nagios, Cacti", "Ferramentas populares de monitoramento de redes"]
+          ]
+        }
+      ]
+    },
+    {
+      id: "comandos_sintaxe",
+      titulo: "Comandos e Sintaxe",
+      blocos: [
+        {
+          tipo: "exemplo",
+          titulo: "RSA: geração de chaves",
+          texto: "Escolher primos grandes p e q, calcular n e φ(n), escolher e coprimo de φ(n) com 1 < e < φ(n) e calcular d.",
+          detalhe: "n = p × q\nφ(n) = (p-1)(q-1)\n(d × e) mod φ(n) = 1\nChave pública: (e, n)\nChave privada: (d, n)"
+        },
+        {
+          tipo: "exemplo",
+          titulo: "RSA: cifrar e decifrar",
+          texto: "A mensagem M é representada como número.",
+          detalhe: "C = M^e mod n\nM = C^d mod n"
+        },
+        {
+          tipo: "exemplo",
+          titulo: "BER: INTEGER de valor 14 (Exemplo 9.1)",
+          texto: "Estrutura rótulo, comprimento e valor.",
+          detalhe: "0x02 (rótulo INTEGER) | 0x04 (comprimento 4 bytes) | 0x00 0x00 0x00 0x0E (valor 14)"
+        },
+        {
+          tipo: "exemplo",
+          titulo: "OID de mib-2",
+          texto: "A representação inteiro-ponto é usada pelo SNMP e a de nomes-ponto, pelas pessoas.",
+          detalhe: "iso.org.dod.internet.mgmt.mib-2 = 1.3.6.1.2.1\nudpInDatagrama = 1.3.6.1.2.1.7.1.0"
+        },
+        {
+          tipo: "tabela",
+          titulo: "Comandos do RTSP",
+          colunas: ["Comando", "Função"],
+          linhas: [
+            ["SETUP", "Estabelece a conexão com o media server"],
+            ["PLAY", "Inicia ou retoma a reprodução"],
+            ["PAUSE", "Pausa a reprodução"],
+            ["TEARDOWN", "Encerra a sessão de streaming"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Mensagens do RTCP",
+          colunas: ["Mensagem", "Código", "Função"],
+          linhas: [
+            ["Sender Report (SR)", "200", "Envia estatísticas de transmissão e recepção de pacotes RTP"],
+            ["Receiver Report (RR)", "201", "Informa a qualidade da recepção e da rede"],
+            ["Source Description (SDES)", "202", "Dá informações da fonte, como nome e contato"],
+            ["BYE", "203", "Informa que a fonte deixa a sessão"],
+            ["APP", "204", "Mensagens específicas de uma aplicação"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "PDUs do SNMPv3",
+          colunas: ["PDU", "Rótulo (Hex)", "Função"],
+          linhas: [
+            ["GetRequest", "A0", "Solicita o valor de variáveis específicas (ex.: uso de CPU do roteador)"],
+            ["GetNextRequest", "A1", "Solicita o próximo valor na MIB, percorrendo item por item"],
+            ["Response", "A2", "Responde a uma solicitação do gerente"],
+            ["SetRequest", "A3", "Modifica o valor de variáveis do dispositivo (ex.: IP de uma interface)"],
+            ["GetBulkRequest", "A5", "Recupera grandes quantidades de dados de uma vez"],
+            ["InformRequest", "A6", "Notificação com confirmação entre gerentes"],
+            ["Trap (SNMPv2)", "A7", "Notifica o gerente de eventos de forma assíncrona (ex.: porta que cai)"],
+            ["Report", "A8", "Relata erros internos do protocolo SNMPv3"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Erros do SNMP",
+          colunas: ["Estado", "Nome", "Significado"],
+          linhas: [
+            ["0", "noError", "Nenhum erro"],
+            ["1", "tooBig", "Resposta grande demais para uma só mensagem"],
+            ["2", "noSuchName", "Variável não existe"],
+            ["3", "badValue", "Valor a armazenar é inválido"],
+            ["4", "readOnly", "O valor não pode ser modificado"],
+            ["5", "genErr", "Outros erros"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Tipos de dados simples da SMI",
+          colunas: ["Tipo", "Tamanho", "Descrição"],
+          linhas: [
+            ["INTEGER / Integer32", "4 bytes", "Inteiro entre -2^31 e 2^31 - 1"],
+            ["Unsigned32", "4 bytes", "Inteiro sem sinal entre 0 e 2^32 - 1"],
+            ["OCTET STRING", "Variável", "Sequência de até 65.535 bytes"],
+            ["OBJECT IDENTIFIER", "Variável", "Identificador de objeto"],
+            ["IPAddress", "4 bytes", "Endereço IP de quatro inteiros"],
+            ["Counter32", "4 bytes", "Contador que volta a zero ao atingir o máximo"],
+            ["Counter64", "8 bytes", "Contador de 64 bits, de zero a 2^64"],
+            ["Gauge32", "4 bytes", "Como o Counter32, mas permanece no máximo até ser reiniciado"],
+            ["TimeTicks", "4 bytes", "Contagem em intervalos de 1/100 de segundo"],
+            ["BITS", "Variável", "Sequência de bits"],
+            ["Opaque", "Variável", "Sequência de bits não interpretada"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Rótulos BER por tipo de dado",
+          colunas: ["Tipo", "Rótulo (Hex)", "Tipo", "Rótulo (Hex)"],
+          linhas: [
+            ["INTEGER", "02", "IPAddress", "40"],
+            ["OCTET STRING", "04", "Counter", "41"],
+            ["OBJECT IDENTIFIER", "06", "Gauge", "42"],
+            ["NULL", "05", "TimeTicks", "43"],
+            ["SEQUÊNCIA, SEQUÊNCIA DE", "30", "Opaque", "44"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Grupos da mib-2 (1.3.6.1.2.1)",
+          colunas: ["Grupo", "Nº", "Informação"],
+          linhas: [
+            ["sys", "1", "Nome, localização e tempo de vida do nó"],
+            ["if", "2", "Interfaces do nó: número, endereço físico e IP"],
+            ["at", "3", "Tradução de endereços (tabela ARP)"],
+            ["ip", "4", "Tabela de roteamento e endereço IP"],
+            ["icmp", "5", "Pacotes enviados e recebidos e erros do ICMP"],
+            ["tcp", "6", "Tabela de conexões, tempo-limite, portas e pacotes do TCP"],
+            ["udp", "7", "Portas e pacotes do UDP"],
+            ["egp", "8", "Operação do EGP"],
+            ["trans", "10", "Método específico de transmissão (reservado para uso futuro)"],
+            ["snmp", "11", "Informações do próprio SNMP"]
+          ]
+        }
+      ]
+    },
+    {
+      id: "comparacoes",
+      titulo: "Comparações",
+      blocos: [
+        {
+          tipo: "tabela",
+          titulo: "Vulnerabilidade x Ameaça x Ataque",
+          colunas: ["Termo", "Significado", "Exemplo"],
+          linhas: [
+            ["Vulnerabilidade", "Fraqueza", "Software desatualizado"],
+            ["Ameaça", "Quem ou o que pode explorar a fraqueza", "Vírus que se aproveita da falta de atualização"],
+            ["Ataque", "Exploração efetiva da vulnerabilidade", "O vírus infecta o sistema pela falha"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Tipos de hackers",
+          colunas: ["Tipo", "Atuação"],
+          linhas: [
+            ["White Hat", "Protege sistemas com permissão dos proprietários (hacker ético)"],
+            ["Black Hat", "Atua de forma ilegal ou maliciosa para roubar dados ou causar prejuízo"],
+            ["Grey Hat", "Entre o legal e o ilegal, explora sem permissão mas sem intenção maliciosa"],
+            ["Hacktivista", "Motivado por causas políticas"],
+            ["Script Kiddie", "Amador sem conhecimento profundo"],
+            ["Hacker de Estado", "Envolvido em espionagem cibernética"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Criptografia simétrica x assimétrica",
+          colunas: ["Aspecto", "Simétrica", "Assimétrica"],
+          linhas: [
+            ["Chaves", "Uma única chave secreta, conhecida por remetente e destinatário", "Par: chave pública (cifrar) e chave privada (decifrar)"],
+            ["Sigilo", "A segurança depende de proteger a chave", "A pública é compartilhada e a privada fica em segredo"],
+            ["Algoritmos", "AES, DES, 3DES, RC4", "RSA, ECC, DSA"],
+            ["Troca de chave", "Física, por canal criptografado (ex.: VPN) ou cifrada com a chave pública do destinatário", "A chave pública pode ser compartilhada com qualquer pessoa"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Criptografia de fluxo x de bloco",
+          colunas: ["Aspecto", "Fluxo (stream cipher)", "Bloco"],
+          linhas: [
+            ["Processamento", "Bit a bit ou byte a byte", "Blocos fixos de dados"],
+            ["Mecanismo", "Keystream pseudoaleatório combinado por XOR", "Substituição e permutação por rodadas"],
+            ["Uso", "Transmissões contínuas, como streaming e tempo real", "Cada bloco é processado como uma unidade"],
+            ["Exemplos", "RC4 (hoje inseguro)", "DES, 3DES e AES"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "DES x 3DES x AES",
+          colunas: ["Aspecto", "DES", "3DES (TDEA)", "AES"],
+          linhas: [
+            ["Bloco", "64 bits", "Aplica o DES três vezes sobre cada bloco", "128 bits"],
+            ["Chave", "56 bits (64 com 8 de paridade)", "3 chaves: cifra, decifra, cifra", "128, 192 ou 256 bits"],
+            ["Rodadas", "16", "Executa o processo três vezes", "10, 12 ou 14"],
+            ["Situação", "Obsoleto, quebrável por força bruta", "Mais seguro que o DES, porém mais lento", "Substituto moderno, rápido e seguro"],
+            ["Usos", "Importância histórica", "Reforço do DES", "Wi-Fi, VPNs e criptografia de discos"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Métodos de autenticação",
+          colunas: ["Método", "Baseado em", "Vantagens", "Desvantagens"],
+          linhas: [
+            ["Senha", "Algo que o usuário sabe", "Fácil de implementar e usar", "Vulnerável a força bruta, phishing e vazamento"],
+            ["Token", "Algo que o usuário possui (hardware ou software)", "Mais seguro que senha simples, difícil de replicar", "Pode ser perdido, danificado ou roubado"],
+            ["Biometria", "Algo que o usuário é", "Difícil de falsificar, nada a memorizar", "Custo elevado, risco à privacidade e dado biométrico não pode ser alterado"],
+            ["MFA", "Combinação de fatores (conhecimento, posse, inerência)", "Reduz drasticamente o acesso não autorizado", "Mais complexo, exige hardware ou software adicional"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Firewall de software x Firewall de hardware",
+          colunas: ["Característica", "Software", "Hardware"],
+          linhas: [
+            ["Instalação", "Em cada computador ou servidor", "Em equipamento dedicado"],
+            ["Proteção", "Dispositivo individual", "Toda a rede"],
+            ["Custo", "Gratuito ou baixo", "Maior"],
+            ["Manutenção", "Atualização em cada máquina", "Centralizada"],
+            ["Desempenho", "Pode afetar o sistema", "Alto, com hardware otimizado"],
+            ["Exemplos", "Windows Defender Firewall, iptables/firewalld/UFW, Application Firewall (PF), pfSense", "Cisco ASA, Fortinet FortiGate, Sophos XG, Palo Alto Networks, pfSense, WatchGuard Firebox"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "SSL/TLS x IPSec x SSH",
+          colunas: ["Aspecto", "SSL/TLS", "IPSec", "SSH"],
+          linhas: [
+            ["Camada OSI", "Transporte (4)", "Rede (3)", "Aplicação (7)"],
+            ["Uso", "Comunicações web seguras (HTTPS)", "VPNs corporativas, protege pacotes IP entre hosts, roteadores ou gateways", "Acesso remoto seguro, substitui o Telnet"],
+            ["Recursos", "Certificados digitais X.509, confidencialidade, autenticidade e integridade", "Autenticação, criptografia e verificação de integridade", "Chaves assimétricas, SCP, SFTP e execução remota de comandos"],
+            ["Modos", "Não se aplica", "Transporte (entre hosts) e túnel (VPNs site-to-site)", "Não se aplica"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Compressão sem perdas x com perdas; espacial x temporal",
+          colunas: ["Tipo", "Característica"],
+          linhas: [
+            ["Sem perdas (lossless)", "Recupera exatamente os dados originais"],
+            ["Com perdas (lossy)", "Elimina informações menos relevantes para reduzir mais o tamanho"],
+            ["Espacial", "Reduz dados dentro de cada quadro, pela semelhança entre pixels"],
+            ["Temporal", "Reduz dados entre quadros consecutivos, pela semelhança entre eles"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Formatos e codecs MPEG",
+          colunas: ["Formato", "Descrição"],
+          linhas: [
+            ["MP4 (MPEG-4 Part 14)", "Formato de vídeo mais popular da internet"],
+            ["MP3 (MPEG-1 Audio Layer III)", "Formato de áudio universal"],
+            ["AVC / H.264 (MPEG-4 Part 10)", "Codec de vídeo mais usado, em TV digital, videochamadas e streaming"],
+            ["HEVC / H.265 (MPEG-H Part 2)", "Sucessor do H.264 para 4K e 8K, com arquivos pela metade sem perda de qualidade"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Categorias de serviços multimídia",
+          colunas: ["Categoria", "Característica", "Exemplos"],
+          linhas: [
+            ["Streaming de conteúdo armazenado", "Gravado em servidor, sob demanda, com unicast e buffer", "Netflix, Spotify, vídeos do YouTube"],
+            ["Streaming em tempo real", "Transmitido enquanto é produzido, com unicast ou multicast", "Transmissões esportivas e lives"],
+            ["Áudio e vídeo interativos", "Comunicação nos dois sentidos com baixa latência", "Videoconferência, chamadas de vídeo, aulas síncronas, VoIP"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Quatro métodos de download de conteúdo armazenado",
+          colunas: ["Método", "Funcionamento", "Observação"],
+          linhas: [
+            ["1º Servidor Web", "Arquivo baixado por HTTP/HTTPS com GET, e reprodução só após o download completo", "Desvantagem: espera o fim do download, sem streaming contínuo"],
+            ["2º Servidor Web com metafile", "O player acessa o servidor Web, que guarda o arquivo e um metafile com informações dele", "Metafile repassado ao player, que faz GET do arquivo"],
+            ["3º Media Server", "Streaming com protocolos de mídia, podendo usar UDP, sem retransmissões", "Menor atraso, mas pode perder dados"],
+            ["4º Media Server e RTSP", "RTSP controla a sessão com SETUP, PLAY e TEARDOWN, e o áudio e vídeo vêm por protocolo sobre UDP", "RTSP não garante velocidade nem elimina perdas"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Unicast x Multicast",
+          colunas: ["Tipo", "Característica"],
+          linhas: [
+            ["Unicast", "Um emissor para um receptor específico"],
+            ["Multicast", "Um fluxo para um grupo de receptores, com pacotes replicados onde os caminhos se dividem"],
+            ["Limitação do multicast", "Depende de suporte e configuração na infraestrutura, e muitas plataformas usam múltiplos unicast"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "TCP x UDP x RTP x RTCP",
+          colunas: ["Protocolo", "Função em multimídia"],
+          linhas: [
+            ["TCP", "Entrega ordenada com retransmissão, o que pode aumentar o atraso"],
+            ["UDP", "Menor sobrecarga, sem retransmissão, para entrega no momento certo mesmo com perdas"],
+            ["RTP", "Adiciona informação temporal, numeração de sequência e identificação do fluxo, normalmente sobre UDP"],
+            ["RTCP", "Complementa o RTP, monitorando a qualidade e o desempenho da transmissão"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Desafios do VoIP",
+          colunas: ["Desafio", "Descrição"],
+          linhas: [
+            ["Latência (QoS)", "Tempo de chegada dos pacotes, e atraso elevado dificulta a conversa"],
+            ["Jitter (QoS)", "Variação do tempo de chegada, causa falhas, cortes e distorções"],
+            ["Perda de pacotes (QoS)", "Trechos de áudio ausentes"],
+            ["Congestionamento (QoS)", "Muitos dispositivos dividem a banda"],
+            ["Interceptação de chamadas", "Captura do tráfego de voz sem criptografia"],
+            ["Fraudes telefônicas", "Uso indevido de contas e credenciais para chamadas não autorizadas"],
+            ["Roubo de credenciais", "Senhas fracas permitem se passar por usuário legítimo"],
+            ["Spoofing", "Falsificação de identidade para fraude e engenharia social"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Cinco áreas de gerenciamento da ISO",
+          colunas: ["Área", "Foco"],
+          linhas: [
+            ["Configuração", "Estado de cada entidade e relacionamento com outras: configuração inicial, reconfiguração e documentação"],
+            ["Falhas", "Interrupções no sistema: reativo (detecta, isola, corrige e registra) e proativo (prevê e previne)"],
+            ["Desempenho", "Monitorar e controlar a eficiência: capacidade, tráfego, vazão e tempo de resposta"],
+            ["Segurança", "Controlar o acesso à rede conforme política predefinida"],
+            ["Contabilização", "Controlar o acesso dos usuários aos recursos por tarifas, evitando monopólio e uso ineficiente e apoiando o planejamento"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Documentação e configuração",
+          colunas: ["Item", "Conteúdo"],
+          linhas: [
+            ["Configuração de hardware", "Manual, envolve todas as alterações no hardware"],
+            ["Configuração de software", "Pode ser automatizada, envolve alterações no software"],
+            ["Configuração de conta de usuário", "Adicionar e excluir usuários e configurar permissões, individuais ou em grupo"],
+            ["Documentação de hardware", "Mapas (relações lógicas e localização física das sub-redes) e especificações (tipo, número de série, fornecedor, compra e garantia)"],
+            ["Documentação de software", "Tipo, versão, instante de instalação e contrato de licença"],
+            ["Documentação de conta de usuário", "Arquivos atualizados e protegidos em particular"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Aspectos de desempenho",
+          colunas: ["Aspecto", "Definição"],
+          linhas: [
+            ["Capacidade", "Quantidade máxima de dados que a rede transmite com eficiência em certo período"],
+            ["Tráfego", "Transferência de pacotes: interno (dentro da rede) e externo (com entidades de fora)"],
+            ["Vazão", "Taxa efetiva de transferência de dados"],
+            ["Tempo de resposta", "Do pedido do usuário até a concessão do serviço"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Pilares da segurança da informação",
+          colunas: ["Pilar", "Garantia"],
+          linhas: [
+            ["Confidencialidade", "Informação acessível só a pessoas autorizadas"],
+            ["Integridade", "Dados precisos e confiáveis, sem modificação não autorizada ou acidental"],
+            ["Disponibilidade", "Acesso à informação quando necessário, por pessoas autorizadas"],
+            ["Autenticidade", "Informações e partes envolvidas são legítimas"],
+            ["Conformidade", "Cumprimento da política de segurança e dos padrões da indústria"],
+            ["Não repúdio (irretratabilidade)", "Uma ação não pode ser negada depois"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "SNMP x SMI x MIB",
+          colunas: ["Componente", "Papel"],
+          linhas: [
+            ["SNMP", "Define o formato dos pacotes entre gerente e agente e interpreta o resultado"],
+            ["SMI", "Regras gerais para nomear objetos, definir tipos (faixa de valores e comprimento) e codificar"],
+            ["MIB", "Coleção de objetos nomeados, tipos e relações, na entidade gerenciada"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Tipos de dados estruturados da SMI",
+          colunas: ["Tipo", "Descrição"],
+          linhas: [
+            ["Sequência", "Combinação de tipos simples, não necessariamente do mesmo tipo"],
+            ["Sequência de", "Combinação de tipos simples, todos do mesmo tipo"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Versões do SNMP",
+          colunas: ["Versão", "Característica"],
+          linhas: [
+            ["SNMPv1", "Limitações e introdução ao padrão"],
+            ["SNMPv2", "Melhorias e novas funcionalidades"],
+            ["SNMPv3", "Foco em segurança, autenticação e privacidade"]
+          ]
+        }
+      ]
+    },
+    {
+      id: "processos_etapas",
+      titulo: "Processos e Etapas",
+      blocos: [
+        {
+          tipo: "topico",
+          titulo: "Algoritmo de Feistel (DES)",
+          lista: [
+            "1. Divide o bloco de 64 bits em L0 e R0, de 32 bits cada",
+            "2. Aplica a função F sobre R com uma chave k, e combina o resultado com L por XOR",
+            "3. Troca as metades (swap)",
+            "4. Repete 16 vezes com subchaves diferentes",
+            "5. Junta L e R novamente, formando o texto cifrado"
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Assinatura digital",
+          lista: [
+            "1. O remetente aplica uma função hash à mensagem (ex.: SHA-256)",
+            "2. Criptografa o hash com sua chave privada, e o resultado é a assinatura digital",
+            "3. Envia a mensagem original e a assinatura",
+            "4. O destinatário aplica o mesmo hash à mensagem recebida",
+            "5. Decifra a assinatura com a chave pública do remetente e obtém o hash enviado",
+            "6. Hashes iguais → mensagem autêntica e íntegra",
+            "7. Hashes diferentes → mensagem alterada ou assinatura falsa"
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Funcionamento do firewall",
+          lista: [
+            "1. Analisa os cabeçalhos dos pacotes (IP, porta de origem e destino, protocolo)",
+            "2. Verifica se o pacote atende às regras do administrador",
+            "3. Decide se o pacote é permitido, bloqueado ou redirecionado"
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Encapsulamento na VPN",
+          lista: [
+            "1. O dado original é preparado para envio",
+            "2. O protocolo VPN o encapsula em novo pacote com cabeçalhos adicionais",
+            "3. O pacote é criptografado e enviado pela internet",
+            "4. No destino, é descriptografado e desencapsulado, restaurando os dados originais"
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Digitalização",
+          lista: [
+            "1. **Amostragem** → coleta de valores do sinal em intervalos regulares",
+            "2. **Quantização** → aproximação dos valores para níveis discretos",
+            "3. **Codificação** → representação dos valores em sequências de bits"
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "4º método: Media Server e RTSP",
+          lista: [
+            "1. O cliente HTTP envia GET ao servidor Web",
+            "2. O metafile vem na resposta",
+            "3. O metafile é repassado ao media player",
+            "4. O player envia SETUP para estabelecer conexão com o media server",
+            "5. O media server responde",
+            "6. O player envia PLAY para iniciar a reprodução",
+            "7. O áudio e vídeo são baixados por outro protocolo que suporte UDP",
+            "8. A conexão é encerrada com TEARDOWN",
+            "9. O media server responde"
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Buffer de reprodução",
+          lista: [
+            "1. O receptor começa a receber os pacotes",
+            "2. Os dados são armazenados no buffer",
+            "3. A reprodução espera haver dados suficientes",
+            "4. O conteúdo é reproduzido continuamente enquanto chegam novos pacotes"
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Exemplo de GetRequest (UDP datagramas recebidos)",
+          lista: [
+            "1. A **MIB** encontra o objeto com o número de datagramas UDP recebidos (udpInDatagrama, 1.3.6.1.2.1.7.1.0)",
+            "2. A **SMI** codifica o nome do objeto",
+            "3. O **SNMP** cria a mensagem GetRequest e encapsula o pedido",
+            "4. O agente responde com o valor (ex.: seis datagramas)"
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Como o gerenciamento ocorre no SNMP",
+          lista: [
+            "O gerente inspeciona o agente por solicitação de informações",
+            "O gerente força o agente a executar tarefa reinicializando valores em sua base de dados",
+            "O agente contribui com alertas que avisam o gerente de situação incomum"
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Codificação BER",
+          lista: [
+            "Cada dado é uma tripla: **rótulo** (1 byte, define o tipo), **comprimento** (1 ou mais bytes) e **valor** (tamanho variável)",
+            "Comprimento: se o primeiro bit é 0, os demais bits dão o comprimento do valor",
+            "Comprimento: se o primeiro bit é 1, os demais bits indicam n, e os n bytes seguintes dão o comprimento do valor"
+          ]
+        }
+      ]
+    },
+    {
+      id: "imagens_importantes",
+      titulo: "Imagens Importantes",
+      blocos: [
+        {
+          tipo: "imagem",
+          id: "figura_5_pdus_snmp",
+          src: "figura_5_pdus_snmp.png",
+          pasta: "imagens_redes2/aula_08",
+          num: 5,
+          alt: "Diagrama entre 'Gerente SNMP' e 'Agente SNMP' com setas: GetRequest, GetNextRequest, GetBulkRequest e SetRequest do gerente ao agente; Response e Trap do agente ao gerente; InformRequest e Report 'Para outro gerente'. Fonte: Forouzan e Mosharraf (2013, p. 710)"
+        },
+        {
+          tipo: "destaque",
+          texto: "Direção das PDUs: GetRequest, GetNextRequest, GetBulkRequest e SetRequest vão do gerente ao agente; Response e Trap vão do agente ao gerente; InformRequest e Report são trocados com outro gerente."
+        },
+        {
+          tipo: "imagem",
+          id: "figura_8_identificador_de_objeto",
+          src: "figura_8_identificador_de_objeto.png",
+          pasta: "imagens_redes2/aula_08",
+          num: 8,
+          alt: "Figura 9.6 – Identificador de objeto na SMI: árvore com 'raiz' e ramos itu-t (0), iso (1) e iso-itu-u (2); descendo de iso: org (3), dod (6), internet (1) = 1.3.6.1 (iso.org.dod.internet), mgmt (2) e mib-2 (1) = 1.3.6.1.2.1 (iso.org.dod.internet.mgmt.mib-2). Abaixo: iso.org.dod.internet.mgmt.mib-2 ↔ 1.3.6.1.2.1"
+        },
+        {
+          tipo: "destaque",
+          texto: "A árvore de OID parte de uma raiz sem nome: iso (1) → org (3) → dod (6) → internet (1) → mgmt (2) → mib-2 (1), ou 1.3.6.1.2.1."
+        },
+        {
+          tipo: "imagem",
+          id: "figura_11_arvore_mib2",
+          src: "figura_11_arvore_mib2.png",
+          pasta: "imagens_redes2/aula_08",
+          num: 11,
+          alt: "Duas árvores: a primeira, a árvore de identificadores de objeto (raiz, itu-t 0, iso 1, iso-itu-u 2, org 3, dod 6, internet 1 = 1.3.6.1, mgmt 2, mib-2 1 = 1.3.6.1.2.1). A segunda, abaixo de mib-2 (1.3.6.1.2.1), os grupos: sys 1, if 2, at 3, ip 4, icmp 5, tcp 6, udp 7, egp 8, trans 10 e snmp 11. Fontes: Forouzan e Mosharraf (2013, p. 703 e p. 707)"
+        },
+        {
+          tipo: "destaque",
+          texto: "Abaixo de mib-2 ficam os grupos sys, if, at, ip, icmp, tcp, udp, egp, trans e snmp, e o grupo 9 é obsoleto."
+        }
+      ]
+    },
+    {
+      id: "decore_para_prova",
+      titulo: "Decore para a Prova",
+      blocos: [
+        {
+          tipo: "tabela",
+          titulo: "Números e siglas mais cobrados",
+          colunas: ["Ponto", "Valor"],
+          linhas: [
+            ["DES", "Bloco de 64 bits, chave de 56 bits e 16 rodadas, baseado na Rede de Feistel"],
+            ["AES", "Bloco de 128 bits, chaves de 128, 192 ou 256 e 10, 12 ou 14 rodadas"],
+            ["3DES", "Três chaves: cifra, decifra e cifra"],
+            ["RSA", "Baseado na dificuldade de fatorar números primos grandes"],
+            ["Hash", "SHA-2 e SHA-3, resumo fixo, irreversível e com colisão quase impossível"],
+            ["Tokens", "Hardware token e software token (Google Authenticator, Authy)"],
+            ["WannaCry", "Ransomware de maio de 2017, usou EternalBlue (falha do SMBv1 do Windows), mais de 200 mil computadores em mais de 150 países, resgate em Bitcoin"],
+            ["Leis", "Lei 12.737/2012 (invasão de dispositivo), LGPD 13.709/2018, Lei 14.155/2021 (crimes por meios eletrônicos), Lei 14.811/2024 (bullying e cyberbullying)"],
+            ["RTCP", "Códigos 200 a 204"],
+            ["SNMP", "Oito PDUs no SNMPv3"],
+            ["TimeTicks", "Intervalos de 1/100 de segundo"],
+            ["BER", "Rótulo INTEGER 02, OCTET STRING 04, OBJECT IDENTIFIER 06, SEQUÊNCIA 30"],
+            ["mib-2", "OID 1.3.6.1.2.1"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Barreiras e medidas de segurança",
+          colunas: ["Medida", "Exemplos"],
+          linhas: [
+            ["Segurança física", "Controle de acesso, hardware, biometria, câmeras e alarmes"],
+            ["Segurança lógica", "Criptografia, firewalls, antivírus, IDS/IPS e autenticação multifator"],
+            ["Controles de acesso", "Políticas, permissões, privilégios e gerenciamento de senhas"],
+            ["Backups e recuperação de desastres", "Backups regulares e planos de recuperação"],
+            ["Monitoramento e auditoria", "Ferramentas de monitoramento, logs e auditorias periódicas"],
+            ["Políticas e treinamento", "Política de segurança e conscientização dos colaboradores"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Aplicações práticas da criptografia",
+          colunas: ["Aplicação", "Tecnologia"],
+          linhas: [
+            ["Redes Wi-Fi", "WPA2 e WPA3"],
+            ["Conexões web", "SSL/TLS"],
+            ["Proteção de arquivos e discos", "BitLocker e VeraCrypt"]
+          ]
+        },
+        {
+          tipo: "destaque",
+          texto: "Vulnerabilidade é a fraqueza, ameaça é quem pode explorá-la e ataque é a exploração em si."
+        },
+        {
+          tipo: "destaque",
+          texto: "Principais vulnerabilidades: falta de criptografia, configurações padrão, senhas fracas, ausência de firewalls e controle de acesso, e software desatualizado."
+        },
+        {
+          tipo: "destaque",
+          texto: "Na simétrica a mesma chave cifra e decifra, e na assimétrica a pública cifra e a privada decifra. Em sistemas modernos a chave simétrica é trocada por criptografia assimétrica."
+        },
+        {
+          tipo: "destaque",
+          texto: "Assinatura digital garante autenticidade, integridade e não repúdio, e usa a chave privada para cifrar o hash e a pública para conferir."
+        },
+        {
+          tipo: "destaque",
+          texto: "VPN garante confidencialidade, integridade e autenticidade por meio de túnel com encapsulamento e criptografia."
+        },
+        {
+          tipo: "destaque",
+          texto: "O RTSP controla a sessão (SETUP, PLAY, PAUSE, TEARDOWN) em canal separado, e não transporta o áudio e vídeo nem elimina perdas."
+        },
+        {
+          tipo: "destaque",
+          texto: "O timestamp reconstrói o tempo do fluxo, mas não elimina o jitter sozinho: é preciso buffer de reprodução. O número de sequência ordena e detecta perdas."
+        },
+        {
+          tipo: "destaque",
+          texto: "Counter32 volta a zero ao atingir o máximo, e Gauge32 permanece no valor máximo até ser reiniciado."
+        },
+        {
+          tipo: "destaque",
+          texto: "Trap é assíncrono (agente para gerente) e InformRequest é notificação com confirmação entre gerentes."
+        },
+        {
+          tipo: "destaque",
+          texto: "A MIB fica no agente e é consultada pelo gerente. O gerente executa o programa-servidor SNMP e o agente, o programa-cliente."
+        }
+      ]
+    }
+  ]
+},
+],
+
 };

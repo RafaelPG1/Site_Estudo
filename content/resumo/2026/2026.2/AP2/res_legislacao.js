@@ -3683,4 +3683,454 @@ window.__nexusConteudo = {
     ]
   }
 ],
+
+resumao: [
+  {
+  aula: "AULA RESUMÃO",
+  ideia_central: "Direito empresarial brasileiro: da teoria dos atos de comércio à teoria da empresa, empresário individual, EIRELI, registro, estabelecimento, nome empresarial, MEI/ME/EPP, tipos de sociedades, dissolução, falência e recuperação judicial e extrajudicial.",
+  secoes: [
+    {
+      id: "visao_geral",
+      titulo: "Visão Geral",
+      blocos: [
+        {
+          tipo: "lista",
+          itens: [
+            "**Aula 7** → evolução do direito empresarial, princípios, teoria da empresa e conceito de empresário (Art. 966)",
+            "**Aula 8** → empresário individual, EIRELI, registro, estabelecimento, nome empresarial, MEI, ME e EPP",
+            "**Aula 9** → sociedades simples e empresárias: comum, conta de participação, limitada, S.A. e comandita por ações",
+            "**Aula 10** → dissolução parcial e total, liquidação, partilha e apuração dos haveres",
+            "**Aula 11** → falência: pressupostos, efeitos, órgãos e ordem de pagamento dos créditos",
+            "**Aula 12** → recuperação judicial e recuperação extrajudicial"
+          ]
+        }
+      ]
+    },
+    {
+      id: "conceitos_essenciais",
+      titulo: "Conceitos Essenciais",
+      blocos: [
+        {
+          tipo: "subtitulo",
+          texto: "Teoria da empresa e empresário"
+        },
+        {
+          tipo: "tabela",
+          colunas: ["Conceito", "Definição"],
+          linhas: [
+            ["Teoria dos atos de comércio", "Critério da lei listar os atos considerados comerciais (França, 1807; Brasil, 1850), olhando o que se faz e não quem faz"],
+            ["Teoria da empresa", "Adotada pelo Código Civil de 2002, define o direito empresarial pela atividade econômica organizada"],
+            ["Empresa", "Atividade econômica organizada que articula natureza, trabalho, capital e tecnologia para produzir ou circular bens e serviços"],
+            ["Empresário (Art. 966)", "Quem exerce profissionalmente atividade econômica organizada para a produção ou circulação de bens ou serviços"],
+            ["Empresário individual", "Pessoa física que exerce a empresa, com patrimônio pessoal e empresarial confundidos e responsabilidade ilimitada"],
+            ["Sociedade empresária", "Pessoa jurídica com patrimônio próprio, em regra sem responsabilidade pessoal dos sócios"],
+            ["EIRELI", "Pessoa jurídica de titular único (Art. 980-A, Lei 12.441/2011), capital mínimo de 100 salários mínimos, responsabilidade limitada"],
+            ["Elemento de empresa", "Atividade intelectual que vira parte de uma estrutura mais complexa e torna a atividade empresária"],
+            ["Livre iniciativa", "Princípio mais importante do direito empresarial (Art. 170, caput, CF): atuar no mercado sem consentimento estatal"],
+            ["Livre concorrência", "Art. 170, IV, CF: explorar atividade sem intervenção estatal, com repressão ao abuso do poder econômico (Art. 173, §4º, CF)"],
+            ["CADE", "Órgão que fiscaliza a atividade econômica e impede concorrência desonesta e crimes contra a ordem econômica"],
+            ["Tripé principiológico", "Livre iniciativa, livre concorrência e propriedade privada"]
+          ]
+        },
+        {
+          tipo: "subtitulo",
+          texto: "Registro, estabelecimento e nome"
+        },
+        {
+          tipo: "tabela",
+          colunas: ["Conceito", "Definição"],
+          linhas: [
+            ["Registro (Art. 967)", "Inscrição obrigatória antes do início da atividade, de natureza declaratória e condição de regularidade"],
+            ["Empresário irregular", "Continua empresário e seus negócios valem, mas não pede recuperação, não requer falência de devedor, não licita, e os sócios respondem ilimitadamente"],
+            ["Estabelecimento (Arts. 1.142 a 1.149)", "Conjunto de bens do empresário usados na empresa, universalidade de fato, e não o espaço físico"],
+            ["Trespasse", "Contrato de alienação, usufruto ou arrendamento do estabelecimento"],
+            ["Nome empresarial", "Identifica o empresário individual, a sociedade empresária e a EIRELI, e é firma ou denominação"],
+            ["Firma", "Contém o nome do empresário e pode indicar o gênero da atividade"],
+            ["Denominação", "Indica a atividade e pode ter nome de homenagem ou elemento fantasia"],
+            ["Nome x marca", "O nome identifica o empresário, a marca identifica produto ou serviço"],
+            ["Veracidade e novidade (Art. 34, Lei 8.934/1994)", "O nome corresponde à realidade e é diferente dos existentes"]
+          ]
+        },
+        {
+          tipo: "subtitulo",
+          texto: "Sociedades"
+        },
+        {
+          tipo: "tabela",
+          colunas: ["Conceito", "Definição"],
+          linhas: [
+            ["Sócio", "Pessoa física ou jurídica que contribui para o capital social, e não é empresário"],
+            ["Capital social", "Soma das contribuições dos sócios, em bens, serviços, capital ou dinheiro, conforme o tipo"],
+            ["Sociedade empresária (Art. 982)", "Tem por objeto atividade própria de empresário sujeito a registro"],
+            ["Sociedade simples (Art. 982)", "As demais sociedades, que exercem atividade econômica sem objeto próprio de empresário"],
+            ["Sociedade em comum", "Sem registro dos atos constitutivos, logo sem personalidade jurídica (Arts. 986 a 990)"],
+            ["Conta de participação", "Contrato de investimento, sociedade secreta, sem personalidade, patrimônio ou nome (Arts. 992 e 993)"],
+            ["Sociedade limitada", "Capital dividido em quotas e responsabilidade limitada ao valor das quotas (Arts. 1.052 a 1.086)"],
+            ["Sociedade anônima", "Sociedade de capital, estatutária, com capital em ações, regida pela Lei 6.404/76 (LSA)"],
+            ["Comandita por ações", "Sociedade híbrida de comandita e anônima, com capital em ações (Arts. 1.090 a 1.092 CC e 280 a 284 LSA)"],
+            ["Valores mobiliários", "Ações, debêntures, bônus de subscrição e partes beneficiárias"]
+          ]
+        },
+        {
+          tipo: "subtitulo",
+          texto: "Dissolução, falência e recuperação"
+        },
+        {
+          tipo: "tabela",
+          colunas: ["Conceito", "Definição"],
+          linhas: [
+            ["Dissolução", "Fim da personalidade jurídica da sociedade empresária, em três fases: dissolução, liquidação e partilha"],
+            ["Liquidação", "Levantamento do patrimônio, apuração do ativo e pagamento das dívidas"],
+            ["Partilha", "Divisão do que sobra entre os sócios, na proporção de suas partes"],
+            ["Liquidante", "Substitui o administrador na liquidação, representa a sociedade e presta contas"],
+            ["Apuração dos haveres", "Apuração real do patrimônio para fixar o valor da participação do sócio que sai"],
+            ["Falência", "Instituto da Lei 11.101/2005 (LRE) que afasta o devedor empresário insolvente da atividade e paga os credores pela ordem legal"],
+            ["Insolvência", "Incapacidade jurídica de pagar as dívidas"],
+            ["Termo legal", "Período fixado pelo juiz, de no máximo 90 dias, cujos atos do devedor podem ser ineficazes"],
+            ["Recuperação judicial", "Substituiu a concordata e viabiliza a superação da crise para preservar a empresa (Art. 47)"],
+            ["Convolação", "Conversão da recuperação judicial em falência, no próprio processo (Art. 73)"],
+            ["Recuperação extrajudicial", "Acordo entre devedor e credores com fim homologatório (Arts. 161 a 167)"]
+          ]
+        }
+      ]
+    },
+    {
+      id: "comparacoes",
+      titulo: "Comparações",
+      blocos: [
+        {
+          tipo: "tabela",
+          titulo: "Empresário individual x Sociedade empresária x EIRELI",
+          colunas: ["Aspecto", "Empresário individual", "Sociedade empresária", "EIRELI"],
+          linhas: [
+            ["Natureza", "Pessoa física", "Pessoa jurídica", "Pessoa jurídica de titular único"],
+            ["Responsabilidade", "Ilimitada, com bens pessoais", "Em regra, limitada conforme o tipo", "Limitada ao patrimônio da empresa"],
+            ["Registro", "Junta Comercial", "Junta Comercial", "Junta Comercial"],
+            ["Nome", "Firma", "Firma ou denominação, conforme o tipo", "Firma ou denominação + EIRELI"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Nome empresarial por tipo",
+          colunas: ["Tipo", "Nome"],
+          linhas: [
+            ["Empresário individual", "Firma, nome completo ou abreviado + objeto (opcional)"],
+            ["EIRELI", "Firma ou denominação + EIRELI"],
+            ["Sociedade limitada", "Firma ou denominação + LIMITADA ou LTDA"],
+            ["Sociedade anônima", "Só denominação + Sociedade Anônima, S.A. ou Companhia (CIA no início, nunca no final)"],
+            ["Comandita por ações", "Firma ou denominação + comandita por ações"],
+            ["Nome coletivo", "Só firma + Companhia"],
+            ["Comandita simples", "Só firma, com nome de um comanditado + & CIA"],
+            ["Sociedade simples", "Denominação + ss"],
+            ["Conta de participação", "Não tem nome"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "MEI x ME x EPP",
+          colunas: ["Aspecto", "MEI", "ME", "EPP"],
+          linhas: [
+            ["Receita bruta anual", "Até R$ 81.000,00", "Até R$ 360.000,00", "Acima de R$ 360.000,00 até R$ 4.800.000,00"],
+            ["Forma", "Só empresário individual", "Empresário individual, sociedade empresária, EIRELI ou sociedade simples", "Empresário individual, sociedade empresária, EIRELI ou sociedade simples"],
+            ["Funcionários", "Um, que não pode ser sócio", "Comércio e serviços até 9, indústria e construção até 19", "Comércio e serviços de 10 a 49, indústria e construção de 20 a 99"],
+            ["Registro", "Portal do Empreendedor", "Junta Comercial", "Junta Comercial"],
+            ["Tributação", "Simples Nacional", "Simples Nacional", "Até R$ 360 mil Simples Nacional, até R$ 4,8 milhões Lucro Presumido, acima Lucro Real"],
+            ["Base legal", "LC 123/2006, a partir do Art. 18-A", "LC 123/2006, a partir do Art. 3º", "LC 123/2006, a partir do Art. 3º"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Sociedade simples x Sociedade empresária",
+          colunas: ["Aspecto", "Simples", "Empresária"],
+          linhas: [
+            ["Regra", "Art. 982, segunda parte", "Art. 982, primeira parte"],
+            ["Tipos", "Nome coletivo, comandita simples, limitada e simples pura", "Nome coletivo, comandita simples, comandita por ações, anônima e limitada"],
+            ["Escolha do tipo", "Pode adotar um tipo, exceto S.A. e comandita por ações", "Deve adotar um dos tipos (Arts. 1.039 a 1.092)"],
+            ["Registro", "Registro Civil de Pessoas Jurídicas", "Junta Comercial"],
+            ["Exemplos sempre nesse tipo", "Cooperativa e sociedade de advogados (OAB)", "Sociedade por ações"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Classificação das sociedades",
+          colunas: ["Critério", "Categoria", "Tipos"],
+          linhas: [
+            ["Responsabilidade dos sócios", "De pessoas (atributos dos sócios, que podem vetar estranhos)", "Nome coletivo, comandita simples, simples, limitada"],
+            ["Responsabilidade dos sócios", "De capital (sócio cede participação a quem quiser)", "Comandita por ações, anônima, limitada"],
+            ["Ato constitutivo", "Contratuais (contrato social)", "Nome coletivo, comandita simples, limitada"],
+            ["Ato constitutivo", "Estatutárias (estatuto social)", "Comandita por ações, anônima"],
+            ["Composição", "Ilimitada", "Nome coletivo"],
+            ["Composição", "Limitada", "Limitada e anônima"],
+            ["Composição", "Mista", "Comandita simples e comandita por ações"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Sociedade limitada x Sociedade anônima x Comandita por ações",
+          colunas: ["Aspecto", "Limitada", "Anônima", "Comandita por ações"],
+          linhas: [
+            ["Natureza", "Contratual e de pessoas ou de capital", "Estatutária e de capital", "Híbrida, estatutária"],
+            ["Capital", "Quotas, sem preferenciais e sem capital mínimo", "Ações", "Ações"],
+            ["Contribuição em serviços", "Vedada", "Vedada", "Não tratado na aula"],
+            ["Responsabilidade", "Limitada ao valor das quotas, com solidariedade pela integralização", "Limitada ao preço de emissão das ações", "Diretores ilimitada, solidária e subsidiária, e demais sócios limitada"],
+            ["Administração", "Sócios ou não sócios", "Diretoria, conselho de administração (se existir) e conselho fiscal", "Só sócios, diretores nomeados no ato constitutivo"],
+            ["Lei", "Arts. 1.052 a 1.086 CC", "Lei 6.404/76 (LSA)", "Arts. 1.090 a 1.092 CC e 280 a 284 LSA"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Sócio extensivo (ostensivo) x Sócio participante (conta de participação)",
+          colunas: ["Aspecto", "Extensivo", "Participante"],
+          linhas: [
+            ["Papel", "Exerce a atividade e atua perante terceiros", "Só fornece capital e é oculto"],
+            ["Responsabilidade", "Ilimitada", "Só perante o ostensivo"],
+            ["Falência", "Dissolve a sociedade", "Segue seus contratos"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Companhia aberta x Companhia fechada",
+          colunas: ["Aspecto", "Aberta", "Fechada"],
+          linhas: [
+            ["Valores mobiliários", "Negocia no mercado de valores mobiliários", "Não tem autorização para negociar nesse mercado"],
+            ["Conselho de administração", "Obrigatório", "Facultativo"],
+            ["Anúncio da assembleia", "15 dias no 1º e 8 dias no 2º", "8 dias no 1º e 5 dias no 2º"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Assembleia geral ordinária x extraordinária (S.A.)",
+          colunas: ["Aspecto", "Ordinária", "Extraordinária"],
+          linhas: [
+            ["Quando", "Nos 4 primeiros meses após o fim do exercício social", "Nos demais casos que exijam deliberação"],
+            ["Competência", "Tomar contas dos administradores, votar demonstrações contábeis, destinar lucro e dividendos, eleger administradores e conselho fiscal, aprovar correção do capital", "Deliberar sobre os demais assuntos"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Dissolução parcial x Dissolução total",
+          colunas: ["Aspecto", "Parcial", "Total"],
+          linhas: [
+            ["Efeito", "Rompe o vínculo de um sócio e a sociedade continua", "Extingue a sociedade e sua personalidade jurídica"],
+            ["Causas", "Morte, retirada, exclusão, falência do sócio e liquidação da quota a pedido de credor particular", "Vontade dos sócios, vencimento do prazo, objeto ilícito, falência, inexequibilidade, unipessoalidade e anulação da constituição"],
+            ["Fase seguinte", "Apuração dos haveres", "Liquidação e partilha"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Falência x Recuperação judicial",
+          colunas: ["Aspecto", "Falência", "Recuperação judicial"],
+          linhas: [
+            ["Atividade", "Gera o fim da atividade", "Possibilita a continuidade"],
+            ["Devedor", "Perde o direito de administrar e dispor dos bens", "Devedor e administradores mantidos, sob fiscalização do comitê e do administrador judicial"],
+            ["Pedido", "O devedor (autofalência) ou os legitimados do Art. 97", "Só o devedor"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Recuperação judicial x Recuperação extrajudicial",
+          colunas: ["Aspecto", "Judicial", "Extrajudicial"],
+          linhas: [
+            ["Regulação", "Arts. 47 a 73 da LRE", "Arts. 161 a 167 da LRE"],
+            ["Assembleia de credores", "Existe", "Não existe"],
+            ["Ministério Público", "Atua como fiscal", "Sem previsão legal, salvo violação das leis"],
+            ["Acompanhamento", "2 anos após a concessão, com convolação em falência se descumprir o plano", "Acordo submetido à homologação do juiz, mais célere"],
+            ["Créditos trabalhistas", "Sujeitos", "Não sujeitos"],
+            ["Intervalo entre pedidos", "Não pode ter obtido recuperação judicial há menos de 5 anos", "Não pode ter obtido recuperação judicial ou homologação de outro plano há menos de 2 anos"]
+          ]
+        }
+      ]
+    },
+    {
+      id: "processos_etapas",
+      titulo: "Processos e Etapas",
+      blocos: [
+        {
+          tipo: "topico",
+          titulo: "Trespasse do estabelecimento",
+          lista: [
+            "1. Contrato de alienação, usufruto ou arrendamento do estabelecimento",
+            "2. Averbação na inscrição do empresário e publicação na imprensa oficial, para valer perante terceiros (Art. 1.144)",
+            "3. Se o alienante fica sem bens para pagar o passivo, pagar todos os credores ou obter o consentimento deles em 30 dias (Art. 1.145)",
+            "4. O adquirente se sub-roga nos contratos sem caráter pessoal, e terceiros podem rescindir em 90 dias da publicação, com justa causa (Art. 1.148)",
+            "5. O alienante não concorre com o adquirente por 5 anos, e no arrendamento ou usufruto por todo o prazo do contrato (Art. 1.147)"
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Constituição da S.A. (Art. 80 LSA)",
+          lista: [
+            "1. Subscrição de todas as ações do capital por pelo menos 2 pessoas",
+            "2. Realização de 10% do preço de emissão das ações subscritas em dinheiro",
+            "3. Depósito do valor no Banco do Brasil ou em outro banco autorizado pela CVM",
+            "4. Registro na Junta Comercial (Art. 94 LSA)"
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Dissolução de sociedade",
+          lista: [
+            "1. **Dissolução** → ato ou fato desencadeante",
+            "2. **Liquidação** → apuração do ativo e pagamento das dívidas, conduzida pelo liquidante",
+            "3. **Partilha** → divisão do remanescente entre os sócios",
+            "4. Fim da personalidade jurídica",
+            "Na dissolução parcial, em vez de liquidação e partilha, faz-se a apuração dos haveres (Art. 1.031)"
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Processo de falência",
+          lista: [
+            "1. Pedido por legitimado do Art. 97 (devedor, cônjuge sobrevivente, herdeiro, inventariante, quotista ou acionista, credor)",
+            "2. Sentença declaratória, que fixa o termo legal, suspende ações e execuções, proíbe atos de disposição de bens e manda anotar a falência",
+            "3. Administrador judicial administra a massa, e o devedor é afastado",
+            "4. Restituição de bens de terceiros e realização do ativo",
+            "5. Pagamento dos credores pela ordem do Art. 83",
+            "6. Relatório final do administrador judicial e sentença de encerramento",
+            "7. O prazo prescricional das obrigações do falido volta a correr no trânsito em julgado da sentença de encerramento"
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Ordem de pagamento dos créditos na falência (Art. 83)",
+          colunas: ["Ordem", "Crédito"],
+          linhas: [
+            ["1º", "Extraconcursais, surgidos durante a falência"],
+            ["2º", "Trabalhistas até 150 salários mínimos por credor e acidente de trabalho"],
+            ["3º", "Com garantia real, até o limite do bem gravado"],
+            ["4º", "Tributários, exceto multas"],
+            ["5º", "Com privilégio especial"],
+            ["6º", "Com privilégio geral"],
+            ["7º", "Quirografários"],
+            ["8º", "Multas contratuais e penas pecuniárias"],
+            ["9º", "Subordinados"]
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Recuperação judicial",
+          lista: [
+            "1. O devedor, com os requisitos do Art. 48, pede a recuperação no juízo do principal estabelecimento",
+            "2. Sujeitam-se os créditos existentes na data do pedido, vencidos ou não (Art. 49)",
+            "3. Plano com os meios de recuperação do Art. 50, aprovado pelos credores",
+            "4. Concessão da recuperação e acompanhamento judicial por 2 anos (Art. 61)",
+            "5. Cumprido o plano, o juiz encerra a recuperação por sentença",
+            "6. Descumprido o plano nesse prazo, o juiz decreta a falência (Arts. 61, §1º, e 73)"
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Requisitos da recuperação judicial (Art. 48) e extrajudicial (Art. 161)",
+          colunas: ["Requisito", "Regra"],
+          linhas: [
+            ["Atividade", "Regular há mais de 2 anos"],
+            ["Falência", "Não ser falido, ou ter as responsabilidades extintas por sentença transitada em julgado"],
+            ["Recuperação anterior", "Não ter obtido recuperação judicial há menos de 5 anos"],
+            ["Crimes", "Sem condenação por crime falimentar do devedor, administrador ou sócio controlador"],
+            ["Extra: Art. 161, §3º", "Sem recuperação judicial pendente e sem recuperação ou homologação de plano há menos de 2 anos"]
+          ]
+        }
+      ]
+    },
+    {
+      id: "decore_para_prova",
+      titulo: "Decore para a Prova",
+      blocos: [
+        {
+          tipo: "tabela",
+          titulo: "Prazos e números",
+          colunas: ["Ponto", "Regra"],
+          linhas: [
+            ["Maioridade empresarial", "Menor de 18 só continua empresa, não inicia (salvo emancipado), com autorização judicial"],
+            ["Não concorrência do alienante", "5 anos"],
+            ["Rescisão de contratos no trespasse", "90 dias da publicação"],
+            ["Consentimento dos credores no trespasse", "30 dias após a notificação"],
+            ["EIRELI", "Capital mínimo de 100 salários mínimos, integralizado em bens ou dinheiro, nunca em serviços"],
+            ["Cedente de quotas (sociedade simples)", "Responde solidariamente por 2 anos após a averbação"],
+            ["Reconstituição da pluralidade de sócios", "180 dias"],
+            ["Retirada de sócio em prazo indeterminado", "Aviso de 60 dias"],
+            ["Quota liquidada", "Paga em dinheiro em 90 dias"],
+            ["Termo legal da falência", "No máximo 90 dias"],
+            ["Atos gratuitos e renúncia à herança", "Ineficazes se até 2 anos antes da falência"],
+            ["Coisa vendida a crédito", "Restituição se entregue nos 15 dias antes do pedido de falência"],
+            ["Ação de responsabilidade do administrador da S.A.", "Acionistas com 5% do capital agem se a assembleia não promover, e qualquer acionista após 3 meses"],
+            ["Diretor destituído (comandita por ações)", "Responde por 2 anos, e a destituição exige 2/3 do capital"]
+          ]
+        },
+        {
+          tipo: "tabela",
+          titulo: "Quóruns da sociedade limitada",
+          colunas: ["Matéria", "Quórum"],
+          linhas: [
+            ["Modificação do contrato, incorporação, fusão e cessação do estado de liquidação", "3/4 do capital"],
+            ["Designação e destituição de administradores, remuneração e pedido de recuperação judicial", "Mais da metade do capital"],
+            ["Contas, liquidantes e demais casos", "Maioria dos presentes"],
+            ["Administrador não sócio com capital integralizado", "No mínimo 2/3 dos sócios"],
+            ["Administrador não sócio com capital não integralizado", "Unanimidade"],
+            ["Cessão a não sócio com contrato omisso", "Sem oposição de sócios com mais de 1/4 do capital"],
+            ["Assembleia obrigatória", "Mais de 10 sócios, instalação com 3/4 do capital em 1ª convocação"],
+            ["Dissolução por vontade dos sócios", "3/4 do capital"]
+          ]
+        },
+        {
+          tipo: "destaque",
+          texto: "Empresa é a atividade, empresário é o sujeito, e sócio não é empresário: quem exerce a empresa na sociedade é a pessoa jurídica."
+        },
+        {
+          tipo: "destaque",
+          texto: "O registro é declaratório: sem registro o empresário continua empresário, mas fica irregular."
+        },
+        {
+          tipo: "destaque",
+          texto: "Profissão intelectual não é empresária, salvo se constituir elemento de empresa. Cooperativa e sociedade de advogados são sempre simples, e sociedade por ações é sempre empresária."
+        },
+        {
+          tipo: "destaque",
+          texto: "Empresário individual responde ilimitadamente, e outorga conjugal só é exigida para destinar imóveis ao patrimônio empresarial."
+        },
+        {
+          tipo: "destaque",
+          texto: "A EIRELI foi extinta pela Lei 14.195/2021 e convertida em sociedade limitada unipessoal, mas a aula ainda a trata como tipo vigente."
+        },
+        {
+          tipo: "destaque",
+          texto: "Sociedade em comum não tem personalidade jurídica e os sócios respondem solidária e ilimitadamente, sem benefício de ordem para quem contratou."
+        },
+        {
+          tipo: "destaque",
+          texto: "Na sociedade simples, a responsabilidade é ilimitada por padrão, e a limitada exige previsão expressa no contrato."
+        },
+        {
+          tipo: "destaque",
+          texto: "Na limitada é vedada a contribuição em serviços e não há capital mínimo. Na sociedade simples o sócio pode contribuir com serviços."
+        },
+        {
+          tipo: "destaque",
+          texto: "Na dissolução parcial o sócio retirante recebe o que receberia na dissolução total, para evitar enriquecimento ilícito dos demais."
+        },
+        {
+          tipo: "destaque",
+          texto: "Falência só atinge empresário e sociedade empresária, e o Art. 2º exclui, entre outros, sociedade simples, cooperativa, instituição financeira, seguradora, empresa pública e sociedade de economia mista."
+        },
+        {
+          tipo: "destaque",
+          texto: "Decisão que decreta a falência cabe agravo de instrumento, e sentença que julga improcedente o pedido cabe apelação."
+        },
+        {
+          tipo: "destaque",
+          texto: "Só o devedor pede recuperação judicial, e o credor só pode pedir a falência."
+        },
+        {
+          tipo: "destaque",
+          texto: "Os 2 anos da recuperação judicial são só o período de acompanhamento, pois o plano pode durar mais."
+        },
+        {
+          tipo: "destaque",
+          texto: "Não se sujeitam à recuperação judicial os créditos tributários, o proprietário fiduciário, o arrendador mercantil, o proprietário ou promitente vendedor de imóvel com cláusula de irrevogabilidade e o credor de adiantamento de câmbio."
+        }
+      ]
+    }
+  ]
+}
+]
 };
