@@ -50,14 +50,18 @@ export function buildTOC(secoes) {
         const q = contagem[aulaAtual];
         return `
     <li class="rm-toc__item rm-toc__item--grupo rm-toc__aula" data-sec="${i}" data-aula="${aulaAtual}">
-      <button class="rm-toc__link rm-toc__aula-btn" data-sec="${i}" aria-label="Ir para a aula ${n}: ${esc(c.titulo)}">
-        <span class="rm-toc__aula-num">${n}</span>
-        <span class="rm-toc__aula-txt">
-          <span class="rm-toc__title">${esc(c.titulo)}</span>
-          <span class="rm-toc__aula-meta">${q} ${q === 1 ? 'seção' : 'seções'}</span>
-        </span>
-        <svg class="rm-toc__aula-seta" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
+      <div class="rm-toc__aula-row">
+        <button class="rm-toc__link rm-toc__aula-btn" data-sec="${i}" aria-label="Ir para a aula ${n}: ${esc(c.titulo)}">
+          <span class="rm-toc__aula-num">${n}</span>
+          <span class="rm-toc__aula-txt">
+            <span class="rm-toc__title">${esc(c.titulo)}</span>
+            <span class="rm-toc__aula-meta">${q} ${q === 1 ? 'seção' : 'seções'}</span>
+          </span>
+        </button>
+        <button class="rm-toc__aula-toggle" type="button" data-aula="${aulaAtual}" aria-expanded="false" aria-label="Mostrar ou esconder os tópicos da aula ${n}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
     </li>`;
       }
       return `
@@ -95,6 +99,9 @@ export function buildTOC(secoes) {
   if (listDesktop) listDesktop.innerHTML = items;
   if (listMobile)  listMobile.innerHTML  = items;
   [listDesktop, listMobile].forEach(l => l?.classList.toggle('rm-toc__list--aulas', modoAulas));
+  _tocPinned.clear(); _tocFechada.clear(); _tocAulaAtual = null;
+  _montarControlesAulas(modoAulas);
+  if (modoAulas) _idsAulas().forEach(a => _tocPinned.add(a));   // começa tudo aberto
   if (modoAulas) _sincronizarTocAulas(0);
 
   document.querySelectorAll('.rm-toc__link').forEach(btn => {
@@ -111,20 +118,91 @@ export function buildTOC(secoes) {
   _atualizarBotaoToggle();
 }
 
-// Leitura contínua: abre só a aula que contém a seção `idx` e marca o
-// cabeçalho dela. Não faz nada fora desse modo (sem data-aula).
+// Leitura contínua: cada aula do índice abre/fecha. Regras:
+// - a aula em leitura abre sozinha (e a anterior fecha, se você não a fixou);
+// - o chevron de cada aula abre/fecha só ela (abrir = fixar);
+// - o botão do topo abre/fecha todas.
+const _tocPinned  = new Set();   // aulas abertas à mão
+const _tocFechada = new Set();   // aulas fechadas à mão (só vale p/ a aula atual)
+let   _tocAulaAtual = null;
+
+function _idsAulas() {
+  return [...document.querySelectorAll('#rm-toc-list .rm-toc__aula')].map(li => li.dataset.aula);
+}
+
 function _sincronizarTocAulas(idx) {
   const alvo = document.querySelector(`.rm-toc__item[data-sec="${idx}"][data-aula]`);
   if (!alvo) return;
-  const aula = alvo.dataset.aula;
+  if (alvo.dataset.aula !== _tocAulaAtual) {
+    _tocAulaAtual = alvo.dataset.aula;
+    _tocFechada.clear();
+  }
+  _aplicarTocAulas();
+}
+
+function _aplicarTocAulas() {
+  const abertas = new Set(_idsAulas().filter(a => (a === _tocAulaAtual && !_tocFechada.has(a)) || _tocPinned.has(a)));
   document.querySelectorAll('.rm-toc__item[data-aula]').forEach(li => {
-    const atual = li.dataset.aula === aula;
-    if (li.classList.contains('rm-toc__sub')) li.hidden = !atual;
-    else {
-      li.classList.toggle('rm-toc__aula--atual', atual);
-      li.querySelector('.rm-toc__aula-btn')?.setAttribute('aria-expanded', String(atual));
-    }
+    const a = li.dataset.aula;
+    if (li.classList.contains('rm-toc__sub')) { li.hidden = !abertas.has(a); return; }
+    li.classList.toggle('rm-toc__aula--atual', a === _tocAulaAtual);
+    li.classList.toggle('rm-toc__aula--aberta', abertas.has(a));
+    li.querySelector('.rm-toc__aula-toggle')?.setAttribute('aria-expanded', String(abertas.has(a)));
   });
+  const todas = _idsAulas();
+  const tudo = todas.length > 0 && todas.every(a => abertas.has(a));
+  document.querySelectorAll('.rm-toc__action--aulas').forEach(btn => {
+    btn.dataset.state = tudo ? 'open' : 'closed';
+    const tip = btn.querySelector('.rm-toc__action-tip');
+    const txt = tudo ? 'Recolher todas as aulas' : 'Expandir todas as aulas';
+    if (tip) tip.textContent = txt;
+    btn.setAttribute('aria-label', txt);
+  });
+}
+
+function _alternarAula(a) {
+  const aberta = document.querySelector(`#rm-toc-list .rm-toc__sub[data-aula="${a}"]`)?.hidden === false;
+  if (aberta) {
+    _tocPinned.delete(a);
+    if (a === _tocAulaAtual) _tocFechada.add(a);
+  } else {
+    _tocPinned.add(a);
+    _tocFechada.delete(a);
+  }
+  _aplicarTocAulas();
+}
+
+function _alternarTodasAulas() {
+  const btn = document.querySelector('.rm-toc__action--aulas');
+  const ids = _idsAulas();
+  if (btn?.dataset.state === 'open') { _tocPinned.clear(); ids.forEach(a => _tocFechada.add(a)); }
+  else { ids.forEach(a => _tocPinned.add(a)); _tocFechada.clear(); }
+  _aplicarTocAulas();
+}
+
+const _ICON_AULAS_FECHAR = '<svg ' + _SVG_ATTRS_AULAS() + '><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg>';
+const _ICON_AULAS_ABRIR  = '<svg ' + _SVG_ATTRS_AULAS() + '><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>';
+function _SVG_ATTRS_AULAS() {
+  return 'width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+}
+
+function _montarControlesAulas(ativo) {
+  const head = document.querySelector('#rm-toc .rm-toc__head');
+  if (!head) return;
+  head.querySelector('.rm-toc__action--aulas')?.remove();
+  head.classList.toggle('rm-toc__head--aulas', ativo);
+  if (!ativo) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'rm-toc__action rm-toc__action--aulas';
+  btn.innerHTML =
+    `<span class="rm-toc__action-icon rm-toc__action-icon--collapse">${_ICON_AULAS_FECHAR}</span>` +
+    `<span class="rm-toc__action-icon rm-toc__action-icon--expand">${_ICON_AULAS_ABRIR}</span>` +
+    '<span class="rm-toc__action-tip" role="tooltip"></span>';
+  btn.addEventListener('click', _alternarTodasAulas);
+  head.insertBefore(btn, head.querySelector('#rm-toc-collapse-all'));
+  document.querySelectorAll('.rm-toc__aula-toggle').forEach(t =>
+    t.addEventListener('click', () => _alternarAula(t.dataset.aula)));
 }
 
 function _abrirTocSheet() {

@@ -31,6 +31,7 @@ import { bindModal, bindTocChrome, bindCopyButton, bindThemeToggle } from './js/
 import { initPdfModal } from './js/pdf/resumo-pdf.js';
 import { initBusca, limparBusca, atualizarContextoBusca, definirEscopoInicial } from './js/resumo-busca.js';
 import { initFormatador, fechar as fecharFormatador } from './js/formatador/formatador.js';
+import { iniciarTooltipsResumo } from './js/resumo-tooltip.js';
 import { abrirModal, abrirModalResumao, abrirModalProfessor } from './js/resumo-reader.js';
 import { renderContinuar, consumirRetomadaDaURL, limparUltimaLeitura } from './js/resumo-continuar.js';
 
@@ -183,6 +184,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initPdfModal();
   initBusca({ trocarDisciplina });
   initFormatador();
+  iniciarTooltipsResumo();   // v26: tooltips visuais (troca title= do navegador)
   initLeituraContinua();   // v21: botão "Ler tudo em sequência"
   // Home: busca nasce em "Todas as disciplinas" — ainda não há uma
   // disciplina "atual" de verdade para restringir a busca a ela.

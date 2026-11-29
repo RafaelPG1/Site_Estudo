@@ -465,10 +465,12 @@ export function renderHeroStats(total) {
       <span class="hero-copy-btn__label">Copiar tudo</span>
     </button>` : '';
   const continuoHtml = total > 1 ? `
-    <button class="hero-copy-btn hero-continuo-btn" type="button" data-continuo hidden data-tip="Leitura contínua" aria-label="Leitura contínua">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="6" y="3" width="12" height="7" rx="1.5"/><rect x="6" y="14" width="12" height="7" rx="1.5"/><path d="M12 10v4"/>
+    <button class="hero-copy-btn hero-continuo-btn" type="button" data-continuo hidden aria-label="Leitura contínua">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 5h16M4 10h16M4 15h8"/>
+        <g class="hero-continuo-btn__seta"><path d="M17 14v7"/><path d="m14 18 3 3 3-3"/></g>
       </svg>
+      <span class="hero-continuo-tip" role="tooltip"><strong>Leitura contínua</strong><span data-continuo-tip></span></span>
     </button>` : '';
   c.innerHTML = disc
     ? `<div class="stat-pill">${resolveIcone(disc.icone)} ${disc.nome}</div>${continuoHtml}${copyAllHtml}`
@@ -735,13 +737,6 @@ function _criarCardProfessor(prof, idx) {
    Só aparece com 2+ aulas no modo atual (respeita o filtro de
    professor). O botão abre o leitor com todas em sequência.
 ══════════════════════════════════════════════ */
-function _minutosAula(aula) {
-  const secoes = aula.secoes ?? [];
-  let blocos = 0;
-  secoes.forEach(s => { blocos += (s.blocos ?? []).length; });
-  return Math.max(2, Math.round(secoes.length * 1.5 + blocos * 0.5));
-}
-
 let _continuoItens = [];
 
 function _atualizarBarraContinua(itens) {
@@ -753,14 +748,14 @@ function _atualizarBarraContinua(itens) {
 function _aplicarBotaoContinuo() {
   const btn = document.querySelector('#hero-stats [data-continuo]');
   if (!btn) return;
-  const itens = _continuoItens;
-  const mostrar = itens.length >= 2 && State.modo !== 'extra';
+  const n = _continuoItens.length;
+  const mostrar = n >= 2 && State.modo !== 'extra';
   btn.hidden = !mostrar;
   if (!mostrar) return;
-  const min = itens.reduce((t, it) => t + _minutosAula(it.conteudo), 0);
-  const tempo = min >= 60 ? `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min` : `${min} min`;
-  btn.dataset.tip = `Ler as ${itens.length} aulas em uma tela só, sem parar (~${tempo})`;
-  btn.setAttribute('aria-label', `Leitura contínua: ${btn.dataset.tip}`);
+  const txt = `Ler as ${n} aulas em uma tela só`;
+  const tip = btn.querySelector('[data-continuo-tip]');
+  if (tip) tip.textContent = txt;
+  btn.setAttribute('aria-label', `Leitura contínua: ${txt}`);
 }
 
 export function initLeituraContinua() {

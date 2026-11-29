@@ -7,40 +7,56 @@
    espaçamentos) — nada de cor ou fonte nova.
    ============================================= */
 
-/* ── 1. BOTÃO DISCRETO (ao lado de "Copiar tudo") ───────── */
-.hero-continuo-btn { position: relative; padding: 0; width: 40px; justify-content: center; }
+/* ── 1. BOTÃO "LEITURA CONTÍNUA" (ao lado de "Copiar tudo") ─
+   Quadrado de 40px com a cor da disciplina em tom suave; a seta desce
+   no hover (é o que o botão faz: rolar sem parar). O texto fica no
+   tooltip. */
+.hero-continuo-btn {
+  position: relative;
+  width: 40px;
+  padding: 0;
+  justify-content: center;
+  color: var(--disc-tema);
+  background: rgba(var(--disc-tema-rgb), 0.1);
+  border-color: rgba(var(--disc-tema-rgb), 0.32);
+}
 .hero-continuo-btn[hidden] { display: none; }
-.hero-continuo-btn:hover { color: var(--disc-tema); border-color: rgba(var(--disc-tema-rgb), 0.45); }
-.hero-continuo-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-/* Tooltip: aparece com hover/foco, sobe 4px enquanto surge. */
-.hero-continuo-btn::after {
-  content: attr(data-tip);
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  width: max-content;
-  max-width: 240px;
-  padding: 0.5rem 0.7rem;
-  border: 1px solid var(--border-2);
-  border-radius: var(--r-sm);
-  background: var(--bg-surface);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-  font-size: 0.74rem;
-  line-height: 1.4;
-  font-weight: 500;
-  letter-spacing: 0;
-  white-space: normal;
-  text-align: left;
+.hero-continuo-btn:hover {
   color: var(--text-1);
+  background: rgba(var(--disc-tema-rgb), 0.24);
+  border-color: rgba(var(--disc-tema-rgb), 0.6);
+}
+.hero-continuo-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.hero-continuo-btn__seta { transition: transform var(--dur-slow) var(--ease); }
+.hero-continuo-btn:hover .hero-continuo-btn__seta { transform: translateY(2px); }
+.hero-continuo-tip {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  width: max-content;
+  max-width: 230px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-md);
+  background: var(--bg-raised, var(--bg-surface));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
   opacity: 0;
   transform: translateY(-4px);
-  pointer-events: none;
   transition: opacity var(--dur-base), transform var(--dur-base) var(--ease);
   z-index: 20;
 }
-.hero-continuo-btn:hover::after,
-.hero-continuo-btn:focus-visible::after { opacity: 1; transform: none; transition-delay: 0.25s; }
-@media (hover: none) { .hero-continuo-btn::after { display: none; } }
+.hero-continuo-tip strong { font-size: 0.78rem; font-weight: 600; letter-spacing: 0; color: var(--text-1); }
+.hero-continuo-tip span { font-size: 0.72rem; font-weight: 400; letter-spacing: 0; line-height: 1.35; color: var(--text-2); }
+.hero-continuo-btn:hover .hero-continuo-tip,
+.hero-continuo-btn:focus-visible .hero-continuo-tip { opacity: 1; transform: none; transition-delay: 0.2s; }
+@media (hover: none) { .hero-continuo-tip { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-continuo-btn__seta { transition: none; } }
 
 /* ── 2. CABEÇALHO DE CADA AULA NO LEITOR ───────
    Substitui o divisor simples: número fantasma grande atrás, régua
@@ -117,9 +133,18 @@
 .rm-toc__list--aulas { gap: 2px; }
 .rm-toc__list--aulas .rm-toc__aula { margin-top: var(--space-2); }
 .rm-toc__list--aulas .rm-toc__aula:first-child { margin-top: 0; }
+.rm-toc__list--aulas .rm-toc__aula-row {
+  display: flex;
+  align-items: stretch;
+  border-radius: var(--r-md);
+  transition: background var(--dur-base);
+}
+.rm-toc__list--aulas .rm-toc__aula-row:hover { background: rgba(255,255,255,0.04); }
 .rm-toc__list--aulas .rm-toc__aula-btn {
+  flex: 1;
+  min-width: 0;
   display: grid;
-  grid-template-columns: 2.1rem minmax(0, 1fr) auto;
+  grid-template-columns: 2.1rem minmax(0, 1fr);
   align-items: center;
   gap: 0.5rem;
   min-height: 52px;
@@ -149,11 +174,25 @@
   overflow: hidden;
 }
 .rm-toc__list--aulas .rm-toc__aula-meta { font-size: 0.68rem; color: var(--text-3); letter-spacing: 0.02em; }
-.rm-toc__list--aulas .rm-toc__aula-seta { color: var(--text-3); transition: transform var(--dur-base) var(--ease), color var(--dur-base); }
-.rm-toc__list--aulas .rm-toc__aula--atual .rm-toc__aula-btn { background: rgba(var(--disc-tema-rgb), 0.1); }
+.rm-toc__list--aulas .rm-toc__aula-btn:hover { background: transparent; }
+/* Chevron: alvo próprio (36px) que só abre/fecha os tópicos da aula. */
+.rm-toc__list--aulas .rm-toc__aula-toggle {
+  flex-shrink: 0;
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+  color: var(--text-3);
+  transition: color var(--dur-base), background var(--dur-base);
+}
+.rm-toc__list--aulas .rm-toc__aula-toggle:hover { color: var(--text-1); background: rgba(255,255,255,0.07); }
+.rm-toc__list--aulas .rm-toc__aula-toggle:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.rm-toc__list--aulas .rm-toc__aula-toggle svg { transition: transform var(--dur-base) var(--ease); }
+.rm-toc__list--aulas .rm-toc__aula--aberta .rm-toc__aula-toggle svg { transform: rotate(180deg); }
+.rm-toc__list--aulas .rm-toc__aula--atual .rm-toc__aula-row { background: rgba(var(--disc-tema-rgb), 0.1); }
 .rm-toc__list--aulas .rm-toc__aula--atual .rm-toc__aula-num,
-.rm-toc__list--aulas .rm-toc__aula--atual .rm-toc__aula-seta { color: var(--disc-tema); }
-.rm-toc__list--aulas .rm-toc__aula--atual .rm-toc__aula-seta { transform: rotate(180deg); }
+.rm-toc__list--aulas .rm-toc__aula--atual .rm-toc__aula-toggle { color: var(--disc-tema); }
 
 /* Tópicos da aula aberta: trilho fino à esquerda; o ativo acende um
    marcador sobre o trilho. */
@@ -196,5 +235,82 @@
 @keyframes rm-toc-sub-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .rm-toc__list--aulas .rm-toc__sub { animation: none; }
-  .rm-toc__list--aulas .rm-toc__aula-seta { transition: none; }
+  .rm-toc__list--aulas .rm-toc__aula-toggle svg { transition: none; }
 }
+
+/* ── 4. BOTÕES DO TOPO DO ÍNDICE ───────────────────────────
+   Antes: quadrado rosa chapado. Agora: botões neutros de 30px, com a cor
+   da disciplina só no hover/foco. Quando há dois (leitura contínua), o
+   rótulo ocupa o espaço e os botões ficam juntos à direita. */
+.rm-toc__head--aulas { justify-content: flex-start; gap: 0.35rem; }
+.rm-toc__head--aulas .rm-toc__head-label { flex: 1; }
+.rm-toc__head .rm-toc__action {
+  width: 30px; height: 30px;
+  color: var(--text-2);
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-sm);
+  box-shadow: none;
+}
+.rm-toc__head .rm-toc__action:hover:not(:disabled),
+.rm-toc__head .rm-toc__action:focus-visible {
+  color: var(--disc-tema);
+  background: rgba(var(--disc-tema-rgb), 0.1);
+  border-color: rgba(var(--disc-tema-rgb), 0.45);
+  box-shadow: none;
+}
+.rm-toc__head .rm-toc__action:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.rm-toc__head .rm-toc__action:active { transform: scale(0.94); }
+
+/* ── 5. CENTRALIZAÇÃO NO LEITOR ─────────────────────────────
+   A sidebar (240px) empurrava o texto e o título do topo para a
+   esquerda. Em telas largas: o texto ganha 240px de respiro à esquerda
+   (o centro dele passa a ser o centro da tela) e a trilha de contexto
+   do topo é centralizada na barra inteira. Abaixo disso, comportamento
+   antigo. */
+@media (min-width: 1300px) {
+  .reader__scroll { padding-left: 240px; }
+}
+@media (min-width: 1000px) {
+  .reader__bar-row { position: relative; }
+  .reader__bar-context {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-50%);
+    flex: none;
+    max-width: calc(100% - 660px);
+    align-items: center;
+    justify-content: center;
+  }
+  .reader__bar-context .reader__bar-disc { max-width: none; flex-shrink: 0; }
+  .reader__bar-actions { margin-left: auto; }
+}
+
+/* ── 6. BOTÃO "COPIAR TUDO" ────────────────────────────────
+   Mesma altura e raio do botão de leitura contínua (40px), borda fina,
+   ícone e borda ganham a cor da disciplina no hover. */
+.hero-copy-btn:not(.hero-continuo-btn) {
+  gap: 0.55rem;
+  padding: 0 1.05rem 0 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-1);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-md);
+}
+.hero-copy-btn:not(.hero-continuo-btn) svg { width: 16px; height: 16px; color: var(--text-2); transition: color var(--dur-base), transform var(--dur-base) var(--ease); }
+.hero-copy-btn:not(.hero-continuo-btn):hover {
+  background: rgba(var(--disc-tema-rgb), 0.1);
+  border-color: rgba(var(--disc-tema-rgb), 0.45);
+  transform: translateY(-1px);
+}
+.hero-copy-btn:not(.hero-continuo-btn):hover svg { color: var(--disc-tema); transform: scale(1.08); }
+.hero-copy-btn:not(.hero-continuo-btn):active { transform: scale(0.97); }
+.hero-copy-btn:not(.hero-continuo-btn):focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.hero-copy-btn.hero-copy-btn--done:not(.hero-continuo-btn),
+.hero-copy-btn.hero-copy-btn--done:not(.hero-continuo-btn) svg { color: var(--sage); }
+.hero-copy-btn.hero-copy-btn--done:not(.hero-continuo-btn) { background: rgba(127, 203, 160, 0.1); border-color: rgba(127, 203, 160, 0.4); }
