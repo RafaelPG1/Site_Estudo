@@ -79,6 +79,8 @@
   </script>
   <link rel="stylesheet" href="../../shared/css/utils/tooltip.css" />
   <script src="../../shared/js/utils/zoom-pre.js"></script>
+  <link rel="stylesheet" href="../../shared/css/themes/claro-comum.css" />
+  <link rel="stylesheet" href="../../quiz/template/template-claro.css" />
 </head>
 
 <!--
@@ -104,7 +106,7 @@
       </a>
 
       <div id="header-logo-wrap" class="header__logo"></div>
-      <div id="header-sem-badge" class="header__sem-badge"></div>
+      <div class="header__right" style="justify-self:end;display:flex;align-items:center;gap:10px"><div id="header-sem-badge" class="header__sem-badge"></div><button class="tema-toggle" id="btn-quiz-tema" type="button" aria-pressed="false" title="Mudar para modo claro" aria-label="Mudar para modo claro"><svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg><svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button></div>
 
     </div>
   </header>
@@ -195,5 +197,6 @@
   <script src="../../shared/js/ia/quiz/assistant_quiz.js" defer></script>
 
   <script type="module" src="../../shared/js/utils/tooltip.js"></script>
+  <script type="module">import { iniciarTemaToggle } from "../../shared/js/utils/tema-toggle.js"; iniciarTemaToggle(document.getElementById("btn-quiz-tema"));</script>
 </body>
 </html>

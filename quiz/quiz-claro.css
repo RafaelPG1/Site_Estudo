@@ -1,0 +1,110 @@
+/* =============================================
+   NEXUS STUDY — quiz/quiz-claro.css  (v33)
+   Tema CLARO. Só vale com <html data-tema="light"> (Configurações → Tema
+   → Claro). O tema escuro não muda. Tokens + regras geradas das cores
+   escuras/brancas fixas dos CSS da página. Mesma família da home (bege suave).
+   Carregue DEPOIS dos CSS da página.
+   ============================================= */
+
+/* ── 1. TOKENS ── */
+html[data-tema="light"] {
+  color-scheme: light;
+  --ink:          #e8e4da;
+  --ink-2:        #f0ede5;
+  --ink-3:        #e6e2d8;
+  --bg:           #e8e4da;
+  --surface:      rgba(40, 30, 10, 0.04);
+  --surface-hi:   rgba(40, 30, 10, 0.07);
+  --surface-2:    #f0ede5;
+  --border:       rgba(40, 30, 10, 0.10);
+  --border-mid:   rgba(40, 30, 10, 0.18);
+  --border-hi:    rgba(40, 30, 10, 0.20);
+  --violet:       #5a52e0;
+  --violet-rgb:   90, 82, 224;
+  --violet-dim:   rgba(90, 82, 224, 0.12);
+  --violet-glow:  rgba(90, 82, 224, 0.28);
+  --amber:        #9a6c14;
+  --amber-rgb:    154, 108, 20;
+  --amber-dim:    rgba(154, 108, 20, 0.14);
+  --cyan:         #1f8f86;
+  --cyan-rgb:     31, 143, 134;
+  --rose:         #c0455f;
+  --sage:         #1f8f58;
+  --text-1: #36322a;
+  --text-2: #6b655a;
+  --text-3: #8a8374;
+}
+
+/* ── 2. REGRAS GERADAS ── */
+html[data-tema="light"] .site-header {
+  background: rgba(243,239,230,0.82);
+}
+html[data-tema="light"] .nav-back {
+  background: rgba(40,30,10,0.075);
+}
+html[data-tema="light"] #header-logo-wrap .nexus-logo__img {
+  border: 1px solid rgba(40,30,10,0.18);
+}
+html[data-tema="light"] #semestre-wrap .semestre-select option,
+html[data-tema="light"] .semestre-select option {
+  background: #f0f1f7;
+}
+html[data-tema="light"] .continue-card:hover {
+  background: rgba(40,30,10,0.075);
+}
+html[data-tema="light"] .continue-card__icon {
+  border: 1px solid rgba(40,30,10,0.12);
+}
+html[data-tema="light"] .continue-card__bar {
+  background: repeating-linear-gradient(
+      90deg,
+      rgba(40,30,10,0.135) 0 6px,
+      rgba(40,30,10,0.135) 6px 7px,
+      transparent 7px 8px
+    );
+}
+html[data-tema="light"] .disc-card:hover {
+  background: rgba(40,30,10,0.075);
+}
+html[data-tema="light"] .disc-card__icon {
+  border: 1px solid rgba(40,30,10,0.12);
+}
+html[data-tema="light"] .disc-card__footer {
+  border-top: 1px solid rgba(40,30,10,0.075);
+}
+html[data-tema="light"] .mp__fundo {
+  background: rgba(243,239,230,0.72);
+}
+html[data-tema="light"] .mp__caixa {
+  background: linear-gradient(180deg, rgba(var(--card-accent-rgb),0.10), rgba(243,239,230,0.98) 140px), var(--ink-2);
+  box-shadow: 0 24px 80px rgba(60,45,15,0.27);
+}
+html[data-tema="light"] .mp__icone {
+  border: 1px solid rgba(40,30,10,0.12);
+}
+html[data-tema="light"] .mp-modo {
+  background: rgba(40,30,10,0.0525);
+}
+html[data-tema="light"] .mp-modo--off .mp-modo__nome {
+  text-decoration-color: rgba(40,30,10,0.27);
+}
+html[data-tema="light"] .modal__overlay {
+  background: rgba(60,45,15,0.293);
+}
+html[data-tema="light"] .modal__box {
+  box-shadow: 0 28px 80px rgba(60,45,15,0.315), 0 0 0 1px rgba(var(--violet-rgb),0.1);
+}
+html[data-tema="light"] .config-row + .config-row {
+  border-top: 1px solid rgba(40,30,10,0.06);
+}
+html[data-tema="light"] .toggle__track {
+  background: rgba(40,30,10,0.12);
+}
+html[data-tema="light"] .nexus-toast {
+  box-shadow: 0 8px 32px rgba(60,45,15,0.225), 0 0 0 1px rgba(var(--violet-rgb),0.15);
+}
+@media (prefers-reduced-transparency: reduce) {
+html[data-tema="light"] .modal__overlay {
+  background: rgba(60,45,15,0.414);
+}
+}

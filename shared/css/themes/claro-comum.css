@@ -1,0 +1,65 @@
+/* =============================================
+   NEXUS STUDY — shared/css/themes/claro-comum.css  (v33)
+   Peças do tema CLARO que se repetem em todas as páginas: seletor de
+   semestre, botões flutuantes (SFX e IA) e tooltip. Só vale com
+   <html data-tema="light">. Cores explícitas (não dependem dos tokens da
+   página) para ficar IGUAL em home, dashboard, resumo, quiz...
+   Carregue depois dos CSS da página.
+   ============================================= */
+
+/* ── Seletor de semestre (referência visual: o da home) ── */
+html[data-tema="light"] .sp-trigger {
+  background: #f0ede5;
+  border: 1px solid rgba(40, 30, 10, 0.14);
+  box-shadow: 0 1px 2px rgba(60, 45, 15, 0.10);
+}
+html[data-tema="light"] .sp-trigger:hover,
+html[data-tema="light"] .sp-wrap.is-open .sp-trigger {
+  background: #f5f2ec;
+  border-color: rgba(40, 30, 10, 0.26);
+}
+html[data-tema="light"] .sp-trigger__label { color: #36322a; }
+html[data-tema="light"] .sp-trigger__arrow { color: #6b655a; }
+html[data-tema="light"] .sp-trigger__ap { background: rgba(42, 125, 106, 0.14); color: #1f6e5c; }
+html[data-tema="light"] .sp-panel {
+  background: #f5f2ec;
+  border: 1px solid rgba(40, 30, 10, 0.15);
+  box-shadow: 0 8px 28px rgba(60, 45, 15, 0.20);
+}
+html[data-tema="light"] .sp-item { color: #36322a; }
+html[data-tema="light"] .sp-item:hover { background: rgba(40, 30, 10, 0.07); }
+html[data-tema="light"] .sp-group__label { color: #8a8374; }
+html[data-tema="light"] .sp-group__label::after { background: rgba(40, 30, 10, 0.10); }
+html[data-tema="light"] .sp-group + .sp-group { border-top: 1px solid rgba(40, 30, 10, 0.09); }
+html[data-tema="light"] .sp-panel::-webkit-scrollbar-thumb { background: rgba(40, 30, 10, 0.18); }
+html[data-tema="light"] .sp-panel { scrollbar-color: rgba(40, 30, 10, 0.18) transparent; }
+
+/* Botões flutuantes (SFX e IA) sobre fundo claro — mesmo ajuste do leitor */
+html[data-tema="light"] .abtn .body,
+html[data-tema="light"] #nexus-fab-body {
+  background: rgba(246, 243, 236, 0.95);
+  box-shadow: 0 2px 10px rgba(30, 24, 10, 0.18), 0 0 0 1px rgba(30, 24, 10, 0.04);
+}
+html[data-tema="light"] .abtn .body { border-color: rgba(var(--abtn-rgb), 0.55); }
+html[data-tema="light"] #nexus-fab-body { border-color: rgba(0, 140, 190, 0.5); }
+html[data-tema="light"] .abtn .body::before,
+html[data-tema="light"] #nexus-fab-body::before,
+html[data-tema="light"] .abtn .glow,
+html[data-tema="light"] #nexus-fab-aura { display: none; }
+html[data-tema="light"] .abtn .ro { border-color: rgba(var(--abtn-rgb), 0.22); }
+html[data-tema="light"] #nexus-fab-ring-outer { border-color: rgba(0, 140, 190, 0.22); }
+html[data-tema="light"] .abtn .ic { color: color-mix(in srgb, rgb(var(--abtn-rgb)) 72%, #000); }
+html[data-tema="light"] #nexus-fab-icon { color: rgb(0, 128, 175); }
+html[data-tema="light"] .abtn:hover .body { background: #f9f7f1; box-shadow: 0 4px 16px rgba(30, 24, 10, 0.24), 0 0 0 3px rgba(var(--abtn-rgb), 0.14); }
+html[data-tema="light"] #nexus-fab:hover #nexus-fab-body { background: #f9f7f1; box-shadow: 0 4px 16px rgba(30, 24, 10, 0.24), 0 0 0 3px rgba(0, 140, 190, 0.14); }
+html[data-tema="light"] .nexus-fab-badge { border-color: #f6f3ec; }
+html[data-tema="light"] #nxFabGrad stop:nth-child(1) { stop-color: #3fb5dc; }
+html[data-tema="light"] #nxFabGrad stop:nth-child(2) { stop-color: #0a9fcf; }
+html[data-tema="light"] #nxFabGrad stop:nth-child(3) { stop-color: #00779f; }
+html[data-tema="light"] #nxFabGrad stop:nth-child(4) { stop-color: #004a70; }
+
+/* Tooltip personalizado (shared/css/utils/tooltip.css) */
+html[data-tema="light"] .nx-tip,
+html[data-tema="light"] .nx-tip__seta { background: #f6f3ec; border-color: rgba(40, 30, 10, 0.14); }
+html[data-tema="light"] .nx-tip { color: #36322a; box-shadow: 0 10px 24px -10px rgba(60, 45, 15, 0.35); }
+

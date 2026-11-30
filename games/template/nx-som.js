@@ -21,7 +21,10 @@
    Não importa zoom.js (aplicaria 80 % de zoom na interface do jogo).
 ═══════════════════════════════════════════════════════════════ */
 
-import { Sound, audio, playSound, installAudioRecovery } from '../../shared/js/audio/audio-api.js';
+/* v38: audio-api.js NÃO é mais importado de forma estática. Ao ser carregado ele já monta o botão de som
+   sozinho — antes do CSS chegar — e o botão aparecia sem estilo por um instante. Agora ele só é carregado
+   (import dinâmico) depois que o CSS do botão estiver pronto. */
+let Sound, audio, playSound = () => {}, installAudioRecovery;
 
 const AREA = 'game';
 const DEMORA_NAVEGACAO_MS = 140;           // deixa o som de clique terminar antes de trocar de página
@@ -29,21 +32,33 @@ const DEMORA_NAVEGACAO_MS = 140;           // deixa o som de clique terminar ant
 function _css(href) {
   const nome = href.split('/').pop();
   const ja = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some((l) => (l.getAttribute('href') || '').split('?')[0].endsWith(nome));
-  if (ja) return;
-  const l = document.createElement('link');
-  l.rel = 'stylesheet'; l.href = href;
-  document.head.appendChild(l);
+  if (ja) return Promise.resolve();
+  // v38: devolve uma Promise para o botão só nascer DEPOIS do CSS (evita o flash sem estilo)
+  return new Promise((ok) => {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = href;
+    l.onload = l.onerror = () => ok();
+    setTimeout(ok, 1500);
+    document.head.appendChild(l);
+  });
 }
 
 function _montar() {
-  _css(new URL('../../shared/css/audio/audio-btns.css', import.meta.url).href);
-  _css(new URL('./game-botoes-flutuantes.css', import.meta.url).href);
+  const cssPronto = Promise.all([
+    _css(new URL('../../shared/css/audio/audio-btns.css', import.meta.url).href),
+    _css(new URL('./game-botoes-flutuantes.css', import.meta.url).href),
+  ]);
   document.body.classList.add('nx-jogos');         // ativa o ajuste de tamanho (40,4 px)
   /* Jogos de entretenimento não têm o botão da IA: o de som desce para o canto (lugar que a IA ocuparia) */
   if (location.pathname.includes('/jogos/entretenimento/')) document.body.classList.add('nx-sem-ia');
 
-  try { Sound.init(); installAudioRecovery({ Sound, audio }); }
-  catch (e) { console.warn('[nx-som] botão de som não iniciou:', e); }
+  cssPronto
+    .then(() => import('../../shared/js/audio/audio-api.js'))
+    .then((api) => {
+      ({ Sound, audio, playSound, installAudioRecovery } = api);
+      Sound.init(); installAudioRecovery({ Sound, audio });
+    })
+    .catch((e) => console.warn('[nx-som] botão de som não iniciou:', e));
 
   window.__nxSom = { hover: 0, click: 0 };          // contadores (usados pelo teste t_v4.py)
 

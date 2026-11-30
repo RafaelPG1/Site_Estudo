@@ -1,0 +1,83 @@
+/* ══ Nexus Study — jogos: nome ao lado do logo (ambos os temas) + tema claro comum ══
+   Linkado em todos os jogos por aplicar_jogos_claro.py. O tema claro só vale com <html data-tema="light">. */
+
+.nx-nav__home { width: auto; gap: 9px; padding-right: 2px; border-radius: 10px; }
+.nx-nav__nome {
+  font: 700 .88rem/1 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: -.01em; color: #f0ede6; white-space: nowrap;
+}
+.nx-nav__nome em { font-style: normal; color: #4dd9b4; margin-left: .28em; }
+@media (max-width: 420px) { .nx-nav { gap: 10px; } .nx-nav__nome { font-size: .74rem; } }
+
+/* Zoom da área (80%): o body dos jogos de entretenimento usa 100dvh e, com zoom,
+   ficava só 80% da tela (sobrava faixa vazia embaixo). --nx-zoom vem de zoom.js / zoom-pre.js. */
+body:has(> .topbar) { height: calc(100vh / var(--nx-zoom, 1)); height: calc(100dvh / var(--nx-zoom, 1)); }
+
+/* ── Tema claro: tokens ── */
+html[data-tema="light"] {
+  color-scheme: light;
+  /* jogos de estudo (game-shell.css) */
+  --bg: #e8e4da; --surface: #f0ede5; --surface-2: #f5f2ec;
+  --border: rgba(40,30,10,.10); --border-hi: rgba(40,30,10,.22);
+  --text-1: #36322a; --text-2: #6b655a; --text-3: #8a8374;
+  /* jogos de entretenimento (base.css) */
+  --shell-bg: #e8e4da; --shell-surface: #f0ede5; --shell-line: rgba(40,30,10,.16);
+  --shell-text: #36322a; --shell-muted: #6b655a; --shell-accent: #1f8f7a;
+  --shell-topbar-top: #f0ede5; --shell-hover-bg: #f5f2ec; --shell-hover-line: rgba(31,143,122,.6);
+}
+html[data-tema="light"] body { background: var(--shell-bg, var(--bg)); color: var(--shell-text, var(--text-1)); }
+html[data-tema="light"] .nx-nav__nome { color: #36322a; }
+html[data-tema="light"] .nx-nav__nome em { color: #1f8f7a; }
+
+/* ── auto: cores fixas de game-shell / nexus-nav / header-center / botões flutuantes / base / ui ── */
+html[data-tema="light"] .game-header {
+  background: rgba(243,239,230,.82);
+}
+html[data-tema="light"] .game-header__back {
+  background: rgba(40,30,10,0.045);
+}
+html[data-tema="light"] .game-result {
+  background: rgba(60,45,15,0.36);
+}
+html[data-tema="light"] .game-result__card {
+  box-shadow: 0 32px 80px rgba(60,45,15,0.27);
+}
+html[data-tema="light"] .game-result__stats {
+  background: rgba(40,30,10,0.045);
+}
+html[data-tema="light"] .game-btn:disabled {
+  background: rgba(40,30,10,0.09);
+}
+html[data-tema="light"] .game-progress-bar {
+  background: rgba(40,30,10,0.09);
+}
+html[data-tema="light"] .nx-nav__home img {
+  border: 1px solid rgba(40,30,10,0.18);
+  box-shadow: 0 2px 6px rgba(60,45,15,0.18),
+    0 0 6px rgba(77, 217, 180, 0.22),
+    0 0 14px rgba(77, 217, 180, 0.08);
+}
+html[data-tema="light"] .nx-nav__home:hover img {
+  box-shadow: 0 2px 8px rgba(60,45,15,0.203),
+    0 0 9px rgba(77, 217, 180, 0.35),
+    0 0 20px rgba(77, 217, 180, 0.14);
+}
+html[data-tema="light"] .topbar .nx-nav .back {
+  color: #36322a;
+  border: 1px solid rgba(40,30,10,0.27);
+  background: rgba(40,30,10,0.075);
+}
+html[data-tema="light"] .topbar .nx-nav .back:hover {
+  background: rgba(40,30,10,0.135);
+  border-color: rgba(40,30,10,0.45);
+}
+html[data-tema="light"] :where(.topbar) {
+  background: linear-gradient(180deg, var(--shell-topbar-top, #f5f6f9), var(--shell-bg));
+}
+html[data-tema="light"] .back:hover {
+  background: var(--shell-hover-bg, #f0f1f6);
+}
+html[data-tema="light"] .help-btn:hover,
+html[data-tema="light"] .help-btn[aria-expanded="true"] {
+  background: var(--shell-hover-bg, #f0f1f6);
+}

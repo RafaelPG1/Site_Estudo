@@ -1,0 +1,66 @@
+/* Tema claro — Central de Jogos (só vale com <html data-tema="light">). Escuro intocado. */
+html[data-tema="light"] {
+  --bg: #e8e4da; --surface: #f0ede5; --surface-2: #f5f2ec; --surface-3: #e6e2d8;
+  --line: rgba(40,30,10,.10); --line-2: rgba(40,30,10,.18);
+  --t1: #36322a; --t2: #6b655a; --t3: #7d7668;
+  --marca: #1f8f7a; --marca-ink: #ffffff; --perigo: #c0455f;
+  color-scheme: light;
+}
+html[data-tema="light"] body { background: var(--bg); color: var(--t1); }
+
+/* ── auto: cores fixas do jogo.css ── */
+html[data-tema="light"] {
+  --surface-3: #e9ebf2;
+  --line: rgba(40,30,10,0.105);
+  --line-2: rgba(40,30,10,0.18);
+  --marca-ink: #f3f9f7;
+}
+html[data-tema="light"] #sidebar-logo-wrap .nexus-logo__img {
+  border: 1px solid rgba(40,30,10,0.18);
+}
+html[data-tema="light"] .topbar {
+  background: rgba(243,239,230,.82);
+}
+html[data-tema="light"] .card__arte {
+  background: radial-gradient(120% 110% at 18% 0%, rgba(var(--cr), .26), transparent 62%),
+    linear-gradient(180deg, rgba(var(--cr), .06), transparent),
+    #f5f6f9;
+}
+html[data-tema="light"] .card__etiqueta {
+  background: rgba(243,239,230,.62);
+}
+@media (hover: hover) {
+html[data-tema="light"] .card:hover {
+  box-shadow: 0 14px 34px -12px rgba(60,45,15,0.315);
+}
+html[data-tema="light"] .card:hover .card__jogar {
+  color: #fafafc;
+}
+}
+html[data-tema="light"] .card:active .card__jogar {
+  color: #fafafc;
+}
+html[data-tema="light"] .vazio {
+  background: linear-gradient(180deg, rgba(40,30,10,0.03), transparent);
+}
+html[data-tema="light"] .seletor::backdrop {
+  background: rgba(243,239,230,.66);
+}
+html[data-tema="light"] .seletor__caixa {
+  box-shadow: 0 30px 80px -20px rgba(60,45,15,0.36);
+}
+html[data-tema="light"] .seletor__arte {
+  background: #f5f6f9;
+}
+html[data-tema="light"] .jcfg-overlay {
+  background: rgba(243,239,230,.66);
+}
+html[data-tema="light"] .jcfg-box {
+  box-shadow: 0 30px 80px -20px rgba(60,45,15,0.36);
+}
+html[data-tema="light"] .nexus-toast {
+  box-shadow: 0 10px 30px rgba(60,45,15,0.225);
+}
+html[data-tema="light"] .card__mini {
+  --bg: #f5f6f9;
+}

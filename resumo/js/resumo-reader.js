@@ -1401,8 +1401,10 @@ function _bindCopyAllButton() {
 const READER_THEME_KEY = 'nexus:resumo:reader-theme';
 
 function _lerTemaClaro() {
-  try { return localStorage.getItem(READER_THEME_KEY) === 'light'; }
-  catch (_) { return false; }
+  // v34: o leitor sempre começa no tema do site (Configurações); a escolha
+  // antiga guardada neste botão é apagada para não "travar" o tema.
+  try { localStorage.removeItem(READER_THEME_KEY); } catch (_) {}
+  return document.documentElement.dataset.tema === 'light';
 }
 
 function _aplicarTemaLeitura(claro) {
@@ -1419,14 +1421,20 @@ function _aplicarTemaLeitura(claro) {
 export function bindThemeToggle() {
   _aplicarTemaLeitura(_lerTemaClaro());
 
+  // Mudou o tema em Configurações (ou em qualquer lugar): o leitor acompanha.
+  new MutationObserver(() => {
+    _aplicarTemaLeitura(document.documentElement.dataset.tema === 'light');
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
+
   const btn = document.getElementById('rm-theme-toggle');
   if (!btn) return;
 
+  // O botão alterna só a visão do leitor (não grava nada); ao trocar o tema
+  // nas Configurações, ele volta a seguir a configuração.
   btn.addEventListener('click', () => {
     playSound('click', 'resumos');
     const claro = !document.getElementById('read-modal')?.classList.contains('reader--light');
     _aplicarTemaLeitura(claro);
-    try { localStorage.setItem(READER_THEME_KEY, claro ? 'light' : 'dark'); } catch (_) {}
   });
 }
 

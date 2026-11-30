@@ -26,16 +26,11 @@ import {
   setConfigs, getConfigs, resetConfigs,
   hydrateConfigs,
   limparDadosQuiz,
-  sessaoVerificada,
 } from './src/global.js';
 
 import { injetarLogo }                       from './shared/js/utils/logo.js';
 import { login, logout, carregarConfigs }     from './src/firebase.js';
-/* Etapa 4: troca obrigatória de senha no 1º acesso */
-import { detectarTrocaPendente, trocarSenhaInicial, SENHA_MIN, SENHA_MAX } from './src/core/auth.js';
 import { criarSemestreSelect, preencherAnos } from './shared/js/utils/dom.js';
-/* Etapa 1 (segurança): nome/avatar/foto/uid vêm do Firestore → escapados antes de ir para HTML */
-import { esc, urlImagemSegura }                 from './shared/js/utils/html-seguro.js';
 import {
   Sound,
   audio,
@@ -106,10 +101,6 @@ _carregarIA();
 
 async function init() {
   try {
-    // Etapa 4: o usuário guardado no navegador é só cache; confere com a sessão do Firebase
-    // antes de decidir (admin vem da claim verificada, nunca do cache).
-    if (estaLogado()) await sessaoVerificada;
-
     // Redireciona admin imediatamente
     if (estaLogado() && getUsuario()?.admin) {
       window.location.replace('./admin/admin.html');
@@ -136,8 +127,7 @@ async function init() {
     _aplicarBloqueioCards();
     _bindCardLinks(); // registra listeners imediatamente — não depende do áudio
 
-    // Bloqueio dos cards e navegação. A sessão em si é do session-tracker.js,
-    // que escuta estes mesmos eventos (nexus:loginSuccess / nexus:logout).
+    // Rastreamento de sessão
     document.addEventListener('nexus:loginSuccess', () => {
       _aplicarBloqueioCards();
       /* NAVIGATION ANALYTICS — re-registra a página após login
@@ -159,11 +149,6 @@ async function init() {
     await Sound.waitUntilReady();
 
     preencherAnos(['footer-year']);
-
-    // Etapa 4: sessão do Firebase com troca de senha pendente (ex.: fechou a aba no meio)
-    detectarTrocaPendente()
-      .then(pendente => { if (pendente && !estaLogado()) _abrirModalTrocaSenha(); })
-      .catch(() => {});
 
   } catch (err) {
     console.error('[init] Erro crítico na inicialização:', err);
@@ -233,10 +218,9 @@ function _renderHeader() {
     btnPerfil.className = 'nav-btn--avatar';
     btnPerfil.id        = 'btn-perfil';
     btnPerfil.title     = u.nome;
-    const fotoNav = urlImagemSegura(u.foto);
-    btnPerfil.innerHTML = fotoNav
-      ? `<img src="${esc(fotoNav)}" alt="${esc(u.nome)}" class="avatar-img" />`
-      : esc(avatarVal);
+    btnPerfil.innerHTML = u.foto
+      ? `<img src="${u.foto}" alt="${u.nome}" class="avatar-img" />`
+      : avatarVal;
 
     btnPerfil.addEventListener('click', () => {
       playSound('click', 'inicial');
@@ -367,9 +351,8 @@ function _dispararBloqueio(card) {
 
 /* ═══════════════════════════════════════════════
    SEÇÃO 6 — MODAL LOGIN
-   Fluxo: usuário + senha (Firebase Authentication) → login() → loginSuccess event
-   Se a conta ainda usa a senha provisória → tela de troca obrigatória.
-   Modo admin (visual) detectado pelo nome 'admin'; o acesso real vem da claim.
+   Fluxo: nome + PIN → login() → loginSuccess event
+   Modo admin detectado pelo nome 'admin'.
 ═══════════════════════════════════════════════ */
 
 function _abrirModalLogin() {
@@ -414,20 +397,20 @@ function _abrirModalLogin() {
         <div class="modal__section login-section">
 
           <div class="config-row config-row--col login-field">
-            <label for="login-nome" class="login-field__label">Usuário</label>
+            <label for="login-nome" class="login-field__label">Nome</label>
             <input type="text" id="login-nome" class="config-input login-field__input"
-              placeholder="Usuário" maxlength="30"
-              autocomplete="username" autocapitalize="off" spellcheck="false" />
+              placeholder="Nome" maxlength="30"
+              autocomplete="off" autocapitalize="off" />
           </div>
 
           <div class="config-row config-row--col login-field">
-            <label for="login-pin" class="login-field__label">Senha</label>
+            <label for="login-pin" class="login-field__label">PIN</label>
             <div class="pin-wrap">
               <input type="password" id="login-pin" class="config-input login-field__input"
-                placeholder="Sua senha" maxlength="${SENHA_MAX}"
-                autocomplete="current-password" />
+                placeholder="• • •" maxlength="3"
+                inputmode="numeric" autocomplete="off" />
               <button type="button" class="pin-eye" id="btn-pin-eye"
-                      aria-label="Mostrar senha" tabindex="-1">
+                      aria-label="Mostrar PIN" tabindex="-1">
                 <svg id="pin-eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
@@ -437,7 +420,6 @@ function _abrirModalLogin() {
             </div>
           </div>
 
-          <p class="login-dica" style="font-size:12px;opacity:.7;margin:6px 0 0">Primeiro acesso? Digite o seu PIN antigo; em seguida você escolhe uma senha nova.</p>
           <p id="login-erro" class="login-erro" style="display:none"></p>
 
         </div>
@@ -464,11 +446,13 @@ function _abrirModalLogin() {
   /* Detecta modo admin pelo nome */
   inputNome.addEventListener('input', function () {
     const isAdmin = this.value.trim().toLowerCase() === 'admin';
+    inputPin.setAttribute('maxlength', isAdmin ? '9' : '3');
+    if (!isAdmin && inputPin.value.length > 3) inputPin.value = inputPin.value.slice(0, 3);
     box.classList.toggle('modal__box--admin', isAdmin);
     cards?.classList.toggle('cards-hidden', isAdmin);
   });
 
-  /* Toggle visibilidade da senha */
+  /* Toggle visibilidade do PIN */
   pinEyeBtn.addEventListener('click', () => {
     const show    = inputPin.type === 'password';
     inputPin.type = show ? 'text' : 'password';
@@ -505,12 +489,12 @@ function _abrirModalLogin() {
 
   async function _tentarLogin() {
     const nome = inputNome.value.trim();
-    const pin  = inputPin.value;   // senha: sem trim (espaços podem fazer parte dela)
+    const pin  = inputPin.value.trim();
 
     erroEl.style.display = 'none';
 
     if (!nome || !pin) {
-      erroEl.textContent   = 'Digite seu usuário e sua senha.';
+      erroEl.textContent   = 'Selecione seu nome e digite o PIN.';
       erroEl.style.display = 'block';
       return;
     }
@@ -523,16 +507,34 @@ function _abrirModalLogin() {
     btnEntrar.textContent = 'Entrar';
     btnEntrar.disabled    = false;
 
-    if (resultado.ok && resultado.trocaSenha) {
-      // 1º acesso com senha provisória: a sessão só é publicada depois da troca
+    if (resultado.ok) {
+      if (resultado.usuario.admin) {
+        cards?.classList.remove('cards-hidden');
+        _fecharModal(modal);
+        window.location.replace('./admin/admin.html');
+        return;
+      }
+
+      limparDadosQuiz();
+
+      const configsRemota = await carregarConfigs(resultado.usuario.uid);
+      if (configsRemota) {
+        hydrateConfigs({ ...getConfigs(), ...configsRemota });
+        console.log('[login] configs mescladas com Firebase ✓');
+      } else {
+        console.log('[login] nenhuma config remota — mantendo localStorage');
+      }
+
       cards?.classList.remove('cards-hidden');
       _fecharModal(modal);
-      _abrirModalTrocaSenha();
-      return;
-    }
+      _refreshHeader();
 
-    if (resultado.ok) {
-      await _finalizarLogin(resultado.usuario, modal);
+      document.dispatchEvent(new CustomEvent('nexus:loginSuccess', {
+        detail: { uid: resultado.usuario.uid },
+      }));
+
+      mostrarToast(`Bem-vindo, ${resultado.usuario.nome}! ${resultado.usuario.avatar}`);
+
     } else {
       erroEl.textContent   = resultado.erro;
       erroEl.style.display = 'block';
@@ -543,169 +545,10 @@ function _abrirModalLogin() {
 }
 
 
-/* Passos finais de um login concluído (mesmo código de antes, agora compartilhado com a troca de senha). */
-async function _finalizarLogin(usuario, modal) {
-  const cards = document.querySelector('.cards-grid');
-
-  if (usuario.admin) {
-    cards?.classList.remove('cards-hidden');
-    _fecharModal(modal);
-    window.location.replace('./admin/admin.html');
-    return;
-  }
-
-  limparDadosQuiz();
-
-  const configsRemota = await carregarConfigs(usuario.uid);
-  if (configsRemota) {
-    hydrateConfigs({ ...getConfigs(), ...configsRemota });
-    console.log('[login] configs mescladas com Firebase ✓');
-  } else {
-    console.log('[login] nenhuma config remota — mantendo localStorage');
-  }
-
-  cards?.classList.remove('cards-hidden');
-  _fecharModal(modal);
-  _refreshHeader();
-
-  document.dispatchEvent(new CustomEvent('nexus:loginSuccess', {
-    detail: { uid: usuario.uid },
-  }));
-
-  mostrarToast(`Bem-vindo, ${usuario.nome}! ${usuario.avatar}`);
-}
-
-/* ═══════════════════════════════════════════════
-   MODAL — TROCA OBRIGATÓRIA DE SENHA (1º acesso)
-   A senha nova é enviada direto ao Firebase (não passa pelo Worker).
-   Cancelar encerra a sessão (a conta continua com a senha provisória).
-═══════════════════════════════════════════════ */
-
-/* Ícones do botão de olho (mesmo desenho do campo de senha do login). */
-const _SVG_OLHO = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
-const _SVG_OLHO_RISCADO = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
-  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
-  <line x1="1" y1="1" x2="23" y2="23"/></svg>`;
-
-function _abrirModalTrocaSenha() {
-  _fecharTodosModais();
-  playSound('openModal', 'inicial');
-
-  const modal = _criarModal('troca-senha');
-  modal.innerHTML = `
-    <div class="modal__overlay" id="modal-overlay-troca"></div>
-    <div class="modal__box modal__box--sm" role="dialog" aria-modal="true" aria-label="Crie sua senha">
-
-      <div class="modal__header modal__header--normal login-hero">
-        <span class="login-hero__eyebrow">Primeiro acesso</span>
-        <h2 class="modal__title login-hero__title">Crie sua senha</h2>
-        <p class="login-hero__sub">Escolha uma senha só sua (${SENHA_MIN} a ${SENHA_MAX} caracteres)</p>
-      </div>
-
-      <div class="modal__body-scroll login-body">
-        <div class="modal__section login-section">
-          <div class="config-row config-row--col login-field">
-            <label for="troca-nova" class="login-field__label">Nova senha</label>
-            <div class="pin-wrap">
-              <input type="password" id="troca-nova" class="config-input login-field__input"
-                maxlength="${SENHA_MAX}" autocomplete="new-password" />
-              <button type="button" class="pin-eye" data-olho="troca-nova" aria-label="Mostrar senha"
-                      aria-pressed="false" tabindex="-1">${_SVG_OLHO}</button>
-            </div>
-          </div>
-          <div class="config-row config-row--col login-field">
-            <label for="troca-confirma" class="login-field__label">Repita a nova senha</label>
-            <div class="pin-wrap">
-              <input type="password" id="troca-confirma" class="config-input login-field__input"
-                maxlength="${SENHA_MAX}" autocomplete="new-password" />
-              <button type="button" class="pin-eye" data-olho="troca-confirma" aria-label="Mostrar senha"
-                      aria-pressed="false" tabindex="-1">${_SVG_OLHO}</button>
-            </div>
-          </div>
-          <p id="troca-erro" class="login-erro" style="display:none"></p>
-        </div>
-      </div>
-
-      <div class="modal__footer login-footer">
-        <button class="modal-btn" id="btn-troca-cancelar" type="button">Cancelar</button>
-        <button class="modal-btn modal-btn--primary login-submit" id="btn-troca-salvar">Salvar e entrar</button>
-      </div>
-    </div>`;
-
-  document.body.appendChild(modal);
-  requestAnimationFrame(() => modal.classList.add('modal--open'));
-
-  const nova     = modal.querySelector('#troca-nova');
-  const confirma = modal.querySelector('#troca-confirma');
-  const erroEl   = modal.querySelector('#troca-erro');
-  const btnSalvar = modal.querySelector('#btn-troca-salvar');
-  const mostrarErro = (t) => { erroEl.textContent = t; erroEl.style.display = 'block'; };
-
-  /* Botão de olho (mostrar/ocultar) dos dois campos de senha. Só troca o type do input: não envia o
-     formulário (type="button"), não valida nem altera nada, e a senha volta oculta sempre que o modal abre. */
-  modal.querySelectorAll('.pin-eye[data-olho]').forEach((btn) => {
-    const campo = modal.querySelector('#' + btn.dataset.olho);
-    btn.addEventListener('click', () => {
-      const mostrar = campo.type === 'password';
-      campo.type = mostrar ? 'text' : 'password';
-      btn.innerHTML = mostrar ? _SVG_OLHO_RISCADO : _SVG_OLHO;
-      btn.setAttribute('aria-pressed', String(mostrar));
-      btn.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
-      campo.focus();
-    });
-  });
-
-  nova.addEventListener('keydown', e => { if (e.key === 'Enter') confirma.focus(); });
-  confirma.addEventListener('keydown', e => { if (e.key === 'Enter') _salvar(); });
-  btnSalvar.addEventListener('click', () => { playSound('click', 'inicial'); _salvar(); });
-
-  modal.querySelector('#btn-troca-cancelar').addEventListener('click', () => {
-    playSound('closeModal', 'inicial');
-    logout();
-    _fecharModal(modal);
-    _refreshHeader();
-  });
-
-  async function _salvar() {
-    erroEl.style.display = 'none';
-    if (nova.value !== confirma.value) { mostrarErro('As duas senhas não são iguais.'); return; }
-
-    btnSalvar.textContent = 'Salvando…';
-    btnSalvar.disabled = true;
-    const res = await trocarSenhaInicial(nova.value);
-    btnSalvar.textContent = 'Salvar e entrar';
-    btnSalvar.disabled = false;
-
-    if (res.ok) {
-      await _finalizarLogin(res.usuario, modal);
-    } else {
-      mostrarErro(res.erro);
-      if (res.encerrar) {
-        setTimeout(() => { _fecharModal(modal); _refreshHeader(); }, 2500);
-      } else {
-        nova.focus();
-      }
-    }
-  }
-}
-
-
 /* ═══════════════════════════════════════════════
    SEÇÃO 7 — MODAL CONFIG
    Aparência, sistema e áudio.
 ═══════════════════════════════════════════════ */
-
-/* Avatar do painel "Conta": foto só se a URL for segura; emoji/inicial sempre escapado. */
-function _contaAvatarHTML(u) {
-  const foto = urlImagemSegura(u.foto);
-  return foto
-    ? `<img src="${esc(foto)}" alt="avatar" />`
-    : `<span>${esc(u.avatar ?? u.nome.charAt(0).toUpperCase())}</span>`;
-}
 
 function _abrirModalConfig() {
   _fecharTodosModais();
@@ -749,11 +592,13 @@ function _abrirModalConfig() {
           </div>
           <div class="config-perfil">
             <div class="config-perfil__avatar">
-              ${_contaAvatarHTML(getUsuario())}
+              ${getUsuario().foto
+                ? `<img src="${getUsuario().foto}" alt="avatar" />`
+                : `<span>${getUsuario().avatar ?? getUsuario().nome.charAt(0).toUpperCase()}</span>`}
             </div>
             <div class="config-perfil__info">
-              <strong>${esc(getUsuario().nome)}</strong>
-              <span class="config-perfil__uid">${esc(getUsuario().uid)}</span>
+              <strong>${getUsuario().nome}</strong>
+              <span class="config-perfil__uid">${getUsuario().uid}</span>
             </div>
             <button class="config-perfil__logout" id="btn-logout">Sair</button>
           </div>
@@ -769,26 +614,6 @@ function _abrirModalConfig() {
               <option value="dark"  ${cfg.tema === 'dark'  ? 'selected' : ''}>Escuro</option>
               <option value="light" ${cfg.tema === 'light' ? 'selected' : ''}>Claro</option>
             </select>
-          </div>
-          <div class="config-row">
-            <label for="cfg-anim">Animações</label>
-            <label class="toggle">
-              <input type="checkbox" id="cfg-anim" ${cfg.animacoes ? 'checked' : ''} />
-              <span class="toggle__track"></span>
-            </label>
-          </div>
-        </div>
-
-        <div class="modal__section cfg-section cfg-section--sistema">
-          <div class="modal__section-title cfg-section-title">
-            <span class="cfg-section-title__dot cfg-dot--sistema"></span>Sistema
-          </div>
-          <div class="config-row">
-            <label for="cfg-notif">Notificações</label>
-            <label class="toggle">
-              <input type="checkbox" id="cfg-notif" ${cfg.notificacoes ? 'checked' : ''} />
-              <span class="toggle__track"></span>
-            </label>
           </div>
         </div>
 
@@ -847,8 +672,7 @@ function _abrirModalConfig() {
   function _lerConfigs() {
     return {
       tema:            modal.querySelector('#cfg-tema').value,
-      animacoes:       modal.querySelector('#cfg-anim').checked,
-      notificacoes:    modal.querySelector('#cfg-notif').checked,
+      animacoes:       true,   // opção removida da tela: animações sempre ligadas
       sfxBtnEnabled:   modal.querySelector('#cfg-sfx-enabled').checked,
     };
   }
@@ -860,8 +684,6 @@ function _abrirModalConfig() {
   }
 
   modal.querySelector('#cfg-tema').addEventListener('change',  _autoSave);
-  modal.querySelector('#cfg-anim').addEventListener('change',  _autoSave);
-  modal.querySelector('#cfg-notif').addEventListener('change', _autoSave);
 
   /* SFX — controla visibilidade do botão flutuante */
   modal.querySelector('#cfg-sfx-enabled').addEventListener('change', function () {
@@ -904,10 +726,10 @@ function _abrirModalConfig() {
 
   /* Logout (quando logado) */
   if (estaLogado()) {
-    modal.querySelector('#btn-logout')?.addEventListener('click', async () => {
+    modal.querySelector('#btn-logout')?.addEventListener('click', () => {
       playSound('click', 'inicial');
       limparDadosQuiz();
-      await logout();
+      logout();
       _fecharModal(modal);
       _refreshHeader();
       mostrarToast('Sessão encerrada.');
@@ -936,15 +758,14 @@ function _abrirPerfilModal() {
   const u = getUsuario();
   if (!u) return;
 
-  const fotoPerfil    = urlImagemSegura(u.foto);
-  const avatarAtual   = fotoPerfil ? null : (u.avatar ?? u.nome.charAt(0).toUpperCase());
-  const avatarHTML    = fotoPerfil
-    ? `<img src="${esc(fotoPerfil)}" alt="${esc(u.nome)}" class="pm-avatar__img" />`
-    : `<span class="pm-avatar__emoji" id="pm-avatar-emoji">${esc(avatarAtual)}</span>`;
+  const avatarAtual   = u.foto ? null : (u.avatar ?? u.nome.charAt(0).toUpperCase());
+  const avatarHTML    = u.foto
+    ? `<img src="${u.foto}" alt="${u.nome}" class="pm-avatar__img" />`
+    : `<span class="pm-avatar__emoji" id="pm-avatar-emoji">${avatarAtual}</span>`;
   const badgeHTML     = u.admin
     ? `<div class="pm-data-badge pm-data-badge--admin">admin</div>`
     : `<div class="pm-data-badge pm-data-badge--locked">verificado</div>`;
-  const changeBtnHTML = fotoPerfil ? '' : `
+  const changeBtnHTML = u.foto ? '' : `
     <button class="pm-change-btn" id="pm-toggle-picker" type="button">
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
            stroke-width="2.2" stroke-linecap="round">
@@ -976,7 +797,7 @@ function _abrirPerfilModal() {
           <div class="pm-avatar-ring">
             <div class="pm-avatar-inner" id="pm-avatar-display">${avatarHTML}</div>
           </div>
-          <h3 class="pm-username">${esc(u.nome)}</h3>
+          <h3 class="pm-username">${u.nome}</h3>
           <span class="pm-role-pill ${u.admin ? 'pm-role-pill--admin' : ''}">
             ${u.admin ? 'Administrador' : 'Estudante'}
           </span>
@@ -996,7 +817,7 @@ function _abrirPerfilModal() {
               </div>
               <div class="pm-data-content">
                 <span class="pm-data-label">Nome</span>
-                <span class="pm-data-value">${esc(u.nome)}</span>
+                <span class="pm-data-value">${u.nome}</span>
               </div>
               ${badgeHTML}
             </div>
@@ -1010,7 +831,7 @@ function _abrirPerfilModal() {
                 </svg>
               </div>
               <div class="pm-data-content">
-                <span class="pm-data-label">Senha</span>
+                <span class="pm-data-label">PIN</span>
                 <span class="pm-data-value pm-data-value--pin">• • •</span>
               </div>
               <span class="pm-pin-admin-badge">admin</span>
@@ -1056,12 +877,12 @@ function _abrirPerfilModal() {
           <div class="pm-picker-preview">
             <div class="pm-mini-ring">
               <div class="pm-avatar-inner">
-                <span id="pm-picker-preview-emoji">${esc(avatarAtual)}</span>
+                <span id="pm-picker-preview-emoji">${avatarAtual}</span>
               </div>
             </div>
             <div class="pm-picker-preview-info">
               <span class="pm-picker-preview-lbl">Preview</span>
-              <span class="pm-picker-preview-val" id="pm-picker-preview-val">${esc(avatarAtual)}</span>
+              <span class="pm-picker-preview-val" id="pm-picker-preview-val">${avatarAtual}</span>
             </div>
           </div>
 
@@ -1162,10 +983,10 @@ function _abrirPerfilModal() {
   });
 
   /* Logout */
-  modal.querySelector('#pm-btn-logout')?.addEventListener('click', async () => {
+  modal.querySelector('#pm-btn-logout')?.addEventListener('click', () => {
     playSound('click', 'inicial');
     limparDadosQuiz();
-    await logout();
+    logout();
     _fecharModal(modal);
     _refreshHeader();
     mostrarToast('Sessão encerrada.');

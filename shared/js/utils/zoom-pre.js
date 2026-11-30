@@ -22,6 +22,6 @@
       if (rotas[i][0].test(location.pathname)) { area = rotas[i][1]; break; }
     }
     var c = JSON.parse(localStorage.getItem('nexus_zoom_aplicado') || 'null');
-    if (c && typeof c[area] === 'number') document.documentElement.style.zoom = c[area] + '%';
+    if (c && typeof c[area] === 'number') { document.documentElement.style.zoom = c[area] + '%'; document.documentElement.style.setProperty('--nx-zoom', String(c[area] / 100)); }
   } catch (e) {}
 })();

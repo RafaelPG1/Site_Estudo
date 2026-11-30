@@ -314,3 +314,39 @@
 .hero-copy-btn.hero-copy-btn--done:not(.hero-continuo-btn),
 .hero-copy-btn.hero-copy-btn--done:not(.hero-continuo-btn) svg { color: var(--sage); }
 .hero-copy-btn.hero-copy-btn--done:not(.hero-continuo-btn) { background: rgba(127, 203, 160, 0.1); border-color: rgba(127, 203, 160, 0.4); }
+
+/* ── 7. BOTÕES FLUTUANTES (SFX e IA) NO MODO CLARO DO LEITOR ─
+   Os dois botões ficam no <body>, por cima do leitor. No fundo claro, o
+   corpo escuro com aura/anel coloridos virava uma mancha rosada. Enquanto
+   o leitor está aberto em modo claro: corpo branco translúcido, borda na
+   cor do estado, ícone mais escuro, sem aura e com sombra suave. */
+body:has(#read-modal.reader--light.read-modal--open) .abtn .body,
+body:has(#read-modal.reader--light.read-modal--open) #nexus-fab-body {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 10px rgba(30, 24, 10, 0.18), 0 0 0 1px rgba(30, 24, 10, 0.04);
+}
+body:has(#read-modal.reader--light.read-modal--open) .abtn .body { border-color: rgba(var(--abtn-rgb), 0.55); }
+body:has(#read-modal.reader--light.read-modal--open) #nexus-fab-body { border-color: rgba(0, 140, 190, 0.5); }
+body:has(#read-modal.reader--light.read-modal--open) .abtn .body::before,
+body:has(#read-modal.reader--light.read-modal--open) #nexus-fab-body::before { display: none; }
+body:has(#read-modal.reader--light.read-modal--open) .abtn .glow,
+body:has(#read-modal.reader--light.read-modal--open) #nexus-fab-aura { display: none; }
+body:has(#read-modal.reader--light.read-modal--open) .abtn .ro { border-color: rgba(var(--abtn-rgb), 0.22); }
+body:has(#read-modal.reader--light.read-modal--open) #nexus-fab-ring-outer { border-color: rgba(0, 140, 190, 0.22); }
+body:has(#read-modal.reader--light.read-modal--open) .abtn .ic { color: color-mix(in srgb, rgb(var(--abtn-rgb)) 72%, #000); }
+body:has(#read-modal.reader--light.read-modal--open) #nexus-fab-icon { color: rgb(0, 128, 175); }
+body:has(#read-modal.reader--light.read-modal--open) .abtn:hover .body {
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(30, 24, 10, 0.24), 0 0 0 3px rgba(var(--abtn-rgb), 0.14);
+}
+body:has(#read-modal.reader--light.read-modal--open) #nexus-fab:hover #nexus-fab-body {
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(30, 24, 10, 0.24), 0 0 0 3px rgba(0, 140, 190, 0.14);
+}
+body:has(#read-modal.reader--light.read-modal--open) .nexus-fab-badge { border-color: #fff; }
+/* O ícone da IA é um gradiente claro (#dff8ff → #00b8f0) pensado para fundo
+   escuro; no corpo branco sumia. Escurece só as paradas do gradiente. */
+body:has(#read-modal.reader--light.read-modal--open) #nxFabGrad stop:nth-child(1) { stop-color: #3fb5dc; }
+body:has(#read-modal.reader--light.read-modal--open) #nxFabGrad stop:nth-child(2) { stop-color: #0a9fcf; }
+body:has(#read-modal.reader--light.read-modal--open) #nxFabGrad stop:nth-child(3) { stop-color: #00779f; }
+body:has(#read-modal.reader--light.read-modal--open) #nxFabGrad stop:nth-child(4) { stop-color: #004a70; }
