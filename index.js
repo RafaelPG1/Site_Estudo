@@ -615,6 +615,13 @@ function _abrirModalConfig() {
               <option value="light" ${cfg.tema === 'light' ? 'selected' : ''}>Claro</option>
             </select>
           </div>
+          <div class="config-row">
+            <label for="cfg-anim">Animações</label>
+            <label class="toggle">
+              <input type="checkbox" id="cfg-anim" ${cfg.animacoes ? 'checked' : ''} />
+              <span class="toggle__track"></span>
+            </label>
+          </div>
         </div>
 
         <div class="modal__section cfg-section cfg-section--audio">
@@ -672,7 +679,7 @@ function _abrirModalConfig() {
   function _lerConfigs() {
     return {
       tema:            modal.querySelector('#cfg-tema').value,
-      animacoes:       true,   // opção removida da tela: animações sempre ligadas
+      animacoes:       modal.querySelector('#cfg-anim').checked,
       sfxBtnEnabled:   modal.querySelector('#cfg-sfx-enabled').checked,
     };
   }
@@ -684,6 +691,7 @@ function _abrirModalConfig() {
   }
 
   modal.querySelector('#cfg-tema').addEventListener('change',  _autoSave);
+  modal.querySelector('#cfg-anim').addEventListener('change',  _autoSave);
 
   /* SFX — controla visibilidade do botão flutuante */
   modal.querySelector('#cfg-sfx-enabled').addEventListener('change', function () {

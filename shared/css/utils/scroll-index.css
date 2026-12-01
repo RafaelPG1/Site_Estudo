@@ -1,0 +1,18 @@
+/* Barra de rolagem da página inicial: fina, arredondada, acento teal do Nexus */
+html { --sc-thumb: rgba(61,216,175,.38); --sc-thumb-h: rgba(61,216,175,.75); --sc-track: rgba(255,255,255,.03); }
+html[data-tema="light"] { --sc-thumb: rgba(40,30,10,.25); --sc-thumb-h: rgba(40,30,10,.5); --sc-track: rgba(40,30,10,.05); }
+
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: var(--sc-track); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--sc-thumb); border-radius: 999px;
+    border: 3px solid transparent; background-clip: content-box;
+    transition: background-color .2s;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--sc-thumb-h); background-clip: content-box; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+}
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: var(--sc-thumb-h) transparent; }
+}

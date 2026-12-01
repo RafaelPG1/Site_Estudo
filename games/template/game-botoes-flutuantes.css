@@ -38,3 +38,51 @@ body.nx-jogos.nx-sem-ia .abtn { bottom: calc(24px / 0.8417); }
   body.nx-jogos .abtn-label,
   body.nx-jogos #abtn-unlock-hint { display: none !important; }
 }
+
+/* Jogos de entretenimento (sem botão da IA): o aviso "clique em qualquer lugar para ativar o som"
+   fica ao lado ESQUERDO do botão de som, alinhado ao centro dele (antes aparecia mais acima). */
+body.nx-jogos.nx-sem-ia #abtn-unlock-hint {
+  bottom: calc(24px / 0.8417);
+  height: 48px;
+  box-sizing: border-box;
+}
+
+/* ── Celular (jogos de entretenimento) ──────────────────────────────────────
+   1) Cabeçalho: [Voltar][Nexus Study] à esquerda, [ícone + nome do jogo] à direita, sem se sobrepor.
+   2) Botão de efeito sonoro vai para o canto direito do cabeçalho; embaixo ele ficava por cima do "?"
+      e dos botões do jogo. */
+@media (max-width: 560px) {
+  body.nx-jogos.nx-sem-ia .abtn {
+    top: 7px !important; bottom: auto !important; right: 9px !important;
+  }
+  body.nx-jogos.nx-sem-ia .topbar {
+    display: flex !important; align-items: center; gap: 8px !important; column-gap: 8px !important;
+    padding: 0 54px 0 8px !important;
+  }
+  body.nx-jogos.nx-sem-ia .topbar .nx-nav { gap: 8px !important; }
+  body.nx-jogos.nx-sem-ia .topbar .nx-nav .back {
+    padding: 0 !important; width: 34px !important; min-width: 34px !important; height: 34px !important;
+    justify-content: center; gap: 0 !important;
+  }
+  body.nx-jogos.nx-sem-ia .topbar .nx-nav .back span { display: none !important; }
+  body.nx-jogos.nx-sem-ia .nx-nav__home { gap: 6px; }
+  body.nx-jogos.nx-sem-ia .nx-nav__nome { font-size: .72rem; }
+  body.nx-jogos.nx-sem-ia .topbar .game-id {
+    grid-column: auto !important; justify-self: auto !important;
+    margin: 0 0 0 auto !important; min-width: 0; flex: 0 1 auto; gap: 6px !important;
+  }
+  body.nx-jogos.nx-sem-ia .topbar .game-text { min-width: min-content; }
+  body.nx-jogos.nx-sem-ia .topbar .game-text strong { overflow: visible !important; }
+  body.nx-jogos.nx-sem-ia .topbar .game-text > span { display: none !important; }
+  body.nx-jogos.nx-sem-ia .topbar .game-text strong {
+    font-size: 13px !important; white-space: normal !important; line-height: 1.1; text-align: right;
+  }
+  body.nx-jogos.nx-sem-ia .topbar .game-title { display: block !important; font-size: 13px !important; white-space: normal; text-align: right; line-height: 1.1; }
+  body.nx-jogos.nx-sem-ia .topbar .game-mark { width: 24px; height: 24px; flex: none; }
+}
+
+/* telas bem estreitas (até 340px): some só o ícone do jogo, o nome do jogo continua */
+@media (max-width: 340px) {
+  body.nx-jogos.nx-sem-ia .topbar .game-mark { display: none !important; }
+  body.nx-jogos.nx-sem-ia .nx-nav__nome { font-size: .66rem; }
+}

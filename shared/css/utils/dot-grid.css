@@ -1,0 +1,13 @@
+/* DotGrid: base do componente (igual ao original) */
+.dot-grid { position: relative; width: 100%; height: 100%; }
+.dot-grid__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+
+/* Fundo dos jogos de entretenimento: o DotGrid ocupa só a arena (mesma área dos pontinhos antigos),
+   atrás do conteúdo. Os pontinhos estáticos antigos saem; quem desenha agora é o canvas. */
+.arena.dot-host { position: relative; isolation: isolate; background-image: none !important; }
+.arena.dot-host > #dot-bg { position: absolute; inset: 0; width: auto; height: auto; z-index: -1; pointer-events: none; }
+/* Tubos de Cores: mantém só o brilho azul (sem os pontos estáticos) */
+.arena.dot-host.dot-host--elipse { background-image: radial-gradient(ellipse at 50% 40%, #0d1638, var(--shell-bg) 72%) !important; }
+
+/* Jogos de entretenimento ficam sempre em 100% (sem zoom de página), como antes dos pontos animados. */
+html { zoom: 1 !important; --nx-zoom: 1 !important; }
