@@ -50,8 +50,8 @@ button { cursor: pointer; font-family: var(--font-body); }
   position: relative;
   z-index: 1;
   display: flex;
-  height: 100vh;
-  height: 100dvh; /* barra de endereço/teclado móvel: evita cortar o rodapé da sidebar */
+  height: calc(100vh / var(--nx-zoom, 1));
+  height: calc(100dvh / var(--nx-zoom, 1)); /* dvh: barra de endereço móvel; ÷ zoom: compensa o zoom da página */
   overflow: hidden;
 }
 

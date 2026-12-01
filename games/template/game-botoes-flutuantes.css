@@ -28,61 +28,61 @@ body.nx-jogos #abtn-unlock-hint {
   zoom: 0.8417;
 }
 
-/* Sem o botão da IA (jogos de entretenimento): o de som ocupa o canto, no lugar da IA.
-   (zoom 0,8417 é aplicado ao botão; 24 px ÷ 0,8417 mantém a distância de 24 px da borda.) */
-body.nx-jogos.nx-sem-ia .abtn { bottom: calc(24px / 0.8417); }
+/* ── v50: SEM botão de efeito sonoro dentro dos jogos ─────────────────────────
+   O botão de som (e o aviso "clique em qualquer lugar para ativar o som") fica só no
+   hub de jogos (games/jogo.html). Aqui só esconde: o áudio dos jogos continua funcionando. */
+body.nx-jogos .abtn,
+body.nx-jogos #abtn-unlock-hint { display: none !important; }
 
-/* Celular: o rótulo e a dica de "ativar o som" ficariam sobre os botões
-   de ação do jogo; o estado continua visível pela cor e pela bolinha. */
+/* ── Celular: cabeçalho dos jogos (estudo + entretenimento) ─────────────────── */
 @media (max-width: 560px) {
-  body.nx-jogos .abtn-label,
-  body.nx-jogos #abtn-unlock-hint { display: none !important; }
-}
-
-/* Jogos de entretenimento (sem botão da IA): o aviso "clique em qualquer lugar para ativar o som"
-   fica ao lado ESQUERDO do botão de som, alinhado ao centro dele (antes aparecia mais acima). */
-body.nx-jogos.nx-sem-ia #abtn-unlock-hint {
-  bottom: calc(24px / 0.8417);
-  height: 48px;
-  box-sizing: border-box;
-}
-
-/* ── Celular (jogos de entretenimento) ──────────────────────────────────────
-   1) Cabeçalho: [Voltar][Nexus Study] à esquerda, [ícone + nome do jogo] à direita, sem se sobrepor.
-   2) Botão de efeito sonoro vai para o canto direito do cabeçalho; embaixo ele ficava por cima do "?"
-      e dos botões do jogo. */
-@media (max-width: 560px) {
-  body.nx-jogos.nx-sem-ia .abtn {
-    top: 7px !important; bottom: auto !important; right: 9px !important;
-  }
-  body.nx-jogos.nx-sem-ia .topbar {
-    display: flex !important; align-items: center; gap: 8px !important; column-gap: 8px !important;
-    padding: 0 54px 0 8px !important;
-  }
-  body.nx-jogos.nx-sem-ia .topbar .nx-nav { gap: 8px !important; }
-  body.nx-jogos.nx-sem-ia .topbar .nx-nav .back {
+  /* Voltar vira só a seta; "Nexus" em cima e "Study" embaixo (menos largura) */
+  body.nx-jogos .nx-nav { gap: 8px !important; }
+  body.nx-jogos .nx-nav > :first-child {
     padding: 0 !important; width: 34px !important; min-width: 34px !important; height: 34px !important;
     justify-content: center; gap: 0 !important;
   }
-  body.nx-jogos.nx-sem-ia .topbar .nx-nav .back span { display: none !important; }
-  body.nx-jogos.nx-sem-ia .nx-nav__home { gap: 6px; }
-  body.nx-jogos.nx-sem-ia .nx-nav__nome { font-size: .72rem; }
+  body.nx-jogos .nx-nav > :first-child span { display: none !important; }
+  body.nx-jogos .nx-nav > :first-child { font-size: 0 !important; }              /* Associação: "Voltar" é texto solto, sem <span> */
+  body.nx-jogos .nx-nav > :first-child svg { width: 16px; height: 16px; flex: none; }
+  /* cronômetro da Associação mais compacto no celular */
+  body.nx-jogos .assoc-timer-slot { padding: 6px 10px !important; gap: 8px !important; }
+  body.nx-jogos .assoc-timer-icon { width: 28px !important; height: 28px !important; }
+  body.nx-jogos .assoc-timer-val { font-size: 16px !important; }
+  body.nx-jogos .nx-nav__home { gap: 6px; width: auto; }
+  body.nx-jogos .nx-nav__nome { display: flex; flex-direction: column; font-size: .72rem; line-height: 1.1; }
+  body.nx-jogos .nx-nav__nome em { display: block; }
+
+  /* Jogos de ENTRETENIMENTO: [nav] [ícone + nome do jogo centralizado] */
+  body.nx-jogos.nx-sem-ia .topbar {
+    display: grid !important; grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr) !important;
+    align-items: center; gap: 8px !important; column-gap: 8px !important; padding: 0 8px !important;
+  }
   body.nx-jogos.nx-sem-ia .topbar .game-id {
-    grid-column: auto !important; justify-self: auto !important;
-    margin: 0 0 0 auto !important; min-width: 0; flex: 0 1 auto; gap: 6px !important;
+    grid-column: 2 !important; justify-self: center !important; text-align: center;
+    margin: 0 !important; min-width: 0; gap: 6px !important;
   }
   body.nx-jogos.nx-sem-ia .topbar .game-text { min-width: min-content; }
-  body.nx-jogos.nx-sem-ia .topbar .game-text strong { overflow: visible !important; }
   body.nx-jogos.nx-sem-ia .topbar .game-text > span { display: none !important; }
   body.nx-jogos.nx-sem-ia .topbar .game-text strong {
-    font-size: 13px !important; white-space: normal !important; line-height: 1.1; text-align: right;
+    overflow: visible !important; font-size: 13px !important; white-space: normal !important;
+    line-height: 1.1; text-align: center;
   }
-  body.nx-jogos.nx-sem-ia .topbar .game-title { display: block !important; font-size: 13px !important; white-space: normal; text-align: right; line-height: 1.1; }
+  body.nx-jogos.nx-sem-ia .topbar .game-title { display: block !important; font-size: 13px !important; white-space: normal; text-align: center; line-height: 1.1; }
   body.nx-jogos.nx-sem-ia .topbar .game-mark { width: 24px; height: 24px; flex: none; }
-}
 
-/* telas bem estreitas (até 340px): some só o ícone do jogo, o nome do jogo continua */
-@media (max-width: 340px) {
-  body.nx-jogos.nx-sem-ia .topbar .game-mark { display: none !important; }
-  body.nx-jogos.nx-sem-ia .nx-nav__nome { font-size: .66rem; }
+  /* Jogos de ESTUDO: [nav] [título + disciplina/semestre centralizados] [cronômetro/controles]
+     As colunas laterais nunca ficam menores que o conteúdo delas, então nada se sobrepõe. */
+  body.nx-jogos .game-header,
+  body.nx-jogos > header.header,
+  body.nx-jogos .assoc-topbar {
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr) !important;
+    column-gap: 8px !important; padding-left: 8px !important; padding-right: 8px !important;
+  }
+  body.nx-jogos .game-header__identity,
+  body.nx-jogos .header__identity,
+  body.nx-jogos .assoc-topbar__identity { min-width: 0 !important; order: 0 !important; grid-row: 1 !important; }
+  body.nx-jogos .game-header__icon,
+  body.nx-jogos .header__icon,
+  body.nx-jogos .assoc-topbar__icon { display: none !important; }
 }
