@@ -3249,6 +3249,758 @@ resumao:  [
 },
 ],
 
+professor: [{
+  aula: "Redes, Multimídia, Gerenciamento, Linux e Segurança",
+  ideia_central: "Revisão integrada de segurança de redes e da informação, serviços multimídia e seus protocolos (RTP, RTCP, RTSP, UDP, VoIP e QoS), gerenciamento de redes (FCAPS e SNMP), Linux e Ubuntu Server, criptografia, hash, assinatura digital, autenticação, VPN e ataques.",
+  secoes: [
+    {
+      id: "fundamentos_seguranca",
+      titulo: "1. Fundamentos de segurança e ativos",
+      blocos: [
+        {
+          tipo: "texto",
+          texto: "Em uma infraestrutura de rede, servidores, computadores, roteadores, switches e sistemas são **ativos organizacionais**: recursos de valor para a instituição. A segurança de redes começa identificando o que precisa ser protegido contra acessos não autorizados, alterações indevidas e interrupções de serviço."
+        },
+        {
+          tipo: "lista",
+          titulo: "Para não confundir",
+          itens: [
+            "**Ativo**: o que tem valor e precisa de proteção.",
+            "**Vulnerabilidade**: fraqueza que pode ser explorada (ex.: sistema operacional desatualizado com falha conhecida).",
+            "**Ameaça**: agente ou evento com potencial de causar dano (ex.: um invasor, um malware). Não é a fraqueza em si.",
+            "**Incidente**: evento de segurança que de fato ocorreu (ex.: uma invasão consumada). Nem toda falha de software é um incidente.",
+            "**Controle de segurança (mecanismo de proteção)**: medida que reduz riscos (firewall, antivírus, atualizações, criptografia). Nenhum controle impede todos os ataques automaticamente."
+          ]
+        }
+      ]
+    },
+    {
+      id: "servicos_multimidia",
+      titulo: "2. Serviços multimídia",
+      blocos: [
+        {
+          tipo: "texto",
+          texto: "Há três categorias principais:"
+        },
+        {
+          tipo: "topico",
+          titulo: "a) Streaming de conteúdo armazenado",
+          texto: "O conteúdo já está gravado no servidor (filmes, aulas gravadas). O usuário começa a reproduzir antes de receber o arquivo completo, enquanto o restante continua chegando pela rede."
+        },
+        {
+          tipo: "topico",
+          titulo: "b) Streaming de conteúdo ao vivo",
+          texto: "O conteúdo é produzido e transmitido durante o evento (palestra ao vivo). Há um pequeno atraso entre a produção e a recepção. Só quem transmite envia áudio e vídeo; quem assiste apenas recebe."
+        },
+        {
+          tipo: "topico",
+          titulo: "c) Comunicação multimídia interativa",
+          texto: "Os participantes enviam e recebem áudio e vídeo ao mesmo tempo (videoconferência, VoIP)."
+        },
+        {
+          tipo: "topico",
+          titulo: "Download tradicional",
+          texto: "A reprodução só começa depois da transferência integral do arquivo. É diferente de streaming."
+        }
+      ]
+    },
+    {
+      id: "digitalizacao_compressao",
+      titulo: "3. Digitalização e compressão de áudio e vídeo",
+      blocos: [
+        {
+          tipo: "topico",
+          titulo: "Digitalização de sinal analógico (ex.: som captado por microfone)",
+          texto: "São três etapas, nesta ordem:",
+          lista: [
+            "1. **Amostragem**: medir o sinal em intervalos regulares de tempo.",
+            "2. **Quantização**: arredondar cada amostra para um entre níveis discretos de valor.",
+            "3. **Codificação**: representar cada nível quantizado em bits."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Compressão",
+          lista: [
+            "**Compressão temporal**: aproveita semelhanças entre quadros consecutivos. Em vez de enviar cada quadro inteiro, envia só o que mudou em relação ao anterior (ex.: MPEG, H.264).",
+            "**Compressão espacial**: reduz redundância dentro de um único quadro, entre pixels vizinhos (ex.: JPEG). Não tem relação com diferenças entre dispositivos de captura.",
+            "**Compressão sem perdas**: permite recuperar integralmente os dados originais.",
+            "**Compressão com perdas**: descarta informações menos relevantes e não permite recuperar o original."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Padrões e formatos",
+          lista: [
+            "**MPEG**: família de padrões de compressão de áudio e vídeo.",
+            "**MP3 (MPEG-1 Audio Layer III)**: formato de compressão de áudio com perdas.",
+            "**H.264** (também chamado AVC ou MPEG-4 Parte 10): padrão de compressão de vídeo."
+          ]
+        }
+      ]
+    },
+    {
+      id: "protocolos_multimidia",
+      titulo: "4. Protocolos multimídia: RTP, RTCP, RTSP e UDP",
+      blocos: [
+        {
+          tipo: "texto",
+          texto: "A ideia central é separar o controle da sessão do transporte dos dados."
+        },
+        {
+          tipo: "topico",
+          titulo: "RTSP (Real-Time Streaming Protocol)",
+          texto: "Funciona como um \"controle remoto\" da sessão. Usa comandos como `SETUP`, `PLAY`, `PAUSE` e `TEARDOWN` para iniciar, pausar, retomar e encerrar a reprodução de vídeos armazenados. Não transporta os dados multimídia."
+        },
+        {
+          tipo: "topico",
+          titulo: "RTP (Real-Time Transport Protocol)",
+          texto: "Transporta os dados de áudio e vídeo em tempo real. Seu cabeçalho fornece:",
+          lista: [
+            "número de sequência (detectar perdas e reordenar pacotes);",
+            "timestamp (sincronização e reprodução no ritmo certo);",
+            "tipo de payload."
+          ]
+        },
+        {
+          tipo: "texto",
+          texto: "Com isso o receptor reconstrói o fluxo mesmo com jitter ou pacotes fora de ordem. O RTP puro não criptografa nem autentica usuários (isso exige o SRTP) e não controla sessões (isso é do RTSP)."
+        },
+        {
+          tipo: "topico",
+          titulo: "RTCP (RTP Control Protocol)",
+          texto: "Acompanha o RTP e envia relatórios periódicos de transmissão e recepção (Sender Reports e Receiver Reports) com estatísticas de perda de pacotes, jitter e atraso. Serve para monitorar a qualidade, ajustar parâmetros e sincronizar áudio e vídeo. Trafega sobre UDP e não retransmite pacotes nem armazena ou reproduz arquivos."
+        },
+        {
+          tipo: "topico",
+          titulo: "UDP (protocolo de transporte)",
+          lista: [
+            "Não estabelece conexão, não retransmite pacotes perdidos e não controla fluxo nem congestionamento.",
+            "Tem menos sobrecarga e menos latência.",
+            "É adequado a aplicações sensíveis a atraso, como videoconferência e VoIP: um pacote atrasado já perdeu a utilidade, e é melhor perder um trecho do que travar a conversa esperando retransmissão.",
+            "Não garante entrega nem ordem. Quem garante isso é o TCP.",
+            "Não tem semântica de pausa ou retomada: isso é comando de aplicação (RTSP)."
+          ]
+        }
+      ]
+    },
+    {
+      id: "qos_voip",
+      titulo: "5. QoS em VoIP",
+      blocos: [
+        {
+          tipo: "texto",
+          texto: "Problemas típicos: congestionamento, atraso e variação no tempo de chegada dos pacotes (jitter), causando falhas de áudio e interrupções."
+        },
+        {
+          tipo: "topico",
+          titulo: "Solução adequada",
+          texto: "Tratar a causa com mecanismos de QoS.",
+          lista: [
+            "Priorizar o tráfego de voz (ex.: marcação DSCP e filas de prioridade).",
+            "Monitorar a rede (perda, atraso, jitter, relatórios do RTCP).",
+            "Dimensionar a largura de banda conforme o número de chamadas simultâneas."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "O que não resolve",
+          lista: [
+            "Desativar monitoramento e não priorizar a voz: agrava o problema.",
+            "Trocar UDP por TCP: o TCP não elimina atrasos; retransmissões e controle de congestionamento aumentam latência e jitter.",
+            "Aumentar retransmissões: gera pacotes que chegam tarde demais e ainda aumenta o congestionamento."
+          ]
+        }
+      ]
+    },
+    {
+      id: "gerenciamento_redes",
+      titulo: "6. Gerenciamento de redes (FCAPS)",
+      blocos: [
+        {
+          tipo: "texto",
+          texto: "**Objetivo geral**: manter a rede operando de forma eficiente, segura e confiável, atendendo aos requisitos da organização. Não significa centralizar tudo em um servidor, nem substituir protocolos de comunicação, nem cuidar só de segurança."
+        },
+        {
+          tipo: "subtitulo",
+          texto: "Áreas de gerenciamento"
+        },
+        {
+          tipo: "topico",
+          titulo: "Gerenciamento de configuração",
+          texto: "Registra, controla e documenta equipamentos, conexões, versões de software e alterações feitas na infraestrutura. Mantém inventário e histórico de mudanças, o que ajuda em auditoria, reversão de alterações e resolução de problemas."
+        },
+        {
+          tipo: "topico",
+          titulo: "Gerenciamento de falhas",
+          texto: "Detecta, isola, corrige e registra falhas, e notifica a equipe responsável.",
+          lista: [
+            "**Reativo**: age depois que o problema ocorre (ex.: servidor deixou de responder, o sistema registra, ajuda a achar a causa e notifica).",
+            "**Proativo**: antecipa problemas acompanhando indicadores de funcionamento e identificando sinais antecipados, para intervir antes da interrupção."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Gerenciamento de desempenho",
+          texto: "Monitora indicadores como capacidade, volume de tráfego, vazão (throughput) e tempo de resposta para avaliar a eficiência e identificar gargalos (ex.: lentidão em períodos de matrícula)."
+        },
+        {
+          tipo: "topico",
+          titulo: "Gerenciamento de contabilização",
+          texto: "Controla e acompanha o uso dos recursos por usuário ou setor. Permite estabelecer limites, evitar que alguém monopolize recursos e fornece dados para planejar a expansão da infraestrutura (e para cobrança, quando aplicável)."
+        },
+        {
+          tipo: "topico",
+          titulo: "Gerenciamento de segurança",
+          texto: "Controle de acesso, autenticação e proteção contra ameaças."
+        }
+      ]
+    },
+    {
+      id: "snmp",
+      titulo: "7. SNMP (Simple Network Management Protocol)",
+      blocos: [
+        {
+          tipo: "texto",
+          texto: "Protocolo padrão para monitorar e gerenciar dispositivos de rede de diferentes fabricantes. Permite consultar informações, modificar parâmetros e receber notificações de eventos."
+        },
+        {
+          tipo: "topico",
+          titulo: "Arquitetura",
+          lista: [
+            "**Gerente**: a estação central de gerenciamento. Executa as operações: envia consultas, altera parâmetros e recebe notificações.",
+            "**Agente**: software no dispositivo monitorado (roteador, switch). Responde às consultas com os dados da MIB local.",
+            "**MIB (Management Information Base)**: base onde as informações gerenciáveis ficam organizadas.",
+            "Normalmente trafega sobre UDP, sem conexões TCP."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Operações",
+          lista: [
+            "**GetRequest**: o gerente lê o valor de uma variável específica do agente.",
+            "**SetRequest**: o gerente modifica o valor de uma variável (altera um parâmetro de configuração).",
+            "**GetNextRequest**: percorre a MIB variável a variável.",
+            "**GetBulkRequest**: recupera grandes blocos de dados de uma vez.",
+            "**Response**: resposta a uma requisição.",
+            "**Trap**: notificação enviada pelo agente, por iniciativa própria, quando detecta um evento relevante (ex.: uma porta do switch caiu). É assíncrona e evita depender só de consultas periódicas (polling).",
+            "**InformRequest**: notificação com confirmação.",
+            "**Report**: usado internamente no SNMPv3 para sinalizar erros de processamento."
+          ]
+        },
+        {
+          tipo: "texto",
+          texto: "Outros protocolos que não servem para isso: FTP (transferência de arquivos), HTTP (páginas web), RTP (áudio e vídeo em tempo real)."
+        }
+      ]
+    },
+    {
+      id: "linux_ubuntu",
+      titulo: "8. Linux e Ubuntu Server",
+      blocos: [
+        {
+          tipo: "topico",
+          titulo: "Máquinas virtuais",
+          texto: "Criam ambientes isolados para instalar, configurar e testar servidores (inclusive com snapshots para desfazer erros), reduzindo o risco de alterar o ambiente principal ou de produção. A VM consome memória, processamento e disco do hospedeiro, não elimina a necessidade de configurar o sistema e não garante acesso à Internet automaticamente: isso depende da configuração de rede (NAT, bridge, rede interna)."
+        },
+        {
+          tipo: "topico",
+          titulo: "Diretórios principais",
+          lista: [
+            "`/etc`: arquivos de configuração do sistema e dos serviços (ex.: `/etc/passwd`, `/etc/hostname`, `/etc/ssh/sshd_config`).",
+            "`/var`: dados variáveis, como logs (`/var/log`), filas e cache.",
+            "`/tmp`: arquivos temporários, que podem ser apagados a qualquer momento.",
+            "`/home`: diretórios pessoais dos usuários."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Comandos básicos",
+          lista: [
+            "`hostname`: mostra o nome da máquina.",
+            "`ifconfig`: mostra interfaces de rede e endereços IP (no Ubuntu Server exige o pacote `net-tools`; o equivalente moderno é `ip addr`).",
+            "`ping`: testa a conectividade com outro equipamento ou endereço.",
+            "`mkdir`: cria diretório.",
+            "`cd`: entra em um diretório.",
+            "`pwd`: mostra o diretório atual.",
+            "`ls`: lista arquivos e subdiretórios.",
+            "`cat`: exibe o conteúdo de um arquivo de texto.",
+            "`cp`: copia arquivos.",
+            "`mv`: move ou renomeia arquivos (renomear é mover para um novo nome).",
+            "`rm`: remove arquivos. `rmdir`: remove diretórios vazios.",
+            "`chmod`: altera permissões de leitura (r), escrita (w) e execução (x) para dono, grupo e outros. Ex.: `chmod +x script.sh` libera a execução de um script.",
+            "`chdir` (equivalente ao `cd`): muda o diretório atual, não permissões.",
+            "`head`: mostra as primeiras linhas de um arquivo.",
+            "`tail`: mostra as últimas linhas (por padrão, 10). Ideal para logs, pois os registros mais recentes ficam no fim. Com `tail -f` acompanha novas linhas em tempo real.",
+            "`cut`: extrai colunas ou campos de cada linha.",
+            "`sort`: ordena linhas.",
+            "`grep`: busca padrões de texto.",
+            "`find`: localiza arquivos.",
+            "`nano`: editor de texto no terminal.",
+            "`date`: mostra data e hora.",
+            "`shutdown` e `reboot`: desligam e reiniciam o sistema."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Sessões de terminal: screen",
+          texto: "Cria sessões independentes que continuam rodando mesmo se a conexão SSH cair. Desconectar: `Ctrl+A` seguido de `D`. Listar sessões: `screen -ls`. Retomar: `screen -r`. O `tmux` faz algo equivalente."
+        },
+        {
+          tipo: "topico",
+          titulo: "Gerenciador de pacotes APT",
+          lista: [
+            "`sudo apt-get update`: atualiza a lista de pacotes disponíveis nos repositórios configurados. Não instala nem atualiza os programas em si.",
+            "`apt-get upgrade`: atualiza os pacotes instalados.",
+            "`apt-get install`: instala pacotes.",
+            "`apt-get remove`: desinstala um pacote.",
+            "`apt-get autoremove`: remove dependências que não são mais necessárias.",
+            "`apt-get clean`: apaga do cache os arquivos `.deb` baixados."
+          ]
+        }
+      ]
+    },
+    {
+      id: "triade_cia",
+      titulo: "9. Segurança da informação: tríade CIA",
+      blocos: [
+        {
+          tipo: "lista",
+          itens: [
+            "**Confidencialidade**: a informação só é acessada por quem está autorizado. É comprometida quando dados são vistos ou divulgados a terceiros.",
+            "**Integridade**: a informação permanece precisa e confiável, sem modificação não autorizada. Exemplo: um invasor altera uma transferência de R$ 100 para R$ 1.000.",
+            "**Disponibilidade**: a informação e os serviços estão acessíveis quando necessários. É comprometida quando o sistema deixa de atender."
+          ]
+        },
+        {
+          tipo: "texto",
+          texto: "**Autenticidade** não faz parte da tríade CIA (é um princípio relacionado, ligado à comprovação de autoria e identidade)."
+        }
+      ]
+    },
+    {
+      id: "criptografia_hash_assinatura",
+      titulo: "10. Criptografia, hash e assinatura digital",
+      blocos: [
+        {
+          tipo: "topico",
+          titulo: "Criptografia simétrica",
+          texto: "Usa uma única chave secreta, compartilhada entre os participantes. A mesma chave cifra e decifra (ex.: AES). O ponto crítico é proteger e distribuir a chave com segurança, pois quem a obtiver lê tudo."
+        },
+        {
+          tipo: "topico",
+          titulo: "Criptografia assimétrica",
+          texto: "Cada participante tem um par de chaves matematicamente relacionadas: pública e privada (ex.: RSA, ECC).",
+          lista: [
+            "Para confidencialidade: quem envia cifra com a chave pública do destinatário; só o destinatário, com a chave privada correspondente, decifra. Mesmo que a mensagem seja interceptada e a chave pública seja conhecida, o conteúdo não é lido.",
+            "A chave privada nunca deve ser compartilhada.",
+            "Cifrar com a chave privada e decifrar com a pública é o esquema da assinatura digital: dá autenticidade e integridade, mas não confidencialidade, porque a chave pública é conhecida por todos."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Função hash (resumo criptográfico)",
+          lista: [
+            "É unidirecional (irreversível): não é possível recuperar o conteúdo original a partir do resumo.",
+            "Não usa chave secreta compartilhada para \"descriptografar\" nada.",
+            "**Efeito avalanche**: uma alteração mínima na entrada (um bit ou caractere) muda drasticamente o hash. Isso permite detectar qualquer modificação no arquivo e é a base da verificação de integridade."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Assinatura digital",
+          texto: "Processo: calcula-se o hash do documento e usa-se a chave privada do responsável para gerar a assinatura. Os destinatários verificam a validade com a chave pública correspondente."
+        },
+        {
+          tipo: "topico",
+          titulo: "A assinatura digital garante",
+          lista: [
+            "**Autenticidade**: só quem tem a chave privada poderia assinar.",
+            "**Integridade**: qualquer alteração muda o hash e a verificação falha.",
+            "**Não repúdio**: o signatário não pode negar a autoria."
+          ]
+        },
+        {
+          tipo: "texto",
+          texto: "Não garante confidencialidade (o documento não é cifrado), nem disponibilidade, e não tem relação com compressão."
+        }
+      ]
+    },
+    {
+      id: "autenticacao_vpn_ataques",
+      titulo: "11. Autenticação, VPN e ataques",
+      blocos: [
+        {
+          tipo: "topico",
+          titulo: "Autenticação multifator (MFA)",
+          texto: "Combina fatores de categorias diferentes:",
+          lista: [
+            "algo que o usuário sabe (senha);",
+            "algo que o usuário possui (smartphone com aplicativo gerador de código);",
+            "algo que o usuário é (biometria)."
+          ]
+        },
+        {
+          tipo: "texto",
+          texto: "Se a senha vazar, o invasor ainda precisa do segundo fator. O MFA complementa a senha (não a substitui), e não impede qualquer invasão: vulnerabilidades do sistema continuam podendo ser exploradas."
+        },
+        {
+          tipo: "topico",
+          titulo: "VPN (Virtual Private Network)",
+          texto: "Cria um túnel seguro sobre uma rede pública como a Internet. Encapsula os pacotes, criptografa o conteúdo e autentica os pontos envolvidos. Ideal para acesso remoto de funcionários aos recursos internos (exemplos: IPsec, OpenVPN, WireGuard).",
+          lista: [
+            "**Firewall**: filtra tráfego por regras, mas não cria túnel nem criptografa a comunicação.",
+            "**Telnet**: trafega dados, inclusive senhas, em texto claro. O protocolo seguro para sessões remotas é o SSH.",
+            "**DNS**: resolve nomes em endereços IP e não foi projetado para criptografar a comunicação."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "Tipos de ataque",
+          lista: [
+            "**Phishing**: técnica de engenharia social. Mensagens fraudulentas levam a vítima a uma página falsa, parecida com o portal institucional, para capturar credenciais ou outras informações confidenciais.",
+            "**Ataque de repetição (replay)**: captura e retransmissão de mensagens legítimas.",
+            "**Negação de serviço (DoS)**: sobrecarrega um servidor com requisições excessivas, atingindo a disponibilidade.",
+            "**Força bruta**: realiza muitas tentativas de combinação de senhas."
+          ]
+        }
+      ]
+    },
+    {
+      id: "pontos_confundir",
+      titulo: "12. Pontos que costumam confundir",
+      blocos: [
+        {
+          tipo: "lista",
+          itens: [
+            "RTSP controla a sessão (play, pause); RTP transporta os dados; RTCP monitora a qualidade.",
+            "Streaming ao vivo (conteúdo gerado na hora) é diferente de streaming armazenado (conteúdo já gravado) e de comunicação interativa (todos enviam e recebem).",
+            "Compressão temporal usa semelhança entre quadros; compressão espacial usa redundância dentro do quadro.",
+            "Vulnerabilidade é a fraqueza; ameaça é o agente ou evento; incidente é o evento consumado.",
+            "Gerenciamento de falhas reativo age depois da falha; proativo age antes.",
+            "Gerenciamento de configuração documenta mudanças; contabilização mede e limita o uso; desempenho mede eficiência e gargalos.",
+            "No SNMP, o Trap parte do agente; Get e Set partem do gerente.",
+            "`apt-get update` atualiza a lista de pacotes; `apt-get upgrade` atualiza os programas.",
+            "`head` mostra o começo; `tail` mostra o fim.",
+            "Hash é irreversível; criptografia (simétrica ou assimétrica) é reversível com a chave certa.",
+            "Para confidencialidade, cifra-se com a chave pública do destinatário; para assinatura, usa-se a chave privada do signatário."
+          ]
+        }
+      ]
+    },
+    {
+      id: "anexo_seguranca",
+      titulo: "Anexo A. Segurança de redes",
+      blocos: [
+        {
+          tipo: "texto",
+          texto: "Os acréscimos do anexo vêm do material das aulas e complementam as seções 1 a 12 acima, que permanecem sem alteração. Entre parênteses, a seção complementada."
+        },
+        {
+          tipo: "topico",
+          titulo: "A.1 Principais vulnerabilidades em uma rede (seção 1)",
+          lista: [
+            "**Falta de criptografia**: dados transmitidos em texto aberto.",
+            "**Configurações padrão**: uso de configurações e senhas padrão de fábrica.",
+            "**Senhas fracas**: ausência de senhas fortes e de política de autenticação.",
+            "**Ausência de firewalls e de controle de acesso**: rede exposta.",
+            "**Software desatualizado**: versões antigas com falhas conhecidas."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "A.2 Vulnerabilidade, ameaça e ataque (seção 1)",
+          lista: [
+            "**Ataque**: ato de exploração de uma vulnerabilidade, em que a ameaça se materializa.",
+            "Exemplo completo: o software desatualizado é a vulnerabilidade; o vírus conhecido que se aproveita da falta de atualizações é a ameaça; o vírus infectar o sistema explorando a falha é o ataque."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "A.3 Tipos de hackers",
+          lista: [
+            "**White Hat (chapéu branco)**: usa suas habilidades para proteger sistemas e encontrar falhas com permissão dos proprietários (\"hacker ético\").",
+            "**Black Hat (chapéu preto)**: atua de forma ilegal ou maliciosa, explorando vulnerabilidades para roubar dados, causar prejuízo ou obter acesso não autorizado.",
+            "**Grey Hat (chapéu cinza)**: opera entre os limites legais e ilegais; muitas vezes explora sistemas sem permissão, mas sem intenção maliciosa (por exemplo, identifica falhas e as notifica aos proprietários).",
+            "**Outros**: hacktivistas (motivados por causas políticas), script kiddies (amadores sem conhecimento profundo) e hackers de Estado (espionagem cibernética)."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "A.4 Outros ataques (seção 11)",
+          lista: [
+            "**Malware**: programa ou código criado para danificar, roubar dados ou causar instabilidade. Inclui vírus, worms, cavalos de Troia, spyware e ransomware. Costuma se espalhar por e-mails, sites infectados ou downloads.",
+            "**Ransomware**: tipo de malware que criptografa os dados da vítima e exige resgate financeiro para liberar o acesso.",
+            "**Engenharia social**: o atacante manipula pessoas para obter informações sensíveis ou levá-las a executar ações, explorando a confiança. Pode ocorrer por telefone, e-mail falso ou presencialmente. O phishing é uma técnica de engenharia social em que o atacante se passa por entidade confiável.",
+            "**DDoS (Distributed Denial of Service)**: negação de serviço em que o atacante sobrecarrega servidor, sistema ou rede com grande volume de tráfego, tornando-o indisponível para usuários legítimos. É o termo usado nas aulas.",
+            "**Força bruta**: tenta inúmeras combinações de senha até acertar. Pode ser automatizado e é particularmente eficaz contra senhas fracas.",
+            "**SQL Injection**: o atacante insere código SQL malicioso em um campo de entrada para obter, alterar ou excluir dados do banco. É comum em sites sem validação adequada das entradas.",
+            "**Man-in-the-Middle**: o atacante intercepta, e possivelmente altera, a comunicação entre duas partes sem que elas saibam, para roubar dados como logins e informações bancárias."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "A.5 Barreiras e medidas de segurança",
+          lista: [
+            "**Segurança física**: controle de acesso a locais, segurança de hardware, biometria, câmeras e alarmes.",
+            "**Segurança lógica**: criptografia, firewalls, antivírus, IDS/IPS (detecção e prevenção de intrusões) e autenticação multifator.",
+            "**Controles de acesso**: políticas de acesso, permissões e privilégios, gerenciamento de senhas.",
+            "**Backups e recuperação de desastres**: backups regulares e planos de recuperação.",
+            "**Monitoramento e auditoria**: monitoramento de rede, registros de log e auditorias periódicas.",
+            "**Políticas e treinamento**: política de segurança, conscientização e treinamento dos colaboradores."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "A.6 Métodos de autenticação (seção 11)",
+          lista: [
+            "**Senha**: baseada em algo que o usuário sabe. É fácil de implementar, mas vulnerável a força bruta, phishing e vazamento. Boas práticas: senhas fortes (letras, números e símbolos), troca periódica e não reutilizar senhas.",
+            "**Token**: baseado em algo que o usuário possui. Pode ser de hardware (dispositivo que gera códigos temporários) ou de software (aplicativo no celular, como Google Authenticator e Authy). É mais seguro que senha simples, mas pode ser perdido, danificado ou roubado.",
+            "**Biometria**: baseada em algo que o usuário é (digital, rosto, íris, voz). É difícil de falsificar e dispensa memorização, mas tem custo elevado, risco à privacidade e os dados biométricos não podem ser trocados se comprometidos.",
+            "**MFA**: combina dois ou mais fatores (conhecimento, posse, inerência). Reduz muito o risco de acesso não autorizado, mas é mais complexo e exige hardware ou software adicional.",
+            "**SSO (logon único)**: permite acessar vários aplicativos com um único login."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "A.7 Firewalls (seção 11)",
+          lista: [
+            "Barreira entre uma rede confiável (interna) e uma não confiável (externa, como a Internet). Controla o tráfego de entrada e saída com base em regras predefinidas.",
+            "Analisa os cabeçalhos dos pacotes (IP, porta de origem e destino, protocolo), verifica se atendem às regras e decide permitir, bloquear ou redirecionar.",
+            "Funções: filtragem de pacotes, controle de acesso (quais serviços ou portas ficam disponíveis) e proteção contra ameaças (como varreduras de porta).",
+            "**Firewall de software**: instalado em cada computador ou servidor, protege o dispositivo individual, custo baixo ou gratuito, exige atualização em cada máquina e pode afetar o desempenho (ex.: Windows Defender Firewall; iptables, firewalld e UFW no Linux).",
+            "**Firewall de hardware**: equipamento dedicado, protege toda a rede, manutenção centralizada, maior custo e alto desempenho (ex.: Cisco ASA, Fortinet FortiGate, Sophos XG, Palo Alto, WatchGuard Firebox)."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "A.8 VPN (seção 11)",
+          lista: [
+            "Garante **confidencialidade** (dados criptografados), **integridade** (conteúdo não alterado no envio) e **autenticidade** (identidade das partes confirmada, evitando falsificação e impersonação).",
+            "**Encapsulamento**: o dado original é preparado, o protocolo VPN o encapsula em um novo pacote com cabeçalhos adicionais, o pacote é criptografado e enviado pela Internet; no destino é descriptografado e desencapsulado."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "A.9 Protocolos seguros (seção 11)",
+          lista: [
+            "**SSL/TLS**: segurança em comunicações web (HTTPS). Atua na camada de transporte (camada 4 do modelo OSI), cria um canal seguro entre navegador e servidor e usa certificados digitais (X.509) para autenticar o site. Garante confidencialidade, autenticidade e integridade. O TLS é o sucessor do SSL.",
+            "**IPSec**: protege a comunicação na camada de rede (camada 3), diretamente nos pacotes IP. Muito usado em VPNs corporativas. Faz autenticação, criptografia e verificação de integridade. Modo transporte: protege só o conteúdo do pacote (entre hosts). Modo túnel: encapsula o pacote inteiro (VPNs site-to-site).",
+            "**SSH**: acesso remoto criptografado a servidores e dispositivos. Atua na camada de aplicação (camada 7), usa chaves assimétricas e, após a autenticação, criptografa toda a comunicação. Permite acesso remoto a terminais, transferência segura de arquivos (SCP, SFTP) e execução remota de comandos. Substitui o Telnet, que trafega em texto simples."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "A.10 Criptografia (seção 10)",
+          lista: [
+            "**Entrega da chave simétrica**: pode ser feita fisicamente (canal seguro) ou por canal criptografado (ex.: VPN). Em sistemas modernos, o emissor cifra a chave simétrica com a chave pública do destinatário, que a decifra com sua chave privada.",
+            "**Simétrica de fluxo (stream cipher)**: cifra bit a bit ou byte a byte, gerando uma sequência pseudoaleatória (keystream) combinada com os dados, geralmente por XOR. É rápida e adequada a transmissões contínuas. Exemplo: RC4 (hoje considerado inseguro).",
+            "**Simétrica de bloco**: divide os dados em blocos fixos, processados como unidade (DES, 3DES e AES).",
+            "**DES**: blocos de 64 bits e chave de 56 bits (64 com 8 de paridade), 16 rodadas de substituição e permutação, baseado na rede de Feistel. Hoje é inseguro, pois a chave pequena permite quebra por força bruta. Permutação é reorganizar a ordem dos bits conforme uma tabela predefinida. Etapas da rede de Feistel: divide o bloco em L0 e R0 de 32 bits; aplica a função F sobre R com uma chave e combina o resultado com L por XOR; troca as metades; repete 16 vezes com subchaves diferentes; junta L e R, obtendo o texto cifrado.",
+            "**3DES (TDEA)**: aplica o DES três vezes com três chaves (cifra com a primeira, decifra com a segunda, cifra com a terceira). É mais seguro que o DES, porém mais lento.",
+            "**AES**: substituto moderno do DES. Blocos de 128 bits e chaves de 128, 192 ou 256 bits, com 10, 12 ou 14 rodadas. É rápido e seguro, usado em Wi-Fi, VPNs e criptografia de discos.",
+            "**RSA**: baseado na dificuldade de fatorar números primos grandes. Geração de chaves: escolhem-se primos grandes `p` e `q`; `n = p × q`; `φ(n) = (p-1)(q-1)`; escolhe-se `e` com `1 < e < φ(n)`, coprimo de `φ(n)`; calcula-se `d` tal que `(d × e) mod φ(n) = 1`. Chave pública: `(e, n)`. Chave privada: `(d, n)`. Cifrar: `C = M^e mod n`. Decifrar: `M = C^d mod n`. Muito usado em HTTPS, e-mails e VPNs. Outros algoritmos assimétricos: ECC e DSA.",
+            "**Hash**: o mesmo dado sempre gera o mesmo resumo; é rápido de calcular, irreversível e, pelo efeito avalanche, muda muito com pequenas alterações. Colisão é quando duas entradas diferentes geram o mesmo hash, o que deve ser extremamente difícil. Exemplos: SHA-2 e SHA-3.",
+            "**Assinatura digital, passo a passo**: o remetente calcula o hash da mensagem (ex.: SHA-256); cifra o hash com sua chave privada, gerando a assinatura; envia a mensagem e a assinatura; o destinatário calcula o hash da mensagem recebida, decifra a assinatura com a chave pública do remetente e compara os dois hashes. Se coincidirem, a mensagem é autêntica e íntegra; se não, foi alterada ou a assinatura é falsa.",
+            "**Aplicações práticas**: proteção de redes Wi-Fi (WPA2, WPA3), conexões web (SSL/TLS) e discos e arquivos (BitLocker, VeraCrypt)."
+          ]
+        }
+      ]
+    },
+    {
+      id: "anexo_multimidia",
+      titulo: "Anexo B. Serviços multimídia",
+      blocos: [
+        {
+          tipo: "topico",
+          titulo: "B.1 Exemplos das categorias (seção 2)",
+          lista: [
+            "**Armazenado**: Netflix, Spotify e vídeos do YouTube já publicados.",
+            "**Ao vivo**: transmissões esportivas ao vivo e lives.",
+            "**Interativo**: videoconferências, chamadas de vídeo e aulas síncronas."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "B.2 Formatos e codecs (seção 3)",
+          lista: [
+            "**MP4 (MPEG-4 Part 14)**: formato de vídeo mais popular da Internet.",
+            "**MP3 (MPEG-1 Audio Layer III)**: formato de áudio universal.",
+            "**AVC / H.264 (MPEG-4 Part 10)**: codec de vídeo mais usado; TV digital, videochamadas e streaming.",
+            "**HEVC / H.265 (MPEG-H Part 2)**: sucessor do H.264, usado em vídeos 4K e 8K, reduzindo o tamanho dos arquivos pela metade sem perder qualidade."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "B.3 Quatro métodos de download de conteúdo armazenado (seção 4)",
+          lista: [
+            "1. **Servidor Web**: o arquivo é baixado por HTTP/HTTPS (requisição GET) e só é reproduzido após o download completo. Não há streaming contínuo.",
+            "2. **Servidor Web com metafile**: o servidor guarda o arquivo de mídia e um metafile com informações sobre ele. O navegador pede o metafile, repassa-o ao media player, e este baixa o arquivo diretamente do servidor Web.",
+            "3. **Media server**: o metafile traz a URL do servidor de mídia, e o player baixa o arquivo dele, por qualquer protocolo que use UDP. O UDP não retransmite segmentos perdidos, o que reduz atrasos, embora possa haver perda de dados. O TCP também pode ser usado em streaming; o UDP é alternativa quando a baixa latência é prioridade.",
+            "4. **Media server e RTSP**: o player envia `SETUP` para estabelecer a conexão, depois `PLAY` para iniciar a reprodução; o áudio e o vídeo são baixados por outro protocolo que suporte UDP; a conexão é encerrada com `TEARDOWN`. O RTSP usa um canal de controle separado do fluxo de dados (out-of-band). Por si só, não garante maior velocidade nem elimina perdas de pacotes."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "B.3.1 Comandos RTSP",
+          lista: [
+            "`PLAY` inicia ou retoma a reprodução.",
+            "`PAUSE` pausa.",
+            "`TEARDOWN` encerra a sessão."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "B.4 Streaming armazenado × tempo real (seção 2)",
+          lista: [
+            "**Armazenado**: conteúdo já gravado, reprodução sob demanda, pode usar unicast e dados podem ficar em buffer antes e durante a reprodução.",
+            "**Tempo real**: conteúdo transmitido enquanto é produzido, reprodução próxima da captura, pode usar unicast ou multicast, e atrasos e variações na entrega prejudicam a experiência.",
+            "**Unicast**: comunicação de um emissor para um receptor específico. **Multicast**: um fluxo distribuído a um grupo de receptores interessados, com replicação dos pacotes onde os caminhos se dividem. Depende de suporte na infraestrutura; muitas plataformas comerciais usam várias transmissões unicast."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "B.5 Características da comunicação multimídia em tempo real (seção 4)",
+          lista: [
+            "**Relação temporal entre os pacotes**: preservar os intervalos de tempo entre os dados para reproduzir no ritmo certo. Se todos os pacotes sofrem o mesmo atraso, os intervalos originais são mantidos. Se os atrasos variam, ocorre jitter (variação do atraso de chegada) e o receptor pode ficar sem dados.",
+            "**Timestamp**: indica a referência temporal dos dados no fluxo e ajuda a reconstruir o ritmo, mas não elimina sozinho o jitter.",
+            "**Buffer de reprodução**: memória que armazena temporariamente os dados antes de reproduzi-los, compensando variações no tempo de chegada. A reprodução espera acumular dados suficientes e continua enquanto novos pacotes chegam.",
+            "**Numeração de sequência**: identifica a posição de cada pacote, permitindo verificar a ordem e detectar lacunas. O timestamp informa a referência temporal; o número de sequência ajuda a identificar perdas e a ordenar.",
+            "**Multicasting**: ver B.4.",
+            "**Tradução ou transcodificação**: adaptação do fluxo às condições do receptor ou da rede, alterando resolução, taxa de bits, codec ou outros parâmetros. Exemplo: um vídeo a 5 Mbps pode ser convertido em versão de menor taxa para uma conexão que suporta menos de 1 Mbps.",
+            "**Mixagem** e **suporte dos protocolos da camada de transporte** completam a lista de oito características apresentada na aula."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "B.6 Protocolos de transporte (seção 4)",
+          lista: [
+            "**TCP**: garante entrega ordenada, retransmitindo segmentos perdidos. É útil para confiabilidade, mas as retransmissões podem aumentar o atraso.",
+            "**UDP**: menor sobrecarga e sem retransmissão automática; adequado a aplicações que priorizam entrega no momento certo, mesmo com perda de alguns pacotes.",
+            "**RTP**: acrescenta informações temporais, numeração de sequência e identificação do fluxo; normalmente usado sobre UDP em aplicações multimídia interativas."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "B.7 Mensagens do RTCP (seção 4)",
+          lista: [
+            "**Sender Report (SR, tipo 200)**: estatísticas periódicas sobre a transmissão e a recepção de pacotes RTP.",
+            "**Receiver Report (RR, tipo 201)**: qualidade da rede e desempenho da recepção.",
+            "**Source Description (SDES, tipo 202)**: informações sobre a fonte, como nome e contato.",
+            "**BYE (tipo 203)**: informa que uma fonte está deixando a sessão.",
+            "**APP (tipo 204)**: mensagens específicas de uma aplicação."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "B.8 VoIP (seção 5)",
+          lista: [
+            "**Definição**: Voz sobre IP permite chamadas de voz por redes IP (Internet ou redes locais), em vez de depender só da rede telefônica tradicional. A telefonia convencional pode usar comutação de circuitos; o VoIP transmite a voz digitalizada em pacotes.",
+            "**Características**: digitalização e codificação da voz, transmissão em pacotes, possibilidade de integração com vídeo e outros serviços, e uso de protocolos específicos para estabelecer, controlar e encerrar chamadas.",
+            "**Vantagens**: redução de custos (principalmente em longas distâncias), flexibilidade (chamar de qualquer lugar com Internet) e recursos avançados (correio de voz, conferência, gravação de chamadas).",
+            "**Exemplos de aplicativos**: WhatsApp, Microsoft Teams, Google Meet, Telegram, Facebook Messenger, Discord (o Skype está em desuso).",
+            "**Fatores de QoS**: latência (tempo que os pacotes levam para chegar), jitter (variação do tempo de chegada, causa falhas e distorções), perda de pacotes (trechos de áudio ausentes) e congestionamento (muitos dispositivos disputando os recursos). Técnicas de QoS reduzem os problemas, mas não eliminam os que ocorrem fora da rede administrada.",
+            "**Ameaças de segurança**: interceptação de chamadas (se o tráfego não estiver criptografado), fraudes telefônicas (uso indevido de contas e credenciais), roubo de credenciais (senhas fracas ou comprometidas) e falsificação de identidade (spoofing).",
+            "**Mitigação**: criptografia como TLS, autenticação forte, políticas de senhas seguras, atualização dos sistemas, controle de acesso, monitoramento de atividades suspeitas e configuração correta de equipamentos e servidores VoIP.",
+            "**Servidores VoIP locais**: executam telefonia IP dentro de uma empresa, escola ou laboratório, permitindo chamadas entre ramais pela LAN. Exemplos: Asterisk e FreePBX. A comunicação interna pode continuar durante uma queda da Internet, desde que a rede local funcione."
+          ]
+        }
+      ]
+    },
+    {
+      id: "anexo_gerenciamento",
+      titulo: "Anexo C. Gerenciamento de redes",
+      blocos: [
+        {
+          tipo: "topico",
+          titulo: "C.1 Definição e áreas (seção 6)",
+          lista: [
+            "Gerenciamento de redes é a tarefa de testar, monitorar, configurar e resolver problemas dos componentes de rede para atender a requisitos definidos pela organização, incluindo operação regular e eficiente e qualidade de serviço predefinida. Usa hardware, software e pessoas (Forouzan e Mosharraf, 2013).",
+            "A ISO define cinco áreas: configuração, falhas, desempenho, segurança e contabilização."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "C.2 Gerenciamento de configuração (seção 6)",
+          lista: [
+            "Trata do estado de cada entidade e de seu relacionamento com as outras.",
+            "Configuração inicial e reconfiguração (modificar estrutura, topologia, parâmetros ou configurações para atender a novas necessidades, corrigir problemas ou melhorar o desempenho).",
+            "Reconfiguração de hardware (manual), de software (pode ser automatizada) e de conta de usuário (adicionar e excluir usuários e configurar permissões, individualmente ou por grupo).",
+            "**Documentação de hardware**: mapas (cada equipamento e sua conexão; relações lógicas entre sub-redes e localização física) e especificações (tipo, número de série, fornecedor, data de compra e garantia).",
+            "**Documentação de software**: tipo, versão, data de instalação e contrato de licença.",
+            "**Documentação de conta de usuário**: arquivos atualizados e protegidos."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "C.3 Gerenciamento de desempenho (seção 6)",
+          lista: [
+            "**Capacidade**: quantidade máxima de dados que a rede transmite de forma eficiente em um período.",
+            "**Tráfego**: transferência de pacotes. O interno é medido dentro da rede; o externo, na troca com entidades de fora.",
+            "**Vazão**: taxa efetiva de transferência de dados.",
+            "**Tempo de resposta**: tempo entre o usuário requisitar um serviço e o serviço ser concedido."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "C.4 Gerenciamento de segurança (seção 6)",
+          lista: [
+            "Controla o acesso à rede com base em uma política predefinida.",
+            "Seis pilares: **confidencialidade** (informações só acessíveis a autorizados), **integridade** (dados precisos e confiáveis, sem modificação não autorizada ou acidental), **disponibilidade** (acesso quando necessário, por autorizados), **autenticidade** (informações e partes envolvidas são legítimas), **conformidade** (cumprimento da política de segurança da empresa e dos padrões do setor) e **não repúdio ou irretratabilidade** (uma ação não pode ser negada depois)."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "C.5 Gerenciamento de contabilização (seção 6)",
+          lista: [
+            "Controla o acesso dos usuários aos recursos da rede por meio de tarifas.",
+            "Impede que usuários monopolizem os recursos limitados e que usem o sistema de forma ineficiente.",
+            "Permite planejamento de curto e longo prazo com base na demanda de uso."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "C.6 SNMP (seção 7)",
+          lista: [
+            "Estrutura para gerenciar dispositivos de uma internet, na camada de aplicação da pilha TCP/IP.",
+            "**Versões**: SNMPv1 (padrão inicial, com limitações), SNMPv2 (melhorias e novas funcionalidades) e SNMPv3 (segurança, autenticação e privacidade).",
+            "Algumas poucas estações gerentes controlam um conjunto de agentes. Segundo a aula, o gerente é um host que executa o programa-servidor SNMP, e o agente é uma estação gerenciada (roteador ou estação) que executa o programa-cliente SNMP.",
+            "**Como funciona**: o gerente inspeciona um agente por meio de solicitação de informações; força o agente a executar uma tarefa reinicializando valores na base de dados dele; e o agente contribui com alertas, avisando o gerente de situações incomuns.",
+            "O SNMPv3 define oito PDUs: `GetRequest`, `GetNextRequest`, `GetBulkRequest`, `SetRequest`, `Response`, `Trap`, `InformRequest` e `Report`.",
+            "`GetRequest`, `GetNextRequest`, `GetBulkRequest` e `SetRequest` vão do gerente ao agente; `Response` e `Trap` vão do agente ao gerente; `InformRequest` e `Report` envolvem outro gerente.",
+            "`GetNextRequest` solicita o próximo valor na MIB, permitindo percorrer os dados item por item.",
+            "`InformRequest`: notificação com confirmação entre gerentes (ex.: um gerente regional informa o central sobre uma falha e recebe confirmação).",
+            "`Report`: relata erros ou problemas internos do protocolo SNMPv3.",
+            "**Exemplos**: `GetRequest` pede o uso atual da CPU de um roteador; `SetRequest` muda o IP de uma interface; `Trap` é enviado por um switch quando uma porta cai ou um link falha.",
+            "**Erros SNMP**: 0 `noError` (nenhum erro), 1 `tooBig` (resposta grande demais para uma só mensagem), 2 `noSuchName` (variável não existe), 3 `badValue` (valor a armazenar é inválido), 4 `readOnly` (valor não pode ser modificado), 5 `genErr` (outros erros)."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "C.7 Componentes de gerenciamento: SNMP, SMI e MIB (seção 7)",
+          lista: [
+            "**SNMP**: define o formato do pacote trocado entre gerente e agente e interpreta o resultado, criando estatísticas (muitas vezes com ajuda de outro software de gerenciamento).",
+            "**SMI (Structure of Management Information)**: define as regras gerais para nomear objetos, definir seus tipos (inclusive faixa de valores e comprimento) e codificar objetos e valores. Define três atributos de um objeto: nome, tipo de dados e método de codificação.",
+            "**MIB (Management Information Base)**: coleção de objetos nomeados, seus tipos e os relacionamentos entre eles em uma entidade gerenciada. Fica no agente e é consultada pelo gerente. Cada agente tem sua própria MIB-2.",
+            "**Exemplo da aula**: para saber quantos datagramas UDP o agente recebeu, a MIB encontra o objeto (`udpInDatagrama`), a SMI codifica o nome do objeto e o SNMP cria a mensagem `GetRequest` e encapsula a mensagem codificada.",
+            "**OID (Object Identifier)**: identificador único de cada objeto gerenciado, hierárquico, em estrutura de árvore com raiz sem nome. O SNMP usa a representação inteiro-ponto; as pessoas usam nomes-ponto. Exemplo: `iso.org.dod.internet.mgmt.mib-2` corresponde a `1.3.6.1.2.1`.",
+            "**Tipos de dados**: definidos pela ASN.1 (Abstract Syntax Notation One), em duas categorias: simples (`INTEGER`, `OCTET STRING`, `IPAddress`, `Counter32`, `Gauge32`, `TimeTicks` etc.) e estruturados (sequência e sequência de). `Counter32` volta a zero ao atingir o máximo; `Gauge32` permanece no valor máximo até ser reiniciado.",
+            "**Codificação**: BER (Basic Encoding Rules), em que cada dado é codificado como uma tripla rótulo, comprimento e valor (TLV). O rótulo tem 1 byte e define o tipo de dado.",
+            "**Grupos da MIB-2**: `sys` (informações gerais do nó), `if` (interfaces), `at` (tradução de endereços, tabela ARP), `ip`, `icmp`, `tcp`, `udp`, `egp`, `trans` (reservado para uso futuro) e `snmp`."
+          ]
+        },
+        {
+          tipo: "topico",
+          titulo: "C.8 Ferramentas de monitoramento (seção 7)",
+          lista: [
+            "Zabbix, Nagios e Cacti."
+          ]
+        }
+      ]
+    }
+  ]
+}],
+
 
   extra: {
   mapasMentais: [

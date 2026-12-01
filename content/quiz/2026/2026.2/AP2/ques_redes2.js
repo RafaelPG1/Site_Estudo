@@ -1511,4 +1511,766 @@ enade: [
 
 ],
 
+revisao: [// aula: Revisão da Luzia
+
+// 1 - Ativos organizacionais
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma instituição de ensino mantém uma infraestrutura de rede composta por servidores, computadores, roteadores, switches e sistemas acadêmicos. Durante uma auditoria, a equipe de TI identificou a necessidade de estabelecer medidas para proteger esses recursos contra acessos não autorizados, alterações indevidas e interrupções dos serviços.",
+  question: "Considerando os fundamentos da segurança de redes, o conjunto de recursos mencionado deve ser tratado como:",
+  code: ``,
+  options: [
+    "Vulnerabilidades de rede, pois todos os equipamentos conectados representam pontos de exploração para possíveis invasores.",
+    "Controles de segurança, pois os equipamentos utilizados na infraestrutura são responsáveis por impedir automaticamente todos os ataques.",
+    "Ameaças digitais, pois os dispositivos são responsáveis por gerar situações que comprometem a integridade das informações.",
+    "Ativos organizacionais, pois representam recursos de valor para a instituição e precisam ser protegidos contra ameaças."
+  ],
+  answer: 3,
+  feedback: "Servidores, computadores, roteadores, switches e sistemas são recursos de valor para a instituição, ou seja, ativos. A segurança de redes começa identificando o que precisa ser protegido (ativo) para depois pensar nas ameaças (acesso não autorizado, alteração, interrupção). Equipamento não é vulnerabilidade, nem ameaça, nem controle: vulnerabilidade é a fraqueza, ameaça é o que pode explorá-la e controle é a medida de proteção.",
+  chips: [],
+  revisao: []
+},
+
+// 2 - Streaming de conteúdo armazenado
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma plataforma de entretenimento disponibiliza filmes previamente armazenados em seus servidores. Ao selecionar um título, o usuário consegue iniciar a reprodução imediatamente, enquanto os demais dados continuam sendo recebidos pela rede.",
+  question: "Considerando as categorias de serviços multimídia, essa aplicação caracteriza:",
+  code: ``,
+  options: [
+    "Streaming ao vivo, no qual o conteúdo é produzido e transmitido simultaneamente à sua recepção.",
+    "Comunicação multimídia interativa, na qual os participantes enviam e recebem áudio e vídeo simultaneamente.",
+    "Streaming de conteúdo armazenado, no qual o usuário pode iniciar a reprodução antes de receber o arquivo completo.",
+    "Download tradicional, no qual a reprodução depende necessariamente da transferência integral do arquivo."
+  ],
+  answer: 2,
+  feedback: "Os filmes já estão guardados no servidor e a reprodução começa antes do arquivo terminar de chegar: é streaming de conteúdo armazenado. Não é ao vivo porque o conteúdo não está sendo produzido na hora. Não é interativa porque o usuário só recebe. E não é download tradicional porque, no download, só se assiste depois de baixar tudo.",
+  chips: [],
+  revisao: []
+},
+
+// 3 - Streaming de conteúdo ao vivo
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma universidade utiliza uma plataforma para transmitir palestras ao vivo pela Internet. O palestrante realiza sua apresentação e os estudantes recebem o conteúdo enquanto o evento acontece, embora exista um pequeno atraso entre a produção e a recepção das informações.",
+  question: "Esse serviço é classificado como:",
+  code: ``,
+  options: [
+    "Comunicação multimídia interativa, pois todos os participantes necessariamente transmitem áudio e vídeo simultaneamente.",
+    "Download tradicional, pois o arquivo precisa ser transferido integralmente antes de sua reprodução.",
+    "Streaming de conteúdo ao vivo, pois o áudio e o vídeo são produzidos e transmitidos durante a realização do evento.",
+    "Streaming de conteúdo armazenado, pois os vídeos precisam estar previamente disponíveis no servidor."
+  ],
+  answer: 2,
+  feedback: "A palestra está acontecendo agora e é transmitida na hora, com um pequeno atraso normal: é streaming ao vivo. Não é armazenado porque o vídeo não existe antes do evento. Não é interativa porque só o palestrante transmite e os alunos assistem (a alternativa A exagera ao dizer que todos transmitem). Download tradicional também não, pois ninguém espera o arquivo inteiro.",
+  chips: [],
+  revisao: []
+},
+
+// 4 - Digitalização do som
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma equipe desenvolve um sistema que captura sons por meio de um microfone e precisa transmitir as informações pela rede. Como o som é originalmente representado por um sinal analógico, é necessário convertê-lo para uma representação digital antes de seu processamento e transmissão.",
+  question: "Esse processo de digitalização envolve as etapas de:",
+  code: ``,
+  options: [
+    "Roteamento, multiplexação e retransmissão.",
+    "Compressão, descriptografia e decodificação.",
+    "Criptografia, autenticação e encapsulamento.",
+    "Amostragem, quantização e codificação."
+  ],
+  answer: 3,
+  feedback: "Para virar digital, o som passa por três etapas: amostragem (medir o sinal em intervalos de tempo), quantização (arredondar cada medida para um valor possível) e codificação (transformar esses valores em bits). As outras opções misturam termos de rede e segurança (roteamento, criptografia, autenticação) que não têm a ver com converter analógico em digital.",
+  chips: [],
+  revisao: []
+},
+
+// 5 - Compressão temporal
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma plataforma de vídeos precisa reduzir o tamanho dos arquivos para diminuir o consumo de largura de banda e o espaço necessário para armazenamento. Para isso, utiliza um mecanismo que explora semelhanças entre quadros consecutivos, reduzindo a quantidade de informações que precisam ser transmitidas.",
+  question: "Essa estratégia está relacionada à:",
+  code: ``,
+  options: [
+    "Compressão sem perdas, que elimina informações consideradas menos relevantes e impede a recuperação dos dados originais.",
+    "Compressão temporal, que aproveita as semelhanças entre quadros consecutivos para reduzir a quantidade de dados transmitidos.",
+    "Compressão espacial, que explora exclusivamente as diferenças entre os dispositivos utilizados para capturar as imagens.",
+    "Criptografia assimétrica, que utiliza chaves públicas e privadas para diminuir o tamanho dos arquivos multimídia."
+  ],
+  answer: 1,
+  feedback: "Quadros seguidos de um vídeo costumam ser muito parecidos, então dá para guardar só o que mudou de um para o outro. Isso é compressão temporal (o tempo entre os quadros). A compressão espacial olha dentro de um único quadro. A A está errada porque \"sem perdas\" não elimina informação e permite recuperar o original. Criptografia protege dados, não reduz tamanho.",
+  chips: [],
+  revisao: []
+},
+
+// 6 - Padrões MPEG, MP3 e H.264
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma empresa utiliza diferentes formatos e padrões para armazenar e transmitir conteúdos multimídia. Durante o desenvolvimento de uma aplicação, a equipe precisa compreender a função dos padrões MPEG e dos formatos utilizados para representar áudio e vídeo.",
+  question: "Considerando esses conceitos, analise as afirmativas: I. MPEG é uma família de padrões relacionada à compressão de áudio e vídeo. II. MP3 é um formato associado à compressão de áudio. III. H.264 é um padrão utilizado para compressão de vídeo. IV. A compressão temporal explora semelhanças entre quadros consecutivos. É correto o que se afirma em:",
+  code: ``,
+  options: [
+    "I e II, apenas.",
+    "I e IV, apenas.",
+    "I, II, III e IV.",
+    "II e III, apenas."
+  ],
+  answer: 2,
+  feedback: "As quatro afirmativas estão certas. MPEG é uma família de padrões de compressão de áudio e vídeo. MP3 comprime áudio. H.264 comprime vídeo. E a compressão temporal usa a semelhança entre quadros seguidos. Como todas são verdadeiras, qualquer opção que deixe alguma de fora está errada.",
+  chips: [],
+  revisao: []
+},
+
+// 7 - RTSP
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma plataforma de streaming permite que seus usuários iniciem, pausem, retomem e encerrem a reprodução de vídeos armazenados em um servidor. A equipe técnica precisa utilizar um protocolo que possibilite controlar essas operações sem confundir o controle da sessão com o transporte dos dados multimídia.",
+  question: "O protocolo mais adequado para essa finalidade é:",
+  code: ``,
+  options: [
+    "RTCP, utilizado para realizar diretamente o armazenamento e a reprodução dos arquivos de vídeo.",
+    "RTSP, utilizado para controlar sessões de streaming por meio de operações de reprodução.",
+    "UDP, utilizado para controlar as operações de pausa e retomada de conteúdos armazenados.",
+    "RTP, utilizado exclusivamente para iniciar e encerrar conexões entre usuários e servidores."
+  ],
+  answer: 1,
+  feedback: "O RTSP é o \"controle remoto\" do streaming: play, pause, retomar e encerrar. Ele só controla a sessão, quem transporta o áudio e o vídeo é o RTP. O RTCP envia relatórios de qualidade, não armazena nem reproduz vídeo. O UDP é protocolo de transporte e não tem comandos de pausa. O RTP transporta dados, não abre nem fecha conexões.",
+  chips: [],
+  revisao: []
+},
+
+// 8 - UDP em videoconferência
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma aplicação de videoconferência transmite áudio e vídeo em tempo real. Durante os testes, os desenvolvedores observaram que a retransmissão de pacotes perdidos poderia provocar atrasos perceptíveis, prejudicando a comunicação entre os participantes.",
+  question: "Considerando as características dos protocolos de transporte, a utilização do UDP pode ser adequada porque:",
+  code: ``,
+  options: [
+    "Garante a entrega de todos os pacotes e sua organização na sequência correta, independentemente das condições da rede.",
+    "Possui mecanismos obrigatórios de retransmissão que asseguram a recuperação de todos os dados perdidos.",
+    "Apresenta menor sobrecarga e não realiza retransmissões automaticamente, sendo adequado a aplicações sensíveis a atrasos.",
+    "Impede a perda de pacotes e elimina a necessidade de mecanismos de controle de qualidade da transmissão."
+  ],
+  answer: 2,
+  feedback: "Em videoconferência é melhor perder um pacote do que esperar ele ser reenviado e atrasar a conversa. O UDP é leve e não retransmite sozinho, por isso serve para aplicações sensíveis a atraso. Garantir entrega, ordem e retransmissão é papel do TCP. O UDP não impede perda de pacotes.",
+  chips: [],
+  revisao: []
+},
+
+// 9 - RTP
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma aplicação multimídia utiliza o protocolo RTP para transportar pacotes de áudio e vídeo. A equipe de desenvolvimento precisa organizar a reprodução dos dados recebidos, considerando a sequência dos pacotes e as informações temporais associadas à transmissão.",
+  question: "Nesse contexto, o RTP oferece recursos que permitem:",
+  code: ``,
+  options: [
+    "Controlar as operações de início, pausa e encerramento de sessões de streaming.",
+    "Controlar diretamente as permissões de acesso dos usuários aos arquivos multimídia armazenados.",
+    "Fornecer informações de sequência e temporização para apoiar a reprodução dos fluxos multimídia.",
+    "Realizar a criptografia obrigatória de todos os pacotes e autenticar os usuários da aplicação."
+  ],
+  answer: 2,
+  feedback: "O RTP coloca nos pacotes um número de sequência e um carimbo de tempo, para o receptor reordenar e tocar o áudio e o vídeo no ritmo certo. Iniciar, pausar e encerrar é função do RTSP. Permissão de acesso e autenticação não são do RTP, e ele não obriga criptografia.",
+  chips: [],
+  revisao: []
+},
+
+// 10 - RTCP
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma empresa utiliza uma aplicação de videoconferência baseada em RTP. Para acompanhar a qualidade da comunicação, a equipe de infraestrutura precisa obter informações sobre o desempenho da transmissão e da recepção dos pacotes.",
+  question: "Considerando os protocolos multimídia, o RTCP desempenha essa função por meio de mecanismos como:",
+  code: ``,
+  options: [
+    "Envio de relatórios sobre a transmissão e recepção, permitindo acompanhar o desempenho da comunicação.",
+    "Controle de reprodução dos arquivos por meio de comandos de pausa e retomada.",
+    "Criptografia dos arquivos armazenados no servidor de mídia.",
+    "Estabelecimento de conexões TCP e retransmissão de pacotes perdidos."
+  ],
+  answer: 0,
+  feedback: "O RTCP anda junto com o RTP e manda relatórios de transmissão e recepção (perda de pacotes, atraso, variação), que servem para acompanhar a qualidade da chamada. Pausa e retomada são do RTSP. Criptografia de arquivos e retransmissão via TCP não fazem parte do RTCP.",
+  chips: [],
+  revisao: []
+},
+
+// 11 - QoS em VoIP
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma organização implantou um sistema VoIP para permitir chamadas entre diferentes setores. Após a implantação, os funcionários começaram a relatar falhas no áudio, atrasos na conversação e interrupções durante as chamadas. A equipe técnica identificou que a rede apresentava congestionamento e variação no tempo de chegada dos pacotes.",
+  question: "Considerando os desafios de QoS em aplicações VoIP, a medida mais adequada é:",
+  code: ``,
+  options: [
+    "Desativar os mecanismos de monitoramento, permitindo que os pacotes de voz compartilhem os recursos sem qualquer priorização.",
+    "Implementar mecanismos de QoS, priorizando os pacotes de voz, monitorando a rede e dimensionando adequadamente a largura de banda.",
+    "Substituir o UDP obrigatoriamente pelo TCP em todas as transmissões, garantindo que não ocorram atrasos na comunicação.",
+    "Aumentar a quantidade de retransmissões de pacotes, independentemente do impacto causado pelo atraso na comunicação."
+  ],
+  answer: 1,
+  feedback: "O problema é congestionamento e variação no tempo de chegada (jitter). A solução é QoS: priorizar o tráfego de voz, monitorar a rede e dimensionar a banda. Tirar o monitoramento ou a priorização piora tudo. Trocar UDP por TCP aumenta atraso, porque o TCP retransmite e espera. Mais retransmissões também só atrasam mais a conversa.",
+  chips: [],
+  revisao: []
+},
+
+// 12 - Objetivo do gerenciamento de redes
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma empresa possui uma infraestrutura de rede composta por roteadores, switches, servidores e estações de trabalho. Para garantir o funcionamento adequado dos serviços, a equipe de TI realiza atividades de monitoramento, configuração, testes e resolução de problemas.",
+  question: "Considerando o conceito de gerenciamento de redes, seu principal objetivo é:",
+  code: ``,
+  options: [
+    "Centralizar todas as operações da rede em um único servidor, eliminando a necessidade de administração dos demais equipamentos.",
+    "Manter a rede operando de maneira eficiente, segura e confiável, atendendo aos requisitos estabelecidos pela organização.",
+    "Substituir os protocolos de comunicação por ferramentas que realizam automaticamente todas as operações de encaminhamento.",
+    "Garantir exclusivamente a segurança dos dados, dispensando atividades relacionadas ao desempenho e à disponibilidade."
+  ],
+  answer: 1,
+  feedback: "Gerenciar a rede é mantê-la funcionando de forma eficiente, segura e confiável, de acordo com o que a organização precisa. As outras opções têm palavras-armadilha: \"eliminando a necessidade de administração\", \"substituir os protocolos\" e \"exclusivamente a segurança\". Gerenciamento cobre também desempenho, disponibilidade, configuração e uso dos recursos.",
+  chips: [],
+  revisao: []
+},
+
+// 13 - Gerenciamento de configuração
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma instituição de ensino realizou alterações em sua infraestrutura de rede, incluindo a instalação de novos switches, a atualização de softwares e a criação de contas para novos funcionários. Após essas modificações, a equipe técnica decidiu atualizar os registros da infraestrutura, documentando os equipamentos, suas conexões e as configurações realizadas.",
+  question: "Essa atividade está relacionada ao:",
+  code: ``,
+  options: [
+    "Gerenciamento de falhas, pois tem como finalidade identificar interrupções nos serviços.",
+    "Gerenciamento de desempenho, pois monitora exclusivamente a quantidade de dados transmitidos pela rede.",
+    "Gerenciamento de configuração, que envolve registrar, controlar e documentar os componentes e as alterações realizadas na infraestrutura.",
+    "Gerenciamento de contabilização, pois estabelece tarifas para a utilização dos equipamentos."
+  ],
+  answer: 2,
+  feedback: "Documentar equipamentos, conexões e mudanças feitas é gerenciamento de configuração: registrar e controlar o que existe na rede e o que foi alterado. Falhas cuida de interrupções, desempenho cuida de indicadores como tráfego e tempo de resposta, e contabilização cuida do consumo de recursos pelos usuários.",
+  chips: [],
+  revisao: []
+},
+
+// 14 - Gerenciamento de falhas reativo
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma empresa utiliza um sistema de monitoramento que identifica quando um servidor deixa de responder às solicitações. Após detectar a falha, o sistema registra o incidente, auxilia na identificação da causa e notifica a equipe responsável para que sejam tomadas medidas corretivas.",
+  question: "Considerando as áreas de gerenciamento de redes, essa atividade caracteriza:",
+  code: ``,
+  options: [
+    "Gerenciamento de desempenho, pois calcula a capacidade máxima de transmissão da rede.",
+    "Gerenciamento de configuração, pois documenta as alterações realizadas nos servidores.",
+    "Gerenciamento de falhas reativo, pois atua após a ocorrência do problema, realizando sua detecção, isolamento, correção e registro.",
+    "Gerenciamento de segurança, pois controla as permissões dos usuários do sistema."
+  ],
+  answer: 2,
+  feedback: "O servidor parou de responder e só depois o sistema detecta, registra, ajuda a achar a causa e avisa a equipe. Agir depois que o problema já aconteceu é gerenciamento de falhas reativo. Desempenho mede capacidade e eficiência, configuração documenta mudanças e segurança controla permissões, nenhum deles trata uma falha já ocorrida.",
+  chips: [],
+  revisao: []
+},
+
+// 15 - Gerenciamento de falhas proativo
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma organização deseja reduzir as interrupções em seus serviços de rede. Para isso, passou a acompanhar indicadores de funcionamento dos equipamentos, identificar sinais antecipados de problemas e realizar intervenções antes que as falhas comprometam os serviços disponibilizados.",
+  question: "Essa estratégia corresponde ao gerenciamento de falhas:",
+  code: ``,
+  options: [
+    "Reativo, pois aguarda a ocorrência de uma falha para iniciar os procedimentos de recuperação.",
+    "De contabilização, pois identifica os usuários responsáveis pelo consumo excessivo dos recursos.",
+    "Proativo, pois busca antecipar problemas e implementar ações preventivas antes que provoquem interrupções.",
+    "De configuração, pois registra as alterações realizadas nos dispositivos monitorados."
+  ],
+  answer: 2,
+  feedback: "A organização age antes da falha: acompanha indicadores, percebe sinais de problema e intervém para evitar a interrupção. Isso é gerenciamento proativo. Na questão anterior o sistema agia depois da falha (reativo). A diferença está em quando se age: antes (proativo) ou depois (reativo).",
+  chips: [],
+  revisao: []
+},
+
+// 16 - Gerenciamento de desempenho
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma universidade percebeu que o acesso aos seus sistemas acadêmicos apresenta lentidão durante os períodos de matrícula. Para investigar o problema, a equipe técnica passou a acompanhar a capacidade da rede, o volume de tráfego, a vazão e o tempo de resposta dos serviços.",
+  question: "Essas atividades estão relacionadas ao:",
+  code: ``,
+  options: [
+    "Gerenciamento de desempenho, que monitora indicadores para avaliar a eficiência e identificar possíveis gargalos na rede.",
+    "Gerenciamento de configuração, pois documenta os equipamentos utilizados na infraestrutura.",
+    "Gerenciamento de segurança, pois controla exclusivamente a autenticação dos usuários.",
+    "Gerenciamento de contabilização, pois estabelece os custos associados à utilização dos recursos."
+  ],
+  answer: 0,
+  feedback: "Capacidade, volume de tráfego, vazão e tempo de resposta são indicadores de desempenho. Medi-los serve para ver se a rede está eficiente e achar gargalos, que é o caso da lentidão na matrícula. As outras áreas tratam de outra coisa: documentação (configuração), autenticação (segurança) e custo de uso (contabilização).",
+  chips: [],
+  revisao: []
+},
+
+// 17 - Gerenciamento de contabilização
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma organização disponibiliza serviços de rede para diferentes departamentos. Para evitar que determinados usuários monopolizem os recursos disponíveis, a administração decidiu estabelecer limites de utilização e registrar o consumo realizado por cada setor. Essas informações também serão utilizadas no planejamento da expansão da infraestrutura.",
+  question: "A área de gerenciamento responsável por essas atividades é:",
+  code: ``,
+  options: [
+    "Gerenciamento de configuração, responsável por documentar as versões dos softwares instalados.",
+    "Gerenciamento de desempenho, responsável por calcular exclusivamente a latência dos serviços.",
+    "Gerenciamento de falhas, responsável por identificar equipamentos que deixam de responder.",
+    "Gerenciamento de contabilização, responsável por controlar e acompanhar a utilização dos recursos pelos usuários."
+  ],
+  answer: 3,
+  feedback: "Limitar o uso e registrar quanto cada setor consome é contabilização: controlar e acompanhar a utilização dos recursos por usuário ou setor, inclusive para planejar expansão. Configuração documenta versões, desempenho mede eficiência (não só latência) e falhas trata equipamentos que param de responder.",
+  chips: [],
+  revisao: []
+},
+
+// 18 - SNMP
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma equipe de infraestrutura precisa monitorar remotamente roteadores e switches de diferentes fabricantes. Para isso, decidiu utilizar um protocolo que permite consultar informações dos dispositivos, modificar determinados parâmetros e receber notificações sobre eventos importantes.",
+  question: "A tecnologia mais adequada para essa finalidade é:",
+  code: ``,
+  options: [
+    "FTP, utilizado para transferir arquivos entre computadores conectados à rede.",
+    "SNMP, utilizado para monitorar e gerenciar dispositivos por meio da comunicação entre gerentes e agentes.",
+    "HTTP, utilizado exclusivamente para transferir páginas web entre navegadores e servidores.",
+    "RTP, utilizado para transportar fluxos de áudio e vídeo em tempo real."
+  ],
+  answer: 1,
+  feedback: "Consultar dispositivos, alterar parâmetros e receber avisos de eventos é exatamente o que o SNMP faz, com gerentes conversando com agentes nos equipamentos. FTP transfere arquivos, HTTP transfere páginas web e RTP transporta áudio e vídeo em tempo real. Nenhum deles gerencia dispositivos de rede.",
+  chips: [],
+  revisao: []
+},
+
+// 19 - Arquitetura do SNMP (gerente e agente)
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma empresa implantou uma solução de gerenciamento baseada em SNMP. A estação central precisa consultar informações sobre a utilização de CPU de um roteador conectado à rede. Nesse modelo, existe um componente responsável por executar as operações de gerenciamento e outro responsável por disponibilizar informações sobre o dispositivo monitorado.",
+  question: "Considerando a arquitetura do SNMP, os componentes envolvidos são:",
+  code: ``,
+  options: [
+    "Servidor, responsável por executar o protocolo HTTP, e cliente, responsável por realizar a criptografia das informações.",
+    "Cliente, responsável por armazenar a MIB, e servidor, responsável por estabelecer as conexões TCP entre os equipamentos.",
+    "Agente, responsável por controlar todas as estações gerentes, e gerente, responsável exclusivamente por armazenar os dados coletados.",
+    "Gerente, responsável por realizar as consultas, e agente, responsável por executar o software de gerenciamento no dispositivo monitorado."
+  ],
+  answer: 3,
+  feedback: "No SNMP os dois lados são o gerente (a estação central, que faz as consultas) e o agente (software que roda no dispositivo monitorado e fornece as informações). A opção C inverte os papéis: o agente não controla os gerentes. As opções A e B usam \"cliente/servidor\", que não é a arquitetura do SNMP.",
+  chips: [],
+  revisao: []
+},
+
+// 20 - GetRequest e SetRequest
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma equipe de administração de redes utiliza SNMP para consultar e modificar informações de um roteador. Em determinada situação, o gerente precisa obter o valor de uma variável específica armazenada no agente. Em outra, deseja modificar um parâmetro de configuração do equipamento.",
+  question: "Considerando as operações do SNMP, os comandos adequados são, respectivamente:",
+  code: ``,
+  options: [
+    "Trap e Response.",
+    "GetNextRequest e InformRequest.",
+    "Report e GetBulkRequest.",
+    "GetRequest e SetRequest."
+  ],
+  answer: 3,
+  feedback: "Ler o valor de uma variável específica é GetRequest. Alterar um parâmetro é SetRequest. As outras opções trazem operações que existem no SNMP, mas com outra função: Trap é aviso do agente, GetNextRequest pega a próxima variável, GetBulkRequest busca muitos dados de uma vez e InformRequest é notificação entre gerentes.",
+  chips: [],
+  revisao: []
+},
+
+// 21 - Trap
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma empresa utiliza SNMP para monitorar seus switches. Durante uma operação, uma porta de rede deixa de funcionar. O equipamento identifica o evento e envia automaticamente uma notificação à estação gerente, sem precisar aguardar uma solicitação periódica de consulta.",
+  question: "Considerando as operações do SNMP, o mecanismo utilizado corresponde ao:",
+  code: ``,
+  options: [
+    "GetRequest, que solicita o valor de uma variável específica ao agente.",
+    "SetRequest, que modifica os parâmetros de configuração do dispositivo monitorado.",
+    "GetBulkRequest, que permite recuperar grandes quantidades de informações armazenadas na MIB.",
+    "Trap, que permite ao agente notificar o gerente de maneira assíncrona sobre eventos importantes."
+  ],
+  answer: 3,
+  feedback: "A chave está em \"envia automaticamente, sem aguardar consulta\": quem toma a iniciativa é o agente, avisando o gerente na hora do evento. Isso é Trap (notificação assíncrona). Get, Set e GetBulk partem do gerente: ele pergunta ou altera, o agente responde.",
+  chips: [],
+  revisao: []
+},
+
+// 22 - Vantagem das máquinas virtuais
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma empresa decidiu implantar um servidor Linux para disponibilizar serviços internos aos seus funcionários. Durante a implantação, a equipe de infraestrutura optou por utilizar o Ubuntu Server em uma máquina virtual, permitindo realizar testes e configurações antes de disponibilizar os serviços em ambiente de produção.",
+  question: "Considerando essa abordagem, uma das principais vantagens da utilização de máquinas virtuais nesse cenário é:",
+  code: ``,
+  options: [
+    "Permitir a criação de ambientes isolados para instalação, configuração e testes de servidores, reduzindo os riscos de alterações no ambiente principal.",
+    "Garantir que todos os serviços executados na máquina virtual tenham acesso direto à Internet, independentemente da configuração de rede.",
+    "Eliminar completamente a necessidade de configurar o sistema operacional e os serviços instalados.",
+    "Substituir a necessidade de recursos físicos, permitindo executar servidores sem utilizar memória ou processamento do computador hospedeiro."
+  ],
+  answer: 0,
+  feedback: "A VM é um ambiente isolado: dá para instalar, configurar e testar o servidor sem mexer no computador principal, e se der problema o estrago fica contido. As outras opções prometem demais: a VM não garante internet sem configurar a rede, não elimina a configuração do sistema e usa sim memória e processamento do hospedeiro.",
+  chips: [],
+  revisao: []
+},
+
+// 23 - hostname, ifconfig e ping
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Durante a instalação do Ubuntu Server em uma máquina virtual, um estudante precisa verificar se o sistema foi configurado corretamente e se possui conectividade de rede. Para isso, executa comandos no terminal que permitem identificar o nome da máquina, consultar informações de rede e testar a comunicação com um endereço externo.",
+  question: "Considerando os comandos apresentados no material da disciplina, a sequência adequada para essas verificações é:",
+  code: ``,
+  options: [
+    "apt-get, shutdown e reboot.",
+    "hostname, ifconfig e ping.",
+    "mkdir, chmod e rm.",
+    "nano, cat e grep."
+  ],
+  answer: 1,
+  feedback: "Cada comando casa com uma verificação: hostname mostra o nome da máquina, ifconfig mostra as informações de rede (IP, interfaces) e ping testa a comunicação com um endereço externo. As outras sequências são de instalar pacotes e desligar, de manipular arquivos e permissões, ou de editar e buscar texto, nada de rede.",
+  chips: [],
+  revisao: []
+},
+
+// 24 - Diretório /etc
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Um administrador de sistemas precisa localizar um arquivo de configuração em um servidor Linux. Como a estrutura de diretórios do sistema é organizada hierarquicamente, ele precisa identificar o diretório convencionalmente utilizado para armazenar arquivos de configuração do sistema operacional e de seus serviços.",
+  question: "Considerando a estrutura de diretórios do Linux, esse diretório é:",
+  code: ``,
+  options: [
+    "/tmp, utilizado para armazenar arquivos temporários durante a execução das aplicações.",
+    "/etc, utilizado para armazenar arquivos de configuração do sistema.",
+    "/var, utilizado para armazenar dados variáveis, como logs e arquivos de cache.",
+    "/home, utilizado para armazenar os diretórios pessoais dos usuários."
+  ],
+  answer: 1,
+  feedback: "Os arquivos de configuração do sistema e dos serviços ficam em /etc. As outras opções são diretórios reais, mas com outro uso: /tmp guarda arquivos temporários, /var guarda dados que mudam (logs, cache) e /home guarda as pastas pessoais dos usuários.",
+  chips: [],
+  revisao: []
+},
+
+// 25 - mkdir, cd, pwd e ls
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Um administrador precisa organizar os arquivos de um servidor Linux. Para isso, deseja criar um diretório para armazenar documentos de um projeto, acessar esse diretório, verificar sua localização atual e listar os arquivos disponíveis.",
+  question: "Considerando os comandos básicos do Linux, a sequência correta para executar essas operações é:",
+  code: ``,
+  options: [
+    "nano, shutdown, reboot e date.",
+    "rm, cat, chmod e ping.",
+    "mkdir, cd, pwd e ls.",
+    "grep, sort, cut e split."
+  ],
+  answer: 2,
+  feedback: "Na ordem do enunciado: mkdir cria o diretório, cd entra nele, pwd mostra onde você está e ls lista os arquivos. As outras sequências misturam comandos de edição, desligamento, remoção, permissão, rede e tratamento de texto, que não fazem esse caminho.",
+  chips: [],
+  revisao: []
+},
+
+// 26 - cat, cp e mv
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Um servidor Linux possui diversos arquivos utilizados por aplicações e usuários. Durante uma atividade de administração, um funcionário precisa visualizar o conteúdo de um arquivo de texto, copiar esse arquivo para outro diretório e posteriormente renomear uma cópia.",
+  question: "Considerando os comandos disponíveis no Linux, as operações podem ser realizadas, respectivamente, por:",
+  code: ``,
+  options: [
+    "find, grep e sort.",
+    "cat, cp e mv.",
+    "mkdir, rmdir e chmod.",
+    "head, tail e cut."
+  ],
+  answer: 1,
+  feedback: "cat mostra o conteúdo de um arquivo, cp copia e mv move ou renomeia. O detalhe é que renomear no Linux é feito com mv. As outras opções são de buscar e ordenar, de criar ou remover diretórios e permissões, ou de ver partes de um arquivo.",
+  chips: [],
+  revisao: []
+},
+
+// 27 - chmod
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma equipe de desenvolvimento mantém scripts que precisam ser executados diretamente em um servidor Linux. Entretanto, ao tentar executar um dos arquivos, o sistema informa que o usuário não possui permissão para realizar essa operação. O administrador verifica que é necessário alterar as permissões do arquivo para permitir sua execução.",
+  question: "O comando utilizado para modificar as permissões de arquivos e diretórios é:",
+  code: ``,
+  options: [
+    "chdir, que permite modificar o diretório atual de execução do usuário.",
+    "grep, que permite modificar os níveis de acesso dos usuários aos diretórios.",
+    "chmod, que permite alterar as permissões de acesso de arquivos e diretórios.",
+    "hostname, que permite alterar as permissões de acesso dos arquivos do sistema."
+  ],
+  answer: 2,
+  feedback: "chmod (change mode) altera as permissões de leitura, escrita e execução de arquivos e diretórios, que é o que resolve o erro de permissão ao executar o script. chdir muda de diretório, grep procura texto em arquivos e hostname mostra ou define o nome da máquina.",
+  chips: [],
+  revisao: []
+},
+
+// 28 - apt-get update
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Um administrador de sistemas precisa atualizar a lista de pacotes disponíveis nos repositórios configurados no Ubuntu Server antes de realizar a instalação de uma nova aplicação. Para isso, utiliza o gerenciador de pacotes APT.",
+  question: "Considerando os comandos utilizados na administração do Ubuntu, o comando adequado para atualizar a lista de pacotes é:",
+  code: ``,
+  options: [
+    "sudo apt-get autoremove",
+    "sudo apt-get update",
+    "sudo apt-get remove",
+    "sudo apt-get clean"
+  ],
+  answer: 1,
+  feedback: "apt-get update só atualiza a lista de pacotes disponíveis nos repositórios, sem instalar nada. Não confunda com os outros: autoremove tira pacotes que ficaram sem uso, remove desinstala um pacote e clean apaga os arquivos baixados do cache.",
+  chips: [],
+  revisao: []
+},
+
+// 29 - tail
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma empresa mantém um servidor Linux que armazena informações importantes sobre o funcionamento dos serviços. Durante uma investigação, o administrador precisa consultar os registros mais recentes de um arquivo de log, pois suspeita que uma falha tenha ocorrido nos últimos minutos.",
+  question: "Considerando os comandos básicos de manipulação de arquivos, a ferramenta mais adequada para visualizar as últimas linhas de um arquivo é:",
+  code: ``,
+  options: [
+    "tail, que permite visualizar as últimas linhas de um arquivo.",
+    "cut, que permite selecionar partes específicas das linhas de um arquivo.",
+    "sort, que organiza as linhas de um arquivo de acordo com critérios de ordenação.",
+    "head, que apresenta inicialmente as primeiras linhas de um arquivo."
+  ],
+  answer: 0,
+  feedback: "Em logs, o que é recente fica no final do arquivo, então o comando é tail, que mostra as últimas linhas. O head é o contrário: mostra o começo. cut recorta partes de cada linha e sort ordena as linhas, nenhum dos dois serve para ver o final.",
+  chips: [],
+  revisao: []
+},
+
+// 30 - screen
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Um administrador está executando um processamento demorado em um servidor Linux acessado remotamente. Para evitar que o processamento seja interrompido caso a sessão de terminal seja desconectada, ele decide utilizar uma ferramenta que permite criar sessões independentes de terminal, desconectar-se delas e posteriormente consultar as sessões ativas.",
+  question: "A ferramenta que atende a essa necessidade é:",
+  code: ``,
+  options: [
+    "ping, utilizado para verificar a disponibilidade de equipamentos na rede.",
+    "nano, utilizado para editar arquivos de texto diretamente no terminal.",
+    "grep, utilizado para localizar informações específicas dentro de arquivos.",
+    "screen, utilizado para criar e gerenciar sessões independentes de terminal."
+  ],
+  answer: 3,
+  feedback: "O screen cria sessões de terminal que continuam rodando mesmo que você desconecte, e depois dá para voltar a elas e listar as ativas. Por isso o processo demorado não morre se a conexão cair. ping testa conectividade, nano edita texto e grep busca texto em arquivos.",
+  chips: [],
+  revisao: []
+},
+
+// 31 - Comandos de administração do Ubuntu
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma instituição de ensino implantou um servidor Ubuntu para disponibilizar serviços internos. Durante a administração do ambiente, o responsável precisa executar tarefas como atualizar pacotes, consultar informações do sistema, verificar a conectividade, gerenciar arquivos e organizar permissões de acesso.",
+  question: "Considerando as práticas de administração de servidores Linux, analise as afirmativas: I. O comando hostname permite consultar o nome configurado para o servidor. II. O comando ping permite verificar a conectividade com outro equipamento ou endereço de rede. III. O comando chmod permite modificar as permissões de arquivos e diretórios. IV. O comando apt-get update permite atualizar a lista de pacotes disponíveis nos repositórios configurados. É correto o que se afirma em:",
+  code: ``,
+  options: [
+    "I e II, apenas.",
+    "I, III e IV, apenas.",
+    "II e III, apenas.",
+    "I, II, III e IV."
+  ],
+  answer: 3,
+  feedback: "Todas as afirmativas estão certas: hostname mostra o nome do servidor, ping testa conectividade, chmod altera permissões e apt-get update atualiza a lista de pacotes. Quando todas são verdadeiras, qualquer opção que deixe uma de fora está errada.",
+  chips: [],
+  revisao: []
+},
+
+// 32 - Vulnerabilidade
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma empresa mantém um servidor responsável pelo armazenamento de informações financeiras. Durante uma análise de segurança, foi identificado que o sistema operacional utilizado estava desatualizado e possuía uma falha conhecida que poderia permitir a execução de comandos por usuários não autorizados.",
+  question: "Considerando os conceitos de segurança da informação, a falha identificada representa:",
+  code: ``,
+  options: [
+    "Um incidente, pois toda falha de software representa necessariamente uma invasão já realizada.",
+    "Uma vulnerabilidade, pois representa uma fraqueza que pode ser explorada para comprometer a segurança do sistema.",
+    "Uma ameaça, pois corresponde necessariamente ao agente responsável por realizar o ataque.",
+    "Um mecanismo de proteção, pois permite identificar os pontos que precisam ser monitorados pela equipe de TI."
+  ],
+  answer: 1,
+  feedback: "Uma falha conhecida que pode ser explorada é uma vulnerabilidade: a fraqueza do sistema. Ninguém invadiu ainda, então não é incidente. Ameaça é quem ou o que pode explorar a fraqueza, não a falha em si. E uma falha nunca é mecanismo de proteção. Lembre: ativo é o que se protege, vulnerabilidade é a fraqueza, ameaça é quem explora e incidente é o ataque que de fato aconteceu.",
+  chips: [],
+  revisao: []
+},
+
+// 33 - Phishing
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma organização sofreu um ataque no qual criminosos utilizaram mensagens eletrônicas fraudulentas para convencer funcionários a acessar uma página falsa. A página solicitava credenciais de acesso ao sistema corporativo e apresentava aparência semelhante à do portal institucional.",
+  question: "Considerando os principais tipos de ataques cibernéticos, a situação descrita caracteriza:",
+  code: ``,
+  options: [
+    "Phishing, uma técnica de engenharia social utilizada para induzir usuários a fornecer informações confidenciais.",
+    "Ataque de repetição (replay), baseado na captura e retransmissão de mensagens legítimas.",
+    "Ataque de negação de serviço, baseado no envio excessivo de requisições a um servidor.",
+    "Ataque de força bruta, baseado na realização de várias tentativas de combinação de senhas."
+  ],
+  answer: 0,
+  feedback: "E-mail falso levando a uma página falsa que imita o portal e pede credenciais é phishing, um tipo de engenharia social: enganar a pessoa, não quebrar o sistema. Replay reenvia mensagens legítimas capturadas, negação de serviço sobrecarrega o servidor com requisições e força bruta testa várias senhas. Nenhum desses depende de convencer o usuário.",
+  chips: [],
+  revisao: []
+},
+
+// 34 - Integridade (tríade CIA)
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Um sistema bancário armazena informações sobre transações financeiras. Em determinado incidente, um invasor conseguiu modificar o valor de uma transferência sem autorização, fazendo com que uma operação originalmente registrada como R$ 100 fosse alterada para R$ 1.000.",
+  question: "Considerando a tríade CIA da segurança da informação, o princípio diretamente comprometido foi:",
+  code: ``,
+  options: [
+    "Integridade, pois informações foram modificadas sem autorização, comprometendo sua precisão e confiabilidade.",
+    "Disponibilidade, pois o sistema deixou de atender às solicitações dos usuários.",
+    "Confidencialidade, pois informações financeiras foram disponibilizadas a terceiros.",
+    "Autenticidade, pois o sistema não conseguiu identificar o endereço IP do usuário."
+  ],
+  answer: 0,
+  feedback: "O dado foi alterado sem autorização (R$ 100 virou R$ 1.000): isso é perda de integridade. Na tríade CIA, confidencialidade é ninguém não autorizado ver o dado, integridade é o dado não ser alterado indevidamente e disponibilidade é o sistema continuar acessível. Aqui ninguém viu o dado nem o sistema parou. Autenticidade nem faz parte da tríade.",
+  chips: [],
+  revisao: []
+},
+
+// 35 - Criptografia simétrica
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma organização deseja proteger documentos confidenciais armazenados em seus servidores. A equipe técnica decidiu utilizar um algoritmo criptográfico que emprega uma única chave secreta, previamente compartilhada entre os participantes autorizados.",
+  question: "Considerando os mecanismos de criptografia, essa abordagem apresenta como característica:",
+  code: ``,
+  options: [
+    "Gerar um resumo criptográfico que permita recuperar integralmente o conteúdo original do documento.",
+    "Utilizar um par de chaves, uma pública e outra privada, para realizar obrigatoriamente todas as operações.",
+    "Utilizar uma chave pública para descriptografar os dados e uma chave privada compartilhada para criptografá-los.",
+    "Utilizar a mesma chave secreta para criptografar e descriptografar os dados, exigindo proteção adequada dessa chave."
+  ],
+  answer: 3,
+  feedback: "Uma única chave secreta compartilhada é criptografia simétrica: a mesma chave cifra e decifra, então ela precisa ser muito bem protegida e distribuída só a quem pode. O par de chaves (pública e privada) é a assimétrica. E resumo criptográfico é hash, que não permite recuperar o conteúdo original.",
+  chips: [],
+  revisao: []
+},
+
+// 36 - Criptografia assimétrica e confidencialidade
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma empresa precisa estabelecer uma comunicação segura com um servidor remoto. Para isso, utiliza criptografia assimétrica, na qual cada participante possui um par de chaves relacionadas matematicamente. O servidor disponibiliza sua chave pública aos clientes, mas mantém sua chave privada protegida.",
+  question: "Considerando a utilização desse mecanismo para garantir a confidencialidade, o procedimento correto é:",
+  code: ``,
+  options: [
+    "Utilizar a chave pública do servidor para criptografar os dados e sua chave privada correspondente para descriptografá-los.",
+    "Compartilhar a chave privada do servidor com todos os clientes para permitir a troca segura de mensagens.",
+    "Utilizar a chave privada do servidor para criptografar as informações e a chave pública para descriptografá-las.",
+    "Utilizar uma função hash para criptografar as informações e a chave pública para recuperar o conteúdo original."
+  ],
+  answer: 0,
+  feedback: "Para confidencialidade, o cliente cifra com a chave pública do servidor e só o servidor, com a chave privada, consegue decifrar. A chave privada nunca é compartilhada (opção B). Cifrar com a privada e decifrar com a pública (opção C) é o caminho da assinatura digital, que prova quem enviou, não esconde o conteúdo. Hash não criptografa nem é reversível.",
+  chips: [],
+  revisao: []
+},
+
+// 37 - Efeito avalanche (hash)
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma equipe de desenvolvimento implementou um sistema que calcula o resumo criptográfico dos arquivos armazenados em um servidor. Durante uma verificação, um documento foi alterado em apenas um caractere, mas o valor hash calculado apresentou uma diferença significativa em relação ao valor original.",
+  question: "Esse comportamento está relacionado a uma propriedade das funções hash denominada:",
+  code: ``,
+  options: [
+    "Encapsulamento, no qual os dados são divididos em pacotes para transmissão pela rede.",
+    "Efeito avalanche, no qual pequenas alterações na entrada provocam mudanças significativas no resumo criptográfico produzido.",
+    "Compartilhamento de chaves, no qual diferentes usuários utilizam o mesmo resumo para descriptografar informações.",
+    "Reversibilidade, na qual o resumo criptográfico permite recuperar o conteúdo original do arquivo."
+  ],
+  answer: 1,
+  feedback: "Mudar um único caractere e o hash mudar muito é o efeito avalanche. É isso que permite detectar qualquer alteração em um arquivo. Reversibilidade é o oposto do que o hash faz: ele é de mão única e não recupera o original. Encapsulamento é divisão de dados em pacotes, e hash não usa chaves compartilhadas para descriptografar.",
+  chips: [],
+  revisao: []
+},
+
+// 38 - Assinatura digital
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma instituição passou a utilizar assinaturas digitais em documentos eletrônicos. O sistema calcula o resumo criptográfico do documento e utiliza a chave privada do responsável para gerar a assinatura. Posteriormente, os destinatários utilizam a chave pública correspondente para verificar sua validade.",
+  question: "Considerando o funcionamento das assinaturas digitais, esse mecanismo contribui para garantir:",
+  code: ``,
+  options: [
+    "A disponibilidade do documento, garantindo que ele permaneça acessível mesmo diante de falhas de hardware.",
+    "A compressão dos arquivos, reduzindo o espaço necessário para armazenamento.",
+    "Exclusivamente a confidencialidade, impedindo que qualquer pessoa visualize o documento.",
+    "A autenticidade, a integridade e o não repúdio da assinatura digital."
+  ],
+  answer: 3,
+  feedback: "A assinatura usa o hash do documento e a chave privada de quem assina. Só o dono da chave privada consegue assinar (autenticidade e não repúdio) e qualquer mudança no documento invalida a verificação (integridade). Assinar não esconde o conteúdo, então não garante confidencialidade, e também não comprime arquivos nem garante disponibilidade.",
+  chips: [],
+  revisao: []
+},
+
+// 39 - Autenticação multifator (MFA)
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma empresa decidiu implantar autenticação multifator (MFA) em seu sistema financeiro. Além da senha tradicional, os funcionários deverão utilizar um código temporário gerado por um aplicativo instalado em seus smartphones.",
+  question: "A adoção desse mecanismo aumenta a segurança porque:",
+  code: ``,
+  options: [
+    "Substitui a necessidade de senhas por um mecanismo que não exige identificação do usuário.",
+    "Utiliza exclusivamente informações biométricas para identificar os usuários e autorizar todas as operações.",
+    "Impede qualquer tentativa de invasão, independentemente das vulnerabilidades existentes no sistema.",
+    "Combina fatores de autenticação distintos, dificultando o acesso indevido mesmo quando uma senha é comprometida."
+  ],
+  answer: 3,
+  feedback: "MFA combina fatores diferentes: algo que você sabe (senha) e algo que você tem (o celular com o código). Se a senha vazar, o invasor ainda precisa do segundo fator. As outras opções exageram: MFA não elimina a identificação, não é só biometria e não impede toda invasão.",
+  chips: [],
+  revisao: []
+},
+
+// 40 - VPN
+{
+  aula: "Revisão da Luzia",
+  tipo: "",
+  texto: "Uma organização possui funcionários trabalhando remotamente e precisa permitir que eles acessem os recursos internos da empresa pela Internet. A equipe de infraestrutura deseja estabelecer uma comunicação protegida, com criptografia, autenticação e encapsulamento dos pacotes transmitidos.",
+  question: "Considerando as tecnologias de segurança de redes, a solução mais adequada é:",
+  code: ``,
+  options: [
+    "Implementar um firewall de software em cada computador, permitindo automaticamente o acesso aos recursos internos.",
+    "Implantar uma VPN, que estabelece um túnel seguro sobre uma rede pública e protege a comunicação entre os pontos envolvidos.",
+    "Utilizar Telnet, pois esse protocolo estabelece sessões remotas com proteção criptográfica dos dados.",
+    "Utilizar exclusivamente o DNS, pois esse serviço permite criptografar os dados transmitidos entre usuários remotos e servidores."
+  ],
+  answer: 1,
+  feedback: "Criptografia, autenticação e encapsulamento de pacotes sobre a Internet é a descrição de uma VPN: um túnel seguro por cima de uma rede pública. Firewall filtra tráfego, mas não cria túnel nem libera acesso automático. Telnet manda tudo sem criptografia. DNS só traduz nomes em endereços, não protege dados.",
+  chips: [],
+  revisao: []
+},],
+
 };
