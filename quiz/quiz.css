@@ -842,14 +842,13 @@ a.mp-modo:hover, a.mp-modo:focus-visible {
 .mp-modo--off .mp-modo__info { color: var(--text-3); font-weight: 500; }
 
 @media (max-width: 600px) {
-  .mp { align-items: flex-end; padding: 0; }
+  .mp { align-items: center; padding: 1rem; }
   .mp__caixa {
-    width: 100%; max-height: 86vh;
-    border-radius: 22px 22px 0 0;
-    padding: 0.6rem 1.1rem 1.4rem;
-    transform: translateY(100%);
+    width: min(420px, 100%); max-height: calc(100dvh / var(--nx-zoom, 1) - 2rem);
+    border-radius: 20px;
+    padding: 1.2rem 1.1rem 1.3rem;
   }
-  .mp__alca { display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--border-hi); margin: 0 auto 0.9rem; }
+  .mp__alca { display: none; }
   .mp__grade { grid-template-columns: 1fr; }
   .mp__grade li:last-child:nth-child(odd) { grid-column: auto; }
   .mp-modo--off { padding-top: 0.7rem; padding-bottom: 0.7rem; }
