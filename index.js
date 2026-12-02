@@ -28,11 +28,9 @@ import {
   limparDadosQuiz,
 } from './src/global.js';
 
+import { melhorarSelect }                    from './shared/js/utils/select-custom.js';
 import { injetarLogo }                       from './shared/js/utils/logo.js';
-import { carregarConfigs }                   from './src/firebase.js';
-import {
-  login, logout, trocarSenhaInicial, detectarTrocaPendente, SENHA_MIN, SENHA_MAX,
-} from './src/core/auth.js';
+import { login, logout, carregarConfigs }     from './src/firebase.js';
 import { criarSemestreSelect, preencherAnos } from './shared/js/utils/dom.js';
 import {
   Sound,
@@ -129,7 +127,6 @@ async function init() {
     _refreshHeader();
     _aplicarBloqueioCards();
     _bindCardLinks(); // registra listeners imediatamente — não depende do áudio
-    detectarTrocaPendente().then(p => { if (p) _abrirModalTrocaSenha(); });
 
     // Rastreamento de sessão
     document.addEventListener('nexus:loginSuccess', () => {
@@ -355,7 +352,7 @@ function _dispararBloqueio(card) {
 
 /* ═══════════════════════════════════════════════
    SEÇÃO 6 — MODAL LOGIN
-   Fluxo: nome + senha → login() → loginSuccess event
+   Fluxo: nome + PIN → login() → loginSuccess event
    Modo admin detectado pelo nome 'admin'.
 ═══════════════════════════════════════════════ */
 
@@ -408,12 +405,13 @@ function _abrirModalLogin() {
           </div>
 
           <div class="config-row config-row--col login-field">
-            <label for="login-pin" class="login-field__label">Senha</label>
+            <label for="login-pin" class="login-field__label">PIN</label>
             <div class="pin-wrap">
               <input type="password" id="login-pin" class="config-input login-field__input"
-                placeholder="Senha" maxlength="30" autocomplete="current-password" />
+                placeholder="• • •" maxlength="3"
+                inputmode="numeric" autocomplete="off" />
               <button type="button" class="pin-eye" id="btn-pin-eye"
-                      aria-label="Mostrar senha" tabindex="-1">
+                      aria-label="Mostrar PIN" tabindex="-1">
                 <svg id="pin-eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
@@ -449,11 +447,13 @@ function _abrirModalLogin() {
   /* Detecta modo admin pelo nome */
   inputNome.addEventListener('input', function () {
     const isAdmin = this.value.trim().toLowerCase() === 'admin';
+    inputPin.setAttribute('maxlength', isAdmin ? '9' : '3');
+    if (!isAdmin && inputPin.value.length > 3) inputPin.value = inputPin.value.slice(0, 3);
     box.classList.toggle('modal__box--admin', isAdmin);
     cards?.classList.toggle('cards-hidden', isAdmin);
   });
 
-  /* Toggle visibilidade da senha */
+  /* Toggle visibilidade do PIN */
   pinEyeBtn.addEventListener('click', () => {
     const show    = inputPin.type === 'password';
     inputPin.type = show ? 'text' : 'password';
@@ -495,7 +495,7 @@ function _abrirModalLogin() {
     erroEl.style.display = 'none';
 
     if (!nome || !pin) {
-      erroEl.textContent   = 'Preencha usuário e senha.';
+      erroEl.textContent   = 'Selecione seu nome e digite o PIN.';
       erroEl.style.display = 'block';
       return;
     }
@@ -508,16 +508,34 @@ function _abrirModalLogin() {
     btnEntrar.textContent = 'Entrar';
     btnEntrar.disabled    = false;
 
-    if (resultado.ok && resultado.trocaSenha) {
-      cards?.classList.remove('cards-hidden');
-      _fecharModal(modal);
-      _abrirModalTrocaSenha();
-      return;
-    }
     if (resultado.ok) {
+      if (resultado.usuario.admin) {
+        cards?.classList.remove('cards-hidden');
+        _fecharModal(modal);
+        window.location.replace('./admin/admin.html');
+        return;
+      }
+
+      limparDadosQuiz();
+
+      const configsRemota = await carregarConfigs(resultado.usuario.uid);
+      if (configsRemota) {
+        hydrateConfigs({ ...getConfigs(), ...configsRemota });
+        console.log('[login] configs mescladas com Firebase ✓');
+      } else {
+        console.log('[login] nenhuma config remota — mantendo localStorage');
+      }
+
       cards?.classList.remove('cards-hidden');
       _fecharModal(modal);
-      await _aposLogin(resultado.usuario);
+      _refreshHeader();
+
+      document.dispatchEvent(new CustomEvent('nexus:loginSuccess', {
+        detail: { uid: resultado.usuario.uid },
+      }));
+
+      mostrarToast(`Bem-vindo, ${resultado.usuario.nome}! ${resultado.usuario.avatar}`);
+
     } else {
       erroEl.textContent   = resultado.erro;
       erroEl.style.display = 'block';
@@ -526,74 +544,6 @@ function _abrirModalLogin() {
     }
   }
 }
-
-async function _aposLogin(usuario) {
-  if (usuario.admin) { window.location.replace('./admin/admin.html'); return; }
-  limparDadosQuiz();
-  const remota = await carregarConfigs(usuario.uid);
-  if (remota) hydrateConfigs({ ...getConfigs(), ...remota });
-  _refreshHeader();
-  document.dispatchEvent(new CustomEvent('nexus:loginSuccess', { detail: { uid: usuario.uid } }));
-  mostrarToast(`Bem-vindo, ${usuario.nome}! ${usuario.avatar}`);
-}
-
-function _abrirModalTrocaSenha() {
-  _fecharTodosModais();
-  const modal = _criarModal('troca');
-  modal.innerHTML = `
-    <div class="modal__overlay"></div>
-    <div class="modal__box modal__box--sm" role="dialog" aria-modal="true" aria-label="Definir senha">
-      <div class="modal__header"><h2 class="modal__title">Defina sua senha</h2></div>
-      <div class="modal__body-scroll"><div class="modal__section">
-        <p class="login-hero__sub">Primeiro acesso: troque a senha provisória (${SENHA_MIN}–${SENHA_MAX} caracteres).</p>
-        <div class="config-row config-row--col">
-          <label for="troca-nova">Nova senha</label>
-          <input type="password" id="troca-nova" class="config-input" maxlength="${SENHA_MAX}" autocomplete="new-password" />
-        </div>
-        <div class="config-row config-row--col">
-          <label for="troca-conf">Confirmar</label>
-          <input type="password" id="troca-conf" class="config-input" maxlength="${SENHA_MAX}" autocomplete="new-password" />
-        </div>
-        <p id="troca-erro" class="login-erro" style="display:none"></p>
-      </div></div>
-      <div class="modal__footer">
-  <button class="modal-btn modal-btn--ghost" id="btn-troca-cancelar">Cancelar</button>
-  <button class="modal-btn modal-btn--primary" id="btn-troca">Salvar</button>
-</div>
-    </div>`;
-  document.body.appendChild(modal);
-  requestAnimationFrame(() => modal.classList.add('modal--open'));
-
-  const nova = modal.querySelector('#troca-nova');
-  const conf = modal.querySelector('#troca-conf');
-  const erro = modal.querySelector('#troca-erro');
-  const btn  = modal.querySelector('#btn-troca');
-  const msg  = t => { erro.textContent = t; erro.style.display = 'block'; };
-
-  btn.addEventListener('click', async () => {
-    erro.style.display = 'none';
-    if (nova.value !== conf.value) return msg('As senhas não coincidem.');
-    btn.disabled = true; btn.textContent = 'Salvando…';
-    const r = await trocarSenhaInicial(nova.value);
-    btn.disabled = false; btn.textContent = 'Salvar';
-    if (!r.ok) {
-      msg(r.erro);
-      if (r.encerrar) { _fecharModal(modal); _abrirModalLogin(); }
-      return;
-    }
-    _fecharModal(modal);
-    await _aposLogin(r.usuario);
-  });
-  modal.querySelector('#btn-troca-cancelar').addEventListener('click', () => {
-  playSound('closeModal', 'inicial');
-  logout();              // descarta a sessão com a senha provisória
-  _fecharModal(modal);
-  _refreshHeader();
-  mostrarToast('Troca de senha cancelada.');
-});
-}
-
- 
 
 
 /* ═══════════════════════════════════════════════
@@ -741,6 +691,7 @@ function _abrirModalConfig() {
     setConfigs(_lerConfigs());
   }
 
+  melhorarSelect(modal.querySelector('#cfg-tema'));
   modal.querySelector('#cfg-tema').addEventListener('change',  _autoSave);
   modal.querySelector('#cfg-anim').addEventListener('change',  _autoSave);
 
