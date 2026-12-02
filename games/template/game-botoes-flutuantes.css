@@ -34,6 +34,15 @@ body.nx-jogos #abtn-unlock-hint {
 body.nx-jogos .abtn,
 body.nx-jogos #abtn-unlock-hint { display: none !important; }
 
+/* ── Cabeçalho dos jogos de entretenimento (PC e celular): ícone + nome do jogo SEMPRE no centro.
+   Solitário e Batalha Naval usavam flex e deixavam o título colado ao "Nexus Study". */
+body.nx-jogos.nx-sem-ia .topbar {
+  display: grid !important; grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr) !important;
+  align-items: center;
+}
+body.nx-jogos.nx-sem-ia .topbar .nx-nav { grid-column: 1; }
+body.nx-jogos.nx-sem-ia .topbar .game-id { grid-column: 2 !important; justify-self: center !important; margin: 0 !important; }
+
 /* ── Celular: cabeçalho dos jogos (estudo + entretenimento) ─────────────────── */
 @media (max-width: 560px) {
   /* Voltar vira só a seta; "Nexus" em cima e "Study" embaixo (menos largura) */
