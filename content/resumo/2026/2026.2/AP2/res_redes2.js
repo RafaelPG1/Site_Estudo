@@ -3249,6 +3249,15 @@ resumao:  [
 },
 ],
 
+// VERSÃO CORRIGIDA. Alterações em relação ao original:
+// 1) seção 8: chdir (não é comando do bash; o comando é cd)
+// 2) seção 10: assinatura digital (o que se cifra é o hash)
+// 3) A.9: TLS não está na camada 4; SSL obsoleto
+// 4) A.10: RSA (fatorar n = p × q); 3DES desaprovado
+// 5) B.2: MP4 é contêiner; HEVC (qualidade visual equivalente, ainda com perdas)
+// 6) B.3.1: inclusão do SETUP
+// 7) C.6: papéis cliente/servidor do SNMP
+// 8) C.7: nome do objeto udpInDatagrams
 professor: [{
   aula: "Redes, Multimídia, Gerenciamento, Linux e Segurança",
   ideia_central: "Revisão integrada de segurança de redes e da informação, serviços multimídia e seus protocolos (RTP, RTCP, RTSP, UDP, VoIP e QoS), gerenciamento de redes (FCAPS e SNMP), Linux e Ubuntu Server, criptografia, hash, assinatura digital, autenticação, VPN e ataques.",
@@ -3521,7 +3530,7 @@ professor: [{
             "`ifconfig`: mostra interfaces de rede e endereços IP (no Ubuntu Server exige o pacote `net-tools`; o equivalente moderno é `ip addr`).",
             "`ping`: testa a conectividade com outro equipamento ou endereço.",
             "`mkdir`: cria diretório.",
-            "`cd`: entra em um diretório.",
+            "`cd`: entra em um diretório (muda o diretório atual).",
             "`pwd`: mostra o diretório atual.",
             "`ls`: lista arquivos e subdiretórios.",
             "`cat`: exibe o conteúdo de um arquivo de texto.",
@@ -3529,7 +3538,7 @@ professor: [{
             "`mv`: move ou renomeia arquivos (renomear é mover para um novo nome).",
             "`rm`: remove arquivos. `rmdir`: remove diretórios vazios.",
             "`chmod`: altera permissões de leitura (r), escrita (w) e execução (x) para dono, grupo e outros. Ex.: `chmod +x script.sh` libera a execução de um script.",
-            "`chdir` (equivalente ao `cd`): muda o diretório atual, não permissões.",
+            "`chdir`: não é um comando do bash (no bash dá \"command not found\"). Existe no CMD e no PowerShell do Windows, onde equivale ao `cd`, e como função em linguagens de programação. No Linux, para mudar de diretório use `cd`; `chdir` nunca altera permissões (isso é do `chmod`).",
             "`head`: mostra as primeiras linhas de um arquivo.",
             "`tail`: mostra as últimas linhas (por padrão, 10). Ideal para logs, pois os registros mais recentes ficam no fim. Com `tail -f` acompanha novas linhas em tempo real.",
             "`cut`: extrai colunas ou campos de cada linha.",
@@ -3594,7 +3603,7 @@ professor: [{
           lista: [
             "Para confidencialidade: quem envia cifra com a chave pública do destinatário; só o destinatário, com a chave privada correspondente, decifra. Mesmo que a mensagem seja interceptada e a chave pública seja conhecida, o conteúdo não é lido.",
             "A chave privada nunca deve ser compartilhada.",
-            "Cifrar com a chave privada e decifrar com a pública é o esquema da assinatura digital: dá autenticidade e integridade, mas não confidencialidade, porque a chave pública é conhecida por todos."
+            "A assinatura digital usa o par de chaves no sentido inverso: o remetente cifra o hash da mensagem com a chave privada, e qualquer pessoa verifica com a chave pública. Dá autenticidade e integridade, mas não confidencialidade, porque a chave pública é conhecida por todos (e porque a própria mensagem não é cifrada)."
           ]
         },
         {
@@ -3784,7 +3793,7 @@ professor: [{
           tipo: "topico",
           titulo: "A.9 Protocolos seguros (seção 11)",
           lista: [
-            "**SSL/TLS**: segurança em comunicações web (HTTPS). Atua na camada de transporte (camada 4 do modelo OSI), cria um canal seguro entre navegador e servidor e usa certificados digitais (X.509) para autenticar o site. Garante confidencialidade, autenticidade e integridade. O TLS é o sucessor do SSL.",
+            "**SSL/TLS**: segurança em comunicações web (HTTPS). Funciona acima do TCP, entre a camada de aplicação e a de transporte (não pertence exatamente à camada 4 do modelo OSI; costuma ser descrito como \"entre as camadas 4 e 7\"). Cria um canal seguro entre navegador e servidor e usa certificados digitais (X.509) para autenticar o site. Garante confidencialidade, autenticidade e integridade. O TLS é o sucessor do SSL; o SSL está obsoleto e hoje se usa TLS (1.2 ou 1.3).",
             "**IPSec**: protege a comunicação na camada de rede (camada 3), diretamente nos pacotes IP. Muito usado em VPNs corporativas. Faz autenticação, criptografia e verificação de integridade. Modo transporte: protege só o conteúdo do pacote (entre hosts). Modo túnel: encapsula o pacote inteiro (VPNs site-to-site).",
             "**SSH**: acesso remoto criptografado a servidores e dispositivos. Atua na camada de aplicação (camada 7), usa chaves assimétricas e, após a autenticação, criptografa toda a comunicação. Permite acesso remoto a terminais, transferência segura de arquivos (SCP, SFTP) e execução remota de comandos. Substitui o Telnet, que trafega em texto simples."
           ]
@@ -3797,9 +3806,9 @@ professor: [{
             "**Simétrica de fluxo (stream cipher)**: cifra bit a bit ou byte a byte, gerando uma sequência pseudoaleatória (keystream) combinada com os dados, geralmente por XOR. É rápida e adequada a transmissões contínuas. Exemplo: RC4 (hoje considerado inseguro).",
             "**Simétrica de bloco**: divide os dados em blocos fixos, processados como unidade (DES, 3DES e AES).",
             "**DES**: blocos de 64 bits e chave de 56 bits (64 com 8 de paridade), 16 rodadas de substituição e permutação, baseado na rede de Feistel. Hoje é inseguro, pois a chave pequena permite quebra por força bruta. Permutação é reorganizar a ordem dos bits conforme uma tabela predefinida. Etapas da rede de Feistel: divide o bloco em L0 e R0 de 32 bits; aplica a função F sobre R com uma chave e combina o resultado com L por XOR; troca as metades; repete 16 vezes com subchaves diferentes; junta L e R, obtendo o texto cifrado.",
-            "**3DES (TDEA)**: aplica o DES três vezes com três chaves (cifra com a primeira, decifra com a segunda, cifra com a terceira). É mais seguro que o DES, porém mais lento.",
+            "**3DES (TDEA)**: aplica o DES três vezes com três chaves (cifra com a primeira, decifra com a segunda, cifra com a terceira). É mais seguro que o DES, porém mais lento. Também está obsoleto: foi desaprovado pelo NIST e substituído pelo AES.",
             "**AES**: substituto moderno do DES. Blocos de 128 bits e chaves de 128, 192 ou 256 bits, com 10, 12 ou 14 rodadas. É rápido e seguro, usado em Wi-Fi, VPNs e criptografia de discos.",
-            "**RSA**: baseado na dificuldade de fatorar números primos grandes. Geração de chaves: escolhem-se primos grandes `p` e `q`; `n = p × q`; `φ(n) = (p-1)(q-1)`; escolhe-se `e` com `1 < e < φ(n)`, coprimo de `φ(n)`; calcula-se `d` tal que `(d × e) mod φ(n) = 1`. Chave pública: `(e, n)`. Chave privada: `(d, n)`. Cifrar: `C = M^e mod n`. Decifrar: `M = C^d mod n`. Muito usado em HTTPS, e-mails e VPNs. Outros algoritmos assimétricos: ECC e DSA.",
+            "**RSA**: baseado na dificuldade de fatorar o número `n`, produto de dois primos grandes (quem não conhece `p` e `q` não consegue obtê-los a partir de `n`). Geração de chaves: escolhem-se primos grandes `p` e `q`; `n = p × q`; `φ(n) = (p-1)(q-1)`; escolhe-se `e` com `1 < e < φ(n)`, coprimo de `φ(n)`; calcula-se `d` tal que `(d × e) mod φ(n) = 1`. Chave pública: `(e, n)`. Chave privada: `(d, n)`. Cifrar: `C = M^e mod n`. Decifrar: `M = C^d mod n`. Muito usado em HTTPS, e-mails e VPNs. Outros algoritmos assimétricos: ECC e DSA.",
             "**Hash**: o mesmo dado sempre gera o mesmo resumo; é rápido de calcular, irreversível e, pelo efeito avalanche, muda muito com pequenas alterações. Colisão é quando duas entradas diferentes geram o mesmo hash, o que deve ser extremamente difícil. Exemplos: SHA-2 e SHA-3.",
             "**Assinatura digital, passo a passo**: o remetente calcula o hash da mensagem (ex.: SHA-256); cifra o hash com sua chave privada, gerando a assinatura; envia a mensagem e a assinatura; o destinatário calcula o hash da mensagem recebida, decifra a assinatura com a chave pública do remetente e compara os dois hashes. Se coincidirem, a mensagem é autêntica e íntegra; se não, foi alterada ou a assinatura é falsa.",
             "**Aplicações práticas**: proteção de redes Wi-Fi (WPA2, WPA3), conexões web (SSL/TLS) e discos e arquivos (BitLocker, VeraCrypt)."
@@ -3824,10 +3833,10 @@ professor: [{
           tipo: "topico",
           titulo: "B.2 Formatos e codecs (seção 3)",
           lista: [
-            "**MP4 (MPEG-4 Part 14)**: formato de vídeo mais popular da Internet.",
+            "**MP4 (MPEG-4 Part 14)**: formato de arquivo (contêiner) muito popular na Internet; guarda vídeo, áudio e legendas, geralmente com vídeo H.264 ou H.265. O contêiner não define, por si só, a compressão.",
             "**MP3 (MPEG-1 Audio Layer III)**: formato de áudio universal.",
             "**AVC / H.264 (MPEG-4 Part 10)**: codec de vídeo mais usado; TV digital, videochamadas e streaming.",
-            "**HEVC / H.265 (MPEG-H Part 2)**: sucessor do H.264, usado em vídeos 4K e 8K, reduzindo o tamanho dos arquivos pela metade sem perder qualidade."
+            "**HEVC / H.265 (MPEG-H Part 2)**: sucessor do H.264, usado em vídeos 4K e 8K, reduzindo o tamanho dos arquivos em cerca de metade para uma qualidade visual equivalente (continua sendo compressão com perdas; o ganho varia conforme o conteúdo)."
           ]
         },
         {
@@ -3844,6 +3853,7 @@ professor: [{
           tipo: "topico",
           titulo: "B.3.1 Comandos RTSP",
           lista: [
+            "`SETUP` estabelece a sessão.",
             "`PLAY` inicia ou retoma a reprodução.",
             "`PAUSE` pausa.",
             "`TEARDOWN` encerra a sessão."
@@ -3964,7 +3974,7 @@ professor: [{
           lista: [
             "Estrutura para gerenciar dispositivos de uma internet, na camada de aplicação da pilha TCP/IP.",
             "**Versões**: SNMPv1 (padrão inicial, com limitações), SNMPv2 (melhorias e novas funcionalidades) e SNMPv3 (segurança, autenticação e privacidade).",
-            "Algumas poucas estações gerentes controlam um conjunto de agentes. Segundo a aula, o gerente é um host que executa o programa-servidor SNMP, e o agente é uma estação gerenciada (roteador ou estação) que executa o programa-cliente SNMP.",
+            "Algumas poucas estações gerentes controlam um conjunto de agentes. O gerente é um host que executa o programa-cliente SNMP (ele inicia as consultas), e o agente é uma estação gerenciada (roteador ou estação) que executa o programa-servidor SNMP (ele responde, escutando na porta UDP 161). Atenção: o material da aula traz o inverso (gerente = servidor, agente = cliente); a literatura de referência (Forouzan) descreve como aqui.",
             "**Como funciona**: o gerente inspeciona um agente por meio de solicitação de informações; força o agente a executar uma tarefa reinicializando valores na base de dados dele; e o agente contribui com alertas, avisando o gerente de situações incomuns.",
             "O SNMPv3 define oito PDUs: `GetRequest`, `GetNextRequest`, `GetBulkRequest`, `SetRequest`, `Response`, `Trap`, `InformRequest` e `Report`.",
             "`GetRequest`, `GetNextRequest`, `GetBulkRequest` e `SetRequest` vão do gerente ao agente; `Response` e `Trap` vão do agente ao gerente; `InformRequest` e `Report` envolvem outro gerente.",
@@ -3982,7 +3992,7 @@ professor: [{
             "**SNMP**: define o formato do pacote trocado entre gerente e agente e interpreta o resultado, criando estatísticas (muitas vezes com ajuda de outro software de gerenciamento).",
             "**SMI (Structure of Management Information)**: define as regras gerais para nomear objetos, definir seus tipos (inclusive faixa de valores e comprimento) e codificar objetos e valores. Define três atributos de um objeto: nome, tipo de dados e método de codificação.",
             "**MIB (Management Information Base)**: coleção de objetos nomeados, seus tipos e os relacionamentos entre eles em uma entidade gerenciada. Fica no agente e é consultada pelo gerente. Cada agente tem sua própria MIB-2.",
-            "**Exemplo da aula**: para saber quantos datagramas UDP o agente recebeu, a MIB encontra o objeto (`udpInDatagrama`), a SMI codifica o nome do objeto e o SNMP cria a mensagem `GetRequest` e encapsula a mensagem codificada.",
+            "**Exemplo da aula**: para saber quantos datagramas UDP o agente recebeu, a MIB encontra o objeto (`udpInDatagrams`), a SMI codifica o nome do objeto e o SNMP cria a mensagem `GetRequest` e encapsula a mensagem codificada.",
             "**OID (Object Identifier)**: identificador único de cada objeto gerenciado, hierárquico, em estrutura de árvore com raiz sem nome. O SNMP usa a representação inteiro-ponto; as pessoas usam nomes-ponto. Exemplo: `iso.org.dod.internet.mgmt.mib-2` corresponde a `1.3.6.1.2.1`.",
             "**Tipos de dados**: definidos pela ASN.1 (Abstract Syntax Notation One), em duas categorias: simples (`INTEGER`, `OCTET STRING`, `IPAddress`, `Counter32`, `Gauge32`, `TimeTicks` etc.) e estruturados (sequência e sequência de). `Counter32` volta a zero ao atingir o máximo; `Gauge32` permanece no valor máximo até ser reiniciado.",
             "**Codificação**: BER (Basic Encoding Rules), em que cada dado é codificado como uma tripla rótulo, comprimento e valor (TLV). O rótulo tem 1 byte e define o tipo de dado.",
@@ -4000,7 +4010,6 @@ professor: [{
     }
   ]
 }],
-
 
   extra: {
   mapasMentais: [
