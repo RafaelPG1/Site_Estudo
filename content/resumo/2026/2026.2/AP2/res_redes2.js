@@ -3249,17 +3249,9 @@ resumao:  [
 },
 ],
 
-// VERSÃO CORRIGIDA. Alterações em relação ao original:
-// 1) seção 8: chdir (não é comando do bash; o comando é cd)
-// 2) seção 10: assinatura digital (o que se cifra é o hash)
-// 3) A.9: TLS não está na camada 4; SSL obsoleto
-// 4) A.10: RSA (fatorar n = p × q); 3DES desaprovado
-// 5) B.2: MP4 é contêiner; HEVC (qualidade visual equivalente, ainda com perdas)
-// 6) B.3.1: inclusão do SETUP
-// 7) C.6: papéis cliente/servidor do SNMP
-// 8) C.7: nome do objeto udpInDatagrams
-professor: [{
-  aula: "Redes, Multimídia, Gerenciamento, Linux e Segurança",
+professor: [
+  {
+  aula: "Redes, Multimídia, Gerenciamento, Linux e Segurança [COMPLETO]",
   ideia_central: "Revisão integrada de segurança de redes e da informação, serviços multimídia e seus protocolos (RTP, RTCP, RTSP, UDP, VoIP e QoS), gerenciamento de redes (FCAPS e SNMP), Linux e Ubuntu Server, criptografia, hash, assinatura digital, autenticação, VPN e ataques.",
   secoes: [
     {
@@ -4009,7 +4001,451 @@ professor: [{
       ]
     }
   ]
-}],
+},
+
+{
+  // aula: Redes, Multimídia, Gerenciamento, Linux e Segurança
+  aula: "Redes, Multimídia, Gerenciamento, Linux e Segurança [SÍNTESE]",
+  ideia_central: "Segurança, criptografia e autenticação protegem a rede; RTP, RTCP, RTSP e UDP entregam multimídia em tempo real; FCAPS e SNMP gerenciam a rede; Linux é a base dos servidores.",
+  secoes: [
+    {
+      id: "seguranca_criptografia",
+      titulo: "Segurança, criptografia e ataques",
+      blocos: [
+        // 1 - conceitos básicos
+        {
+          tipo: "topico",
+          titulo: "Conceitos básicos",
+          lista: [
+            "**Ativo** → recurso de valor (servidores, roteadores, switches, sistemas) que precisa de proteção.",
+            "**Vulnerabilidade** → fraqueza explorável (ex.: sistema operacional desatualizado).",
+            "**Ameaça** → agente ou evento com potencial de dano (invasor, malware).",
+            "**Incidente** → evento de segurança que de fato ocorreu.",
+            "**Ataque** → exploração de uma vulnerabilidade; a ameaça se materializa.",
+            "**Controle de segurança** → medida que reduz riscos (firewall, antivírus, criptografia); nenhum impede todos os ataques."
+          ]
+        },
+        // 2 - vulnerabilidades comuns
+        {
+          tipo: "lista",
+          itens: [
+            "Falta de criptografia: dados em texto aberto.",
+            "Configurações e senhas padrão de fábrica.",
+            "Senhas fracas e ausência de política de autenticação.",
+            "Ausência de firewall e de controle de acesso.",
+            "Software desatualizado com falhas conhecidas."
+          ]
+        },
+        // 3 - tríade cia
+        {
+          tipo: "topico",
+          titulo: "Tríade CIA",
+          lista: [
+            "**Confidencialidade** → só quem está autorizado acessa a informação.",
+            "**Integridade** → informação precisa, sem modificação não autorizada.",
+            "**Disponibilidade** → informação e serviços acessíveis quando necessários.",
+            "**Autenticidade** → não faz parte da tríade; comprova autoria e identidade."
+          ]
+        },
+        // 4 - tipos hackers
+        {
+          tipo: "topico",
+          titulo: "Tipos de hackers",
+          lista: [
+            "**White Hat** → hacker ético; encontra falhas com permissão do proprietário.",
+            "**Black Hat** → age de forma ilegal ou maliciosa para roubar dados ou causar prejuízo.",
+            "**Grey Hat** → entre o legal e o ilegal; explora sem permissão, mas sem intenção maliciosa.",
+            "**Outros** → hacktivistas (causas políticas), script kiddies (amadores), hackers de Estado (espionagem)."
+          ]
+        },
+        // 5 - tipos ataque
+        {
+          tipo: "topico",
+          titulo: "Tipos de ataque",
+          lista: [
+            "**Phishing** → engenharia social; página falsa captura credenciais.",
+            "**Engenharia social** → manipula pessoas explorando a confiança.",
+            "**Malware** → código para danificar ou roubar dados (vírus, worms, trojans, spyware).",
+            "**Ransomware** → criptografa os dados da vítima e exige resgate.",
+            "**DoS / DDoS** → sobrecarrega o servidor ou a rede; atinge a disponibilidade.",
+            "**Força bruta** → muitas tentativas de senha; eficaz contra senhas fracas.",
+            "**SQL Injection** → código SQL malicioso em campo de entrada sem validação.",
+            "**Man-in-the-Middle** → intercepta e pode alterar a comunicação entre duas partes.",
+            "**Replay** → captura e retransmite mensagens legítimas."
+          ]
+        },
+        // 6 - barreiras segurança
+        {
+          tipo: "topico",
+          titulo: "Barreiras de segurança",
+          lista: [
+            "**Física** → controle de acesso, biometria, câmeras e alarmes.",
+            "**Lógica** → criptografia, firewalls, antivírus, IDS/IPS e MFA.",
+            "**Controles de acesso** → permissões, privilégios e gerência de senhas.",
+            "**Backups** → cópias regulares e plano de recuperação de desastres.",
+            "**Monitoramento** → logs e auditorias periódicas.",
+            "**Políticas** → política de segurança e treinamento dos colaboradores."
+          ]
+        },
+        // 7 - criptografia chaves
+        {
+          tipo: "topico",
+          titulo: "Criptografia simétrica e assimétrica",
+          lista: [
+            "**Simétrica** → uma única chave secreta cifra e decifra (AES); o difícil é distribuir a chave.",
+            "**Assimétrica** → par de chaves pública e privada (RSA, ECC).",
+            "**Confidencialidade** → cifra com a chave pública do destinatário; só a privada dele decifra.",
+            "A chave privada nunca deve ser compartilhada.",
+            "**Chave simétrica** → pode ser entregue cifrada com a chave pública do destinatário."
+          ]
+        },
+        // 8 - algoritmos cifra
+        {
+          tipo: "topico",
+          titulo: "Algoritmos de cifra",
+          lista: [
+            "**Stream cipher** → cifra bit a bit com keystream por XOR; rápida (RC4, inseguro hoje).",
+            "**Cifra de bloco** → processa blocos fixos (DES, 3DES, AES).",
+            "**DES** → bloco de 64 bits, chave de 56 bits, 16 rodadas, rede de Feistel; inseguro (força bruta).",
+            "**3DES** → DES três vezes com três chaves; mais lento e obsoleto (NIST).",
+            "**AES** → blocos de 128 bits, chaves de 128, 192 ou 256, com 10, 12 ou 14 rodadas.",
+            "**AES** → rápido e seguro; usado em Wi-Fi, VPNs e discos."
+          ]
+        },
+        // 9 - rsa
+        {
+          tipo: "topico",
+          titulo: "RSA",
+          lista: [
+            "Segurança → dificuldade de obter `p` e `q` a partir de `n`, produto de dois primos grandes.",
+            "Chaves → `n = p × q`; `φ(n) = (p-1)(q-1)`; `e` coprimo de `φ(n)`; `(d × e) mod φ(n) = 1`.",
+            "**Chave pública** → `(e, n)`. **Chave privada** → `(d, n)`.",
+            "Cifrar → `C = M^e mod n`. Decifrar → `M = C^d mod n`.",
+            "Usado em HTTPS, e-mails e VPNs; outros assimétricos: ECC e DSA."
+          ]
+        },
+        // 10 - hash
+        {
+          tipo: "topico",
+          titulo: "Função hash",
+          lista: [
+            "**Irreversível** → não recupera o conteúdo original; não usa chave para decifrar.",
+            "**Efeito avalanche** → alteração mínima muda o hash por completo; base da integridade.",
+            "**Colisão** → duas entradas com o mesmo hash; deve ser extremamente difícil.",
+            "Exemplos → SHA-2 e SHA-3."
+          ]
+        },
+        // 11 - assinatura digital
+        {
+          tipo: "topico",
+          titulo: "Assinatura digital",
+          lista: [
+            "Remetente calcula o hash da mensagem e o cifra com a chave privada.",
+            "Destinatário decifra a assinatura com a chave pública e compara os hashes.",
+            "Hashes iguais → mensagem autêntica e íntegra; diferentes → alterada ou falsa.",
+            "**Garante** → autenticidade, integridade e não repúdio.",
+            "**Não garante** → confidencialidade (a mensagem não é cifrada), nem disponibilidade."
+          ]
+        },
+        // 12 - autenticação
+        {
+          tipo: "topico",
+          titulo: "Autenticação",
+          lista: [
+            "**Senha** → algo que sabe; vulnerável a força bruta, phishing e vazamento.",
+            "**Token** → algo que possui (hardware ou app); pode ser perdido ou roubado.",
+            "**Biometria** → algo que é; difícil de falsificar, mas não pode ser trocada se vazar.",
+            "**MFA** → combina fatores de categorias diferentes; complementa a senha, não a substitui.",
+            "**SSO** → vários aplicativos com um único login."
+          ]
+        },
+        // 13 - firewall
+        {
+          tipo: "topico",
+          titulo: "Firewall",
+          lista: [
+            "Barreira entre rede confiável e não confiável; filtra por regras (IP, porta, protocolo).",
+            "Decide permitir, bloquear ou redirecionar; não cria túnel nem criptografa.",
+            "**Software** → protege cada dispositivo; barato (Windows Defender Firewall, iptables, UFW).",
+            "**Hardware** → equipamento dedicado que protege a rede toda (Cisco ASA, FortiGate, Palo Alto)."
+          ]
+        },
+        // 14 - vpn
+        {
+          tipo: "topico",
+          titulo: "VPN",
+          lista: [
+            "Túnel seguro sobre rede pública; encapsula, criptografa e autentica os pontos.",
+            "Garante confidencialidade, integridade e autenticidade.",
+            "Ideal para acesso remoto de funcionários (IPsec, OpenVPN, WireGuard).",
+            "**Telnet** → texto claro; o seguro é o SSH.",
+            "**DNS** → resolve nomes em IPs; não criptografa."
+          ]
+        },
+        // 15 - protocolos seguros
+        {
+          tipo: "topico",
+          titulo: "Protocolos seguros",
+          lista: [
+            "**SSL/TLS** → HTTPS; entre aplicação e transporte, acima do TCP; certificado X.509.",
+            "**TLS** → sucessor do SSL, que é obsoleto; usar TLS 1.2 ou 1.3.",
+            "**IPSec** → camada 3; modo transporte protege o conteúdo, modo túnel encapsula o pacote.",
+            "**SSH** → acesso remoto cifrado (camada 7), com SCP e SFTP; substitui o Telnet."
+          ]
+        }
+      ]
+    },
+    {
+      id: "multimidia_protocolos",
+      titulo: "Multimídia, protocolos e VoIP",
+      blocos: [
+        // 16 - serviços multimídia
+        {
+          tipo: "topico",
+          titulo: "Serviços multimídia",
+          lista: [
+            "**Streaming armazenado** → conteúdo gravado; reproduz antes de baixar tudo (Netflix, YouTube).",
+            "**Streaming ao vivo** → produzido durante o evento; só quem transmite envia.",
+            "**Interativo** → todos enviam e recebem áudio e vídeo (videoconferência, VoIP).",
+            "**Download tradicional** → reproduz só após a transferência completa."
+          ]
+        },
+        // 17 - digitalização
+        {
+          tipo: "topico",
+          titulo: "Digitalização",
+          lista: [
+            "Etapas, em ordem: **amostragem**, **quantização** e **codificação**.",
+            "**Amostragem** → mede o sinal em intervalos regulares.",
+            "**Quantização** → arredonda cada amostra a um nível discreto.",
+            "**Codificação** → representa o nível em bits."
+          ]
+        },
+        // 18 - compressão
+        {
+          tipo: "topico",
+          titulo: "Compressão",
+          lista: [
+            "**Temporal** → envia só o que mudou entre quadros (MPEG, H.264).",
+            "**Espacial** → reduz redundância dentro do quadro (JPEG).",
+            "**Sem perdas** → recupera o original; **com perdas** → descarta informação.",
+            "**MP3** → áudio com perdas. **H.264 (AVC)** → vídeo. **H.265 (HEVC)** → cerca de metade do tamanho.",
+            "**MP4** → contêiner (vídeo, áudio, legendas); não define a compressão."
+          ]
+        },
+        // 19 - rtsp rtp rtcp
+        {
+          tipo: "topico",
+          titulo: "RTSP, RTP e RTCP",
+          lista: [
+            "**RTSP** → controle remoto da sessão: `SETUP`, `PLAY`, `PAUSE`, `TEARDOWN`; não transporta dados.",
+            "**RTP** → transporta áudio e vídeo; cabeçalho com sequência, timestamp e tipo de payload.",
+            "**RTP** → não criptografa (isso é SRTP) e não controla sessão.",
+            "**RTCP** → relatórios de perda, jitter e atraso; monitora qualidade e sincroniza áudio e vídeo.",
+            "**RTCP** → trafega sobre UDP; não retransmite pacotes."
+          ]
+        },
+        // 20 - mensagens rtcp
+        {
+          tipo: "topico",
+          titulo: "Mensagens RTCP",
+          lista: [
+            "**SR** (200) → relatório do transmissor.",
+            "**RR** (201) → relatório do receptor.",
+            "**SDES** (202) → descrição da fonte.",
+            "**BYE** (203) → fonte deixa a sessão.",
+            "**APP** (204) → mensagem específica da aplicação."
+          ]
+        },
+        // 21 - udp tcp
+        {
+          tipo: "topico",
+          titulo: "UDP e TCP",
+          lista: [
+            "**UDP** → sem conexão, sem retransmissão, sem controle de fluxo; menos latência.",
+            "**UDP** → ideal para videoconferência e VoIP; não garante entrega nem ordem.",
+            "**TCP** → entrega ordenada com retransmissão; pode aumentar atraso e jitter.",
+            "**RTP** → acrescenta tempo e sequência, normalmente sobre UDP."
+          ]
+        },
+        // 22 - métodos download
+        {
+          tipo: "topico",
+          titulo: "Quatro métodos de download",
+          lista: [
+            "**1. Servidor Web** → HTTP/GET; reproduz só após baixar tudo.",
+            "**2. Web com metafile** → navegador repassa o metafile ao player, que baixa do servidor Web.",
+            "**3. Media server** → metafile traz a URL; player baixa por protocolo com UDP.",
+            "**4. Media server e RTSP** → `SETUP`, `PLAY`, `TEARDOWN`; controle separado dos dados.",
+            "RTSP não garante velocidade nem elimina perdas."
+          ]
+        },
+        // 23 - tempo real
+        {
+          tipo: "topico",
+          titulo: "Tempo real",
+          lista: [
+            "**Jitter** → variação do atraso de chegada; o receptor pode ficar sem dados.",
+            "**Timestamp** → referência temporal; não elimina o jitter sozinho.",
+            "**Buffer** → guarda dados antes de reproduzir e compensa o jitter.",
+            "**Número de sequência** → ordena pacotes e detecta perdas.",
+            "**Transcodificação** → adapta resolução, taxa ou codec à rede do receptor.",
+            "**Unicast** → um para um. **Multicast** → um fluxo para um grupo de receptores."
+          ]
+        },
+        // 24 - qos voip
+        {
+          tipo: "topico",
+          titulo: "QoS em VoIP",
+          lista: [
+            "Problemas → congestionamento, atraso, jitter, perda de pacotes.",
+            "**Solução** → priorizar voz (DSCP, filas), monitorar a rede e dimensionar a banda.",
+            "**Não resolve** → trocar UDP por TCP, aumentar retransmissões, desativar monitoramento."
+          ]
+        },
+        // 25 - voip
+        {
+          tipo: "topico",
+          titulo: "VoIP",
+          lista: [
+            "**VoIP** → voz digitalizada enviada em pacotes por redes IP.",
+            "Vantagens → menor custo, mobilidade, recursos como conferência e gravação.",
+            "Ameaças → interceptação, fraude, roubo de credenciais e spoofing.",
+            "Mitigação → TLS, autenticação forte, senhas seguras, atualizações e monitoramento.",
+            "**Asterisk** e **FreePBX** → servidores VoIP locais; ramais seguem na LAN sem Internet."
+          ]
+        }
+      ]
+    },
+    {
+      id: "gerenciamento_linux",
+      titulo: "Gerenciamento de redes, SNMP e Linux",
+      blocos: [
+        // 26 - fcaps
+        {
+          tipo: "topico",
+          titulo: "Áreas de gerenciamento",
+          lista: [
+            "**Objetivo** → rede eficiente, segura e confiável; ISO define cinco áreas.",
+            "**Configuração** → inventário, versões e histórico de mudanças; documenta hardware, software e contas.",
+            "**Falhas** → detecta, isola, corrige e notifica; reativo age depois, proativo antecipa.",
+            "**Desempenho** → capacidade, tráfego, vazão e tempo de resposta; acha gargalos.",
+            "**Contabilização** → uso por usuário ou setor; limites e planejamento de expansão.",
+            "**Segurança** → controle de acesso, autenticação e proteção contra ameaças."
+          ]
+        },
+        // 27 - pilares segurança
+        {
+          tipo: "lista",
+          itens: [
+            "Seis pilares de segurança: confidencialidade, integridade, disponibilidade, autenticidade, conformidade e não repúdio."
+          ]
+        },
+        // 28 - snmp arquitetura
+        {
+          tipo: "topico",
+          titulo: "SNMP",
+          lista: [
+            "Monitora e gerencia dispositivos de vários fabricantes; usa UDP (porta 161).",
+            "**Gerente** → estação central; consulta, altera e recebe notificações.",
+            "**Agente** → software no dispositivo; responde com dados da MIB local.",
+            "Aula traz gerente = servidor e agente = cliente; Forouzan descreve o inverso.",
+            "**Versões** → v1 (inicial), v2 (melhorias), v3 (segurança, autenticação, privacidade)."
+          ]
+        },
+        // 29 - pdus snmp
+        {
+          tipo: "topico",
+          titulo: "PDUs do SNMP",
+          lista: [
+            "**GetRequest** → lê uma variável. **GetNextRequest** → percorre a MIB item a item.",
+            "**GetBulkRequest** → lê grandes blocos. **SetRequest** → altera uma variável.",
+            "**Response** → resposta do agente.",
+            "**Trap** → notificação espontânea do agente, assíncrona (ex.: porta do switch caiu).",
+            "**InformRequest** → notificação com confirmação entre gerentes.",
+            "**Report** → sinaliza erros internos do SNMPv3."
+          ]
+        },
+        // 30 - erros snmp
+        {
+          tipo: "topico",
+          titulo: "Erros SNMP",
+          lista: [
+            "0 `noError`; 1 `tooBig`; 2 `noSuchName`.",
+            "3 `badValue`; 4 `readOnly`; 5 `genErr`."
+          ]
+        },
+        // 31 - mib smi
+        {
+          tipo: "topico",
+          titulo: "SMI, MIB e OID",
+          lista: [
+            "**SMI** → regras para nomear objetos, definir tipos e codificar valores.",
+            "**MIB** → coleção de objetos nomeados no agente; cada agente tem sua MIB-2.",
+            "**OID** → identificador único em árvore; `iso.org.dod.internet.mgmt.mib-2` = `1.3.6.1.2.1`.",
+            "**ASN.1** → tipos simples (`INTEGER`, `Counter32`, `Gauge32`) e estruturados.",
+            "**BER** → codificação em rótulo, comprimento e valor (TLV).",
+            "**Grupos MIB-2** → `sys`, `if`, `at`, `ip`, `icmp`, `tcp`, `udp`, `egp`, `trans`, `snmp`.",
+            "**Ferramentas** → Zabbix, Nagios e Cacti."
+          ]
+        },
+        // 32 - máquinas virtuais
+        {
+          tipo: "topico",
+          titulo: "Máquinas virtuais",
+          lista: [
+            "Ambiente isolado para instalar e testar servidores; snapshots desfazem erros.",
+            "Consome memória, CPU e disco do hospedeiro.",
+            "Acesso à Internet depende da rede configurada (NAT, bridge, interna)."
+          ]
+        },
+        // 33 - diretórios linux
+        {
+          tipo: "topico",
+          titulo: "Diretórios Linux",
+          lista: [
+            "`/etc` → configurações do sistema e dos serviços.",
+            "`/var` → dados variáveis; logs em `/var/log`.",
+            "`/tmp` → arquivos temporários.",
+            "`/home` → diretórios dos usuários."
+          ]
+        },
+        // 34 - comandos básicos
+        {
+          tipo: "topico",
+          titulo: "Comandos básicos",
+          lista: [
+            "`hostname` → nome da máquina. `ifconfig` → interfaces e IPs (`net-tools`); moderno: `ip addr`.",
+            "`ping` → testa conectividade. `pwd` → diretório atual. `ls` → lista. `cat` → exibe arquivo.",
+            "`mkdir` → cria diretório. `cd` → muda de diretório. `cp` → copia. `mv` → move ou renomeia.",
+            "`rm` → remove arquivos. `rmdir` → remove diretórios vazios.",
+            "`chmod` → altera permissões r, w, x; `chmod +x script.sh` libera execução.",
+            "`chdir` → não existe no bash; é do CMD e PowerShell. No Linux use `cd`.",
+            "`head` → primeiras linhas. `tail` → últimas (10 por padrão); `tail -f` acompanha logs.",
+            "`cut` → colunas. `sort` → ordena. `grep` → busca texto. `find` → localiza arquivos.",
+            "`nano` → editor. `date` → data e hora. `shutdown` e `reboot` → desligam e reiniciam."
+          ]
+        },
+        // 35 - screen apt
+        {
+          tipo: "topico",
+          titulo: "Screen e APT",
+          lista: [
+            "`screen` → sessão que sobrevive à queda do SSH; `Ctrl+A` e `D` desconecta; `screen -ls` lista; `screen -r` retoma.",
+            "`apt-get update` → atualiza a lista de pacotes, sem instalar nada.",
+            "`apt-get upgrade` → atualiza os programas instalados.",
+            "`apt-get install` e `remove` → instala e desinstala pacotes.",
+            "`apt-get autoremove` → tira dependências sobrando. `apt-get clean` → apaga `.deb` do cache."
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+
+
+],
 
   extra: {
   mapasMentais: [
@@ -4017,6 +4453,13 @@ professor: [{
       titulo: "Mapa Mental Redes 2",
       pasta: "redes2/mapa_mental",
       src: "Mapa Mental de Redes de Computadores II.png"   // confirme que o arquivo existe exatamente aqui
+    }
+  ],
+    videos: [
+    {
+      titulo: "Revisão de Redes 2",
+      pasta: "redes2/videos",              // era "url", troque para "pasta"
+      src: "revisao_redes_II.mp4"
     }
   ],
 }
