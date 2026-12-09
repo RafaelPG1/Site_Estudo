@@ -408,8 +408,8 @@ function _abrirModalLogin() {
             <label for="login-pin" class="login-field__label">PIN</label>
             <div class="pin-wrap">
               <input type="password" id="login-pin" class="config-input login-field__input"
-                placeholder="• • •" maxlength="3"
-                inputmode="numeric" autocomplete="off" />
+                placeholder="Senha" maxlength="30"
+                autocomplete="off" />
               <button type="button" class="pin-eye" id="btn-pin-eye"
                       aria-label="Mostrar PIN" tabindex="-1">
                 <svg id="pin-eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -447,8 +447,6 @@ function _abrirModalLogin() {
   /* Detecta modo admin pelo nome */
   inputNome.addEventListener('input', function () {
     const isAdmin = this.value.trim().toLowerCase() === 'admin';
-    inputPin.setAttribute('maxlength', isAdmin ? '9' : '3');
-    if (!isAdmin && inputPin.value.length > 3) inputPin.value = inputPin.value.slice(0, 3);
     box.classList.toggle('modal__box--admin', isAdmin);
     cards?.classList.toggle('cards-hidden', isAdmin);
   });
